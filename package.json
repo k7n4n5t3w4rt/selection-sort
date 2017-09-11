@@ -1,0 +1,23 @@
+{
+  "name": "selection-sort",
+  "version": "1.0.0",
+  "description": "The standard selection sort algorithm with a graphic visualisation",
+  "main": "index.html",
+  "scripts": {
+    "test": "tape test.js",
+    "start": "browser-sync start --server --files 'css/*.css' *.html"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/k7n4n5t3w4rt/selection-sort.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/k7n4n5t3w4rt/selection-sort/issues"
+  },
+  "homepage": "https://github.com/k7n4n5t3w4rt/selection-sort#readme",
+  "dependencies": {
+    "lodash": "^4.17.4"
+  }
+}

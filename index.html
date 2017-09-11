@@ -1,0 +1,58 @@
+<html>
+  <head>
+    <style>
+      div {
+        border: 1px solid gold;
+
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      // @flow
+      'use strict'
+
+      document.body.onload = makeArrayGrid
+
+      function makeArrayGrid() {
+        const grid = document.createElement('div')
+        document.body.appendChild(grid)
+        console.log("got here")
+      }
+
+      function selectionSort(
+        arrayToSort /* :Array<number> */
+      ) /* :Array<number> */ {
+
+        for(let i = 0; i < arrayToSort.length; i++) {
+          const minIndex = minElementIndex(arrayToSort,i)
+          arrayToSort = swapElements(arrayToSort,i,minIndex)
+        }
+        return arrayToSort
+      }
+
+      function swapElements(arrayToSort,currentIndex,minIndex) {
+        const tmp = arrayToSort[currentIndex]
+        arrayToSort[currentIndex] = arrayToSort[minIndex]
+        arrayToSort[minIndex] = tmp
+        return arrayToSort
+      }
+
+      function minElementIndex(
+        arrayToSort /* :Array<number> */,
+        i /* :number */
+      ) /* :number */ {
+        let minValue = arrayToSort[i]
+        let minIndex = i
+        for( ++i; i < arrayToSort.length; i++) {
+          if ( arrayToSort[i] < minValue) {
+            minValue = arrayToSort[i]
+            minIndex = i
+          }
+        }
+        return minIndex
+      }
+    </script>
+
+  </body>
+</html>
