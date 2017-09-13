@@ -1,41 +1,161 @@
 <html>
   <head>
     <style>
-      div {
-        border: 1px solid gold;
-
+      ul {
+        display: grid;
+        grid-template-columns: repeat(10, 10%);
+        grid-template-rows: repeat(10, 10%);
+      }
+      li {
+        list-style-type: none;
+        background-color: orange;
+        margin: 1px;
+        display: block;
+        color: lightblue;
+        width: 20px;
+        height: 20px;
+        font-size: 10px;
+        font-family: sans-serif;
       }
     </style>
+    <script src="./node_modules/lodash/lodash.min.js"></script>
   </head>
   <body>
     <script>
-      // @flow
       'use strict'
+      /* eslint-env browser */
 
-      document.body.onload = makeArrayGrid
+      document.body.onload = main
 
-      function makeArrayGrid() {
-        const grid = document.createElement('div')
-        document.body.appendChild(grid)
-        console.log("got here")
+      var fpsInterval,then
+
+      function main() {
+        const arrayToSort = makeArrayToSort()
+        makeArrayGrid(arrayToSort)
+        const fps = 1
+        const fpsInterval = 1000 / fps
+        const i = 0
+        const now = window.performance.now()
+        const then = window.performance.now() - now
+        animate(
+          selectionSort,
+          arrayToSort,
+          i,
+          fpsInterval,
+          then,
+          now
+        )
+        // selectionSort(arrayToSort)
       }
 
-      function selectionSort(
-        arrayToSort /* :Array<number> */
-      ) /* :Array<number> */ {
+      function animate(
+        selectionSort,
+        arrayToSort,
+        i,
+        fpsInterval,
+        then,
+        now
+      ) {
+        const elapsed = now - then;
+        // if enough time has elapsed, draw the next frame
+        console.log('now = ' + now)
+        console.log('then = ' + then)
+        console.log('elapsed = ' + elapsed)
+        console.log('fpsInterval = ' + fpsInterval)
+        if (elapsed > fpsInterval) {
+          // Get ready for next frame by setting then=now, but also adjust for your
+          // specified fpsInterval not being a multiple of RAF's interval (16.7ms)
+          then = now - (elapsed % fpsInterval)
+          selectionSort(arrayToSort,i)
+        }
+        // request another frame
+        if(i < arrayToSort.length)
+        requestAnimationFrame((now) => {
+          console.log('now = ' + now)
+          ++i
+          animate(
+            selectionSort,
+            arrayToSort,
+            i,
+            fpsInterval,
+            then,
+            now
+          )
+        })
+      }
 
-        for(let i = 0; i < arrayToSort.length; i++) {
-          const minIndex = minElementIndex(arrayToSort,i)
-          arrayToSort = swapElements(arrayToSort,i,minIndex)
+      function selectionSort(arrayToSort,i) {
+        console.log("here: " + i)
+        const minIndex = minElementIndex(arrayToSort,i)
+        swapCellValues(
+          i,
+          minIndex,
+          arrayToSort[i],
+          arrayToSort[minIndex]
+        )
+        swapElements(arrayToSort,i,minIndex)
+      }
+
+      function makeArrayToSort() {
+        const arrayToSort = []
+        let randomNumber = 0
+        for(let i = 0; i < 100; i++){
+          randomNumber = _.random(100)
+          arrayToSort.push(randomNumber)
         }
         return arrayToSort
       }
 
-      function swapElements(arrayToSort,currentIndex,minIndex) {
+      function makeArrayGrid(arrayToSort) {
+        // Make the basic grid container
+        const grid = document.createElement('ul')
+        document.body.appendChild(grid)
+        arrayToSort.forEach((element,i) => {
+          const randomNumberText = document.createTextNode(element)
+          const listItem = document.createElement('li')
+          listItem.id = '_' + i
+          grid
+            .appendChild(
+              listItem
+            )
+            .textContent = element
+        })
+      }
+
+      function delay(
+        t,
+        ) {
+        return new Promise(function(resolve) {
+          setTimeout(resolve, t)
+        })
+      }
+
+      function swapElements(
+        arrayToSort,
+        currentIndex,
+        minIndex
+      ) {
+
         const tmp = arrayToSort[currentIndex]
         arrayToSort[currentIndex] = arrayToSort[minIndex]
         arrayToSort[minIndex] = tmp
+
         return arrayToSort
+      }
+
+      function swapCellValues(
+        currentIndex,
+        minIndex,
+        currentCellValue,
+        minCellValue
+      ) {
+        console.log('Getting current cell ' + '_' + currentIndex)
+        const currentCell = document.getElementById( '_' + currentIndex)
+        console.log('Getting min cell ' + '_' + minIndex)
+        const minCell = document.getElementById('_' + minIndex)
+
+        currentCell.textContent = minCellValue
+        minCell.textContent = currentCellValue
       }
 
       function minElementIndex(
@@ -53,6 +173,5 @@
         return minIndex
       }
     </script>
-
   </body>
 </html>
