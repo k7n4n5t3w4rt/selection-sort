@@ -17,6 +17,12 @@
         font-size: 10px;
         font-family: sans-serif;
       }
+      li.active {
+        background-color: pink;
+      }
+      li.min {
+        background-color: blue;
+      }
     </style>
     <script src="./node_modules/lodash/lodash.min.js"></script>
   </head>
@@ -27,18 +33,19 @@
 
       document.body.onload = main
 
-      var fpsInterval,then
+      const FPS = 60
 
       function main() {
         const arrayToSort = makeArrayToSort()
         makeArrayGrid(arrayToSort)
-        const fps = 1
-        const fpsInterval = 1000 / fps
+        const fpsInterval = 1000 / FPS
         const i = 0
         const now = window.performance.now()
-        const then = window.performance.now() - now
+        const then = now
+        console.log('[1] fpsInterval = ' + fpsInterval)
+        console.log('[1] then = ' + then)
+        console.log('[1] now = ' + now)
         animate(
-          selectionSort,
           arrayToSort,
           i,
           fpsInterval,
@@ -49,32 +56,35 @@
       }
 
       function animate(
-        selectionSort,
         arrayToSort,
         i,
         fpsInterval,
         then,
         now
       ) {
-        const elapsed = now - then;
+        console.log('[2] now = ' + now)
+        console.log('[2] then = ' + then)
         // if enough time has elapsed, draw the next frame
-        console.log('now = ' + now)
-        console.log('then = ' + then)
-        console.log('elapsed = ' + elapsed)
-        console.log('fpsInterval = ' + fpsInterval)
-        if (elapsed > fpsInterval) {
-          // Get ready for next frame by setting then=now, but also adjust for your
-          // specified fpsInterval not being a multiple of RAF's interval (16.7ms)
-          then = now - (elapsed % fpsInterval)
-          selectionSort(arrayToSort,i)
+        const elapsed = now - then
+        console.log('[2] elapsed = ' + elapsed)
+        const currentCell = document.getElementById('_' + i)
+        currentCell.className = 'active'
+        if(i<arrayToSort.length) {
+          if (elapsed >= fpsInterval) {
+            // Get ready for next frame by setting then=now, but also adjust for your
+            // specified fpsInterval not being a multiple of RAF's interval (16.7mscxz)
+            then = now
+            selectionSort(arrayToSort,i)
+            ++i
+            currentCell.className = ''
+          }
         }
         // request another frame
         if(i < arrayToSort.length)
         requestAnimationFrame((now) => {
-          console.log('now = ' + now)
-          ++i
+          console.log('[3] now = ' + now)
+          console.log('[3] then = ' + then)
           animate(
-            selectionSort,
             arrayToSort,
             i,
             fpsInterval,
@@ -85,7 +95,10 @@
       }
 
       function selectionSort(arrayToSort,i) {
-        console.log("here: " + i)
+        if(i >=arrayToSort.length) {
+          return false
+        }
+        console.log('[4] i = ' + i)
         const minIndex = minElementIndex(arrayToSort,i)
         swapCellValues(
           i,
@@ -122,14 +135,6 @@
         })
       }
 
-      function delay(
-        t,
-        ) {
-        return new Promise(function(resolve) {
-          setTimeout(resolve, t)
-        })
-      }
-
       function swapElements(
         arrayToSort,
         currentIndex,
@@ -153,6 +158,7 @@
         const currentCell = document.getElementById( '_' + currentIndex)
         console.log('Getting min cell ' + '_' + minIndex)
         const minCell = document.getElementById('_' + minIndex)
+        minCell.className = 'min'
 
         currentCell.textContent = minCellValue
         minCell.textContent = currentCellValue
