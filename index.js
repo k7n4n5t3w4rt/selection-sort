@@ -1,97 +1,173 @@
 // @flow
 'use strict'
 /* eslint-env browser */
-
 // const _ = require('lodash')
 
 const FPS = 1
-const NUM_ITEMS = 10
-// const ROWS = 10
-// const COLS = 10
-// const CELL_WIDTH = 20
-// const CELL_HEIGHT = 20
-// const GUTTER = 2
+const NUM_ITEMS = 100
+const COLLS = 10
+const CELL_WIDTH = 20
+const CELL_HEIGHT = 20
+const GUTTER = 2
 
 function main() /* :void */ { // eslint-disable-line no-unused-vars
+  // The input
   const arrayToSort = makeArrayToSort()
-  makeArrayGrid(arrayToSort)
-  const fpsInterval = 1000 / FPS
+  // The display
+  displayGrid(
+    arrayToSort,
+    COLLS,
+    CELL_WIDTH,
+    CELL_HEIGHT,
+    GUTTER
+  )
+  // The animation
   const i = 0
+  displaySetNextCellActive(i)
+  const animationInterval = getAnimationInterval(FPS)
   const now = window.performance.now()
   const then = now
-  // console.log('[1] fpsInterval = ' + fpsInterval)
-  // console.log('[1] then = ' + then)
-  // console.log('[1] now = ' + now)
   animate(
     arrayToSort,
     i,
-    fpsInterval,
+    animationInterval,
     then,
     now
   )
 }
 
-function animate(
+function getMatrix (arrayToSort, colls) {
+  return arrayToSort.reduce((grid, currentValue, currentIndex) => {
+    const lastIndex = grid.length - 1
+    grid[lastIndex].push(currentValue)
+    if(
+      !((currentIndex + 1) % colls)
+    ){
+      grid.push([])
+    }
+    return grid
+  },[[]])
+}
+
+function getMatrixXYValues (matrix, cellWidth, cellHeight, gutter) {
+  return matrix.map((row, currentIndex) => {
+    const y = currentIndex * cellHeight
+    return row.map((cell, currentIndex) => {
+      const x = currentIndex * cellWidth + currentIndex * gutter
+      cell.y = y
+      cell.x = x
+      return cell
+    })
+  })
+  // body
+}
+
+function displayGrid(
+  arrayToSort /* :Array<object> */,
+  colls /* :number */,
+  cellWidth /* :number */,
+  cellHeight /* :number */,
+  gutter /* :number */
+) /* :void */ {
+  const matrix = getMatrix(arrayToSort,colls)
+  const matrixXY = getMatrixXYValues(matrix, cellWidth, cellHeight, gutter)
+  console.log(matrixXY)
+  // Make the basic grid container
+  const grid = document.createElement('ul')
+  // $FlowFixMe
+  document.body.appendChild(grid)
+  matrixXY.forEach((row) => {
+    row.forEach((cell) => {
+      // const randomNumberText = document.createTextNode(element.value)
+      // console.log('making cell ' + element.value)
+      const listItem = document.createElement('li')
+      listItem.id = cell.id
+      const cellElement = grid
+        .appendChild(
+          listItem
+        )
+      cellElement.textContent = cell.value
+      cellElement.style.top = cell.y
+      cellElement.style.left = cell.x
+    })
+  })
+}
+
+function getAnimationInterval (
+  fps /* :number */
+) /* :number */ {
+  return 1000 / fps
+}
+
+function animate (
   arrayToSort /* :Array<Object> */,
   i /* :number */,
-  fpsInterval /* :number */,
+  animationInterval /* :number */,
   then /* :number */,
   now /* :number */
-) /* :void */ {
-  // console.log('[2] now = ' + now)
-  // console.log('[2] then = ' + then)
-  // if enough time has elapsed, draw the next frame
-  const elapsed = now - then
-  const currentCell = document.getElementById('_' + i)
-  if(!currentCell){
-    throw new Error("Element _" + i + " does not exist.")
-  }
-  currentCell.className = 'active'
-  if(i<arrayToSort.length) {
-    if (elapsed >= fpsInterval) {
-
-      console.log('[animate]: ' + i,arrayToSort[i])
-      // console.log(currentCell)
-
+) /* :void|null */ {
+  if (
+    i < arrayToSort.length &&
+    (now - then) >= animationInterval
+  ) {
+    selectionSort(arrayToSort,i)
+    displaySetCurrentCellOrdered (i)
+    ++i
+    if (
+      now < 20000 && // REMOVE THIS TEMPORARY BRAKE
+      i >= arrayToSort.length
+    ) {
+      return null
+    } else {
+      displaySetNextCellActive(i)
       // Get ready for next frame by setting then=now
       then = now
-      selectionSort(arrayToSort,i)
-      ++i
-      currentCell.className = 'ordered'
     }
   }
   // request another frame
-  if(i < arrayToSort.length)
   requestAnimationFrame((now) => {
-    // console.log('[3] now = ' + now)
-    // console.log('[3] then = ' + then)
     animate(
       arrayToSort,
       i,
-      fpsInterval,
+      animationInterval,
       then,
       now
     )
   })
 }
 
+function displaySetCurrentCellOrdered (i) {
+  const currentCell = document.getElementById('_' + i)
+  if(!currentCell){
+    throw new Error("Element _" + i + " does not exist.")
+  }
+  currentCell.className = 'ordered'
+}
+
+function displaySetNextCellActive (i) {
+  console.log("dispalyCurrentCellActive()");
+  const currentCell = document.getElementById('_' + i)
+  if(!currentCell){
+    throw new Error("Element _" + i + " does not exist.")
+  }
+  currentCell.className = 'active'
+}
+
 function selectionSort(
   arrayToSort/* :Array<Object> */,
   i /* :number */
-) /* :void|boolean */ {
+) /* :void|null */ {
   if(i >=arrayToSort.length) {
-    return false
+    return null
   }
-  console.log('[selectionSort] i = ' + i)
   const minIndex = minElementIndex(arrayToSort,i)
-  console.log('[selectionSort] minIndex = ' + minIndex)
-  swapCellValues(
+  displaySwapCellValues(
     i,
     minIndex,
     arrayToSort[i].value,
     arrayToSort[minIndex].value
   )
-  swapElements(arrayToSort,i,minIndex)
+  swapElementValues(arrayToSort,i,minIndex)
 }
 
 function makeArrayToSort() /* :Array<Object> */ {
@@ -108,27 +184,7 @@ function makeArrayToSort() /* :Array<Object> */ {
   return arrayToSort
 }
 
-function makeArrayGrid(
-  arrayToSort /* :Array<object> */
-) {
-  // Make the basic grid container
-  const grid = document.createElement('ul')
-  // $FlowFixMe
-  document.body.appendChild(grid)
-  arrayToSort.forEach((element) => {
-    // const randomNumberText = document.createTextNode(element.value)
-    // console.log('making cell ' + element.value)
-    const listItem = document.createElement('li')
-    listItem.id = element.id
-    grid
-      .appendChild(
-        listItem
-      )
-      .textContent = element.value
-  })
-}
-
-function swapElements(
+function swapElementValues(
   arrayToSort,
   currentIndex,
   minIndex
@@ -141,7 +197,7 @@ function swapElements(
   return arrayToSort
 }
 
-function swapCellValues(
+function displaySwapCellValues(
   currentIndex,
   minIndex,
   currentCellValue,
@@ -175,5 +231,8 @@ function minElementIndex(
 }
 
 module.exports = {
-  makeArrayToSort
+  makeArrayToSort,
+  getAnimationInterval,
+  minElementIndex,
+  swapElementValues
 }
