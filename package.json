@@ -2,10 +2,19 @@
   "name": "selection-sort",
   "version": "1.0.0",
   "description": "The standard selection sort algorithm with a graphic visualisation",
-  "main": "index.html",
+  "main": "index.js",
+  "engines": {
+    "node": ">=6",
+    "npm": ">=5"
+  },
   "scripts": {
     "test": "tape test.js",
-    "start": "browser-sync start --server --files 'css/*.css' *.html"
+    "start": "browser-sync start --server --files *.css *.html *.js",
+    "eslint": "eslint --fix --cache .",
+    "pretest": "npm run eslint && npm run remark && npm run fixpack",
+    "remark": "remark . --use remark-preset-lint-recommended",
+    "flow_check": "flow check",
+    "fixpack": "fixpack"
   },
   "repository": {
     "type": "git",
@@ -19,5 +28,18 @@
   "homepage": "https://github.com/k7n4n5t3w4rt/selection-sort#readme",
   "dependencies": {
     "lodash": "^4.17.4"
-  }
+  },
+  "devDependencies": {
+    "eslint": "^4.7.0",
+    "eslint-plugin-import": "^2.7.0",
+    "eslint-plugin-node": "^5.1.1",
+    "eslint-plugin-promise": "^3.5.0",
+    "fixpack": "^2.3.1",
+    "flow-bin": "^0.54.1",
+    "remark-cli": "^4.0.0",
+    "remark-lint": "^6.0.1",
+    "remark-preset-lint-recommended": "^3.0.1",
+    "tape": "^4.8.0"
+  },
+  "keywords": []
 }

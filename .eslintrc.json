@@ -1,0 +1,14 @@
+{
+  "extends": [
+    "eslint:recommended",
+    "plugin:node/recommended"
+  ],
+  "plugins": [
+    "node",
+    "import",
+    "promise"
+  ],
+  "rules": {
+    "no-console": "off"
+  }
+}

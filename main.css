@@ -1,0 +1,32 @@
+ul {
+  /* display: grid;
+  grid-template-columns: repeat(10, 10%);
+  grid-template-rows: repeat(10, 10%); */
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0px;
+  top: 0px;
+}
+li {
+  display: block;
+  position: absolute;
+  width: 20px;
+  height: 20px;
+
+  list-style-type: none;
+  background-color: orange;
+  color: lightblue;
+  font-size: 100%;
+  font-family: sans-serif;
+}
+li.active {
+  background-color: pink;
+}
+li.ordered {
+  background-color: green;
+}
+li.min {
+  background-color: blue;
+}
