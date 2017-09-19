@@ -4,8 +4,8 @@
 // const _ = require('lodash')
 
 const FPS = 60
-const COLLS = 10
-const ROWS = 10
+const COLLS = 70
+const ROWS = 70
 
 function main() /* :void */ { // eslint-disable-line no-unused-vars
   // The input
@@ -61,7 +61,7 @@ function displayGrid(
   colls /* :number */,
   rows /* :number */
 ) /* :void */ {
-  const cellWidth = Math.floor(window.innerWidth / colls)
+  const cellWidth = Math.ceil(window.innerWidth / colls)
   const cellHeight = Math.ceil(window.innerHeight / rows)
   const matrix = getMatrix(arrayToSort,colls)
   const matrixXY = getMatrixXYValues(matrix, cellWidth, cellHeight)
