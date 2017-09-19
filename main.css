@@ -12,21 +12,21 @@ ul {
 li {
   display: block;
   position: absolute;
-  width: 20px;
-  height: 20px;
 
   list-style-type: none;
-  background-color: orange;
+  /* background-color: orange; */
+  background-color: black;
   color: lightblue;
   font-size: 100%;
   font-family: sans-serif;
+  color: black;
 }
 li.active {
-  background-color: pink;
+  border: 1px solid orange;
 }
 li.ordered {
-  background-color: green;
+  background-color: black;
 }
 li.min {
-  background-color: blue;
+  border: 1px solid orange;
 }

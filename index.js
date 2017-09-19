@@ -3,27 +3,22 @@
 /* eslint-env browser */
 // const _ = require('lodash')
 
-const FPS = 1
-const NUM_ITEMS = 100
+const FPS = 60
 const COLLS = 10
-const CELL_WIDTH = 20
-const CELL_HEIGHT = 20
-const GUTTER = 2
+const ROWS = 10
 
 function main() /* :void */ { // eslint-disable-line no-unused-vars
   // The input
-  const arrayToSort = makeArrayToSort()
+  const arrayToSort = makeArrayToSort(COLLS, ROWS)
   // The display
   displayGrid(
     arrayToSort,
     COLLS,
-    CELL_WIDTH,
-    CELL_HEIGHT,
-    GUTTER
+    ROWS
   )
   // The animation
   const i = 0
-  displaySetNextCellActive(i)
+  // displaySetNextCellActive(i)
   const animationInterval = getAnimationInterval(FPS)
   const now = window.performance.now()
   const then = now
@@ -49,28 +44,27 @@ function getMatrix (arrayToSort, colls) {
   },[[]])
 }
 
-function getMatrixXYValues (matrix, cellWidth, cellHeight, gutter) {
+function getMatrixXYValues (matrix, cellWidth, cellHeight) {
   return matrix.map((row, currentIndex) => {
     const y = currentIndex * cellHeight
     return row.map((cell, currentIndex) => {
-      const x = currentIndex * cellWidth + currentIndex * gutter
+      const x = currentIndex * cellWidth
       cell.y = y
       cell.x = x
       return cell
     })
   })
-  // body
 }
 
 function displayGrid(
   arrayToSort /* :Array<object> */,
   colls /* :number */,
-  cellWidth /* :number */,
-  cellHeight /* :number */,
-  gutter /* :number */
+  rows /* :number */
 ) /* :void */ {
+  const cellWidth = Math.floor(window.innerWidth / colls)
+  const cellHeight = Math.ceil(window.innerHeight / rows)
   const matrix = getMatrix(arrayToSort,colls)
-  const matrixXY = getMatrixXYValues(matrix, cellWidth, cellHeight, gutter)
+  const matrixXY = getMatrixXYValues(matrix, cellWidth, cellHeight)
   console.log(matrixXY)
   // Make the basic grid container
   const grid = document.createElement('ul')
@@ -78,15 +72,15 @@ function displayGrid(
   document.body.appendChild(grid)
   matrixXY.forEach((row) => {
     row.forEach((cell) => {
-      // const randomNumberText = document.createTextNode(element.value)
-      // console.log('making cell ' + element.value)
       const listItem = document.createElement('li')
       listItem.id = cell.id
       const cellElement = grid
         .appendChild(
           listItem
         )
-      cellElement.textContent = cell.value
+      cellElement.style.opacity = cell.value / 100
+      cellElement.style.width = cellWidth
+      cellElement.style.height = cellHeight
       cellElement.style.top = cell.y
       cellElement.style.left = cell.x
     })
@@ -110,16 +104,16 @@ function animate (
     i < arrayToSort.length &&
     (now - then) >= animationInterval
   ) {
-    selectionSort(arrayToSort,i)
-    displaySetCurrentCellOrdered (i)
+    arrayToSort = selectionSort(arrayToSort,i)
+    // displaySetCurrentCellOrdered (i)
     ++i
+    //  i >= 2 * COLLS ||
     if (
-      now < 20000 && // REMOVE THIS TEMPORARY BRAKE
       i >= arrayToSort.length
     ) {
       return null
     } else {
-      displaySetNextCellActive(i)
+      // displaySetNextCellActive(i)
       // Get ready for next frame by setting then=now
       then = now
     }
@@ -136,6 +130,54 @@ function animate (
   })
 }
 
+function selectionSort(
+  arrayToSort/* :Array<Object> */,
+  i /* :number */
+) /* :Array<Object> */ {
+  if(i >=arrayToSort.length) {
+    return null
+  }
+  const minIndex = minElementIndex(arrayToSort,i)
+  displaySwapCells(arrayToSort[i], arrayToSort[minIndex])
+  return swapElements(arrayToSort,i,minIndex)
+}
+
+function displaySwapCells (iCellData, minCellData) {
+  const iCell = document.getElementById( iCellData.id)
+  const minCell = document.getElementById(minCellData.id)
+  //Move iCell to minCellData.x, minCellData.y
+  console.log(`moving i cell ${iCell.id} to ${Math.ceil(minCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(minCellData.x/(window.innerWidth/COLLS)) + 1}`)
+  iCell.style.top = minCellData.y
+  iCell.style.left = minCellData.x
+  //Move minCell to iCellData.x, iCellData.y
+  console.log(`moving i cell ${minCell.id} to ${Math.ceil(iCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(iCellData.x/(window.innerWidth/COLLS)) + 1}`)
+  minCell.style.top = iCellData.y
+  minCell.style.left = iCellData.x
+  //Give iCell the opacity of minCellData.value / 100
+  console.log(`setting opacity of i cell ${iCell.id} to ${minCellData.value / 100}`)
+  iCell.style.opacity = minCellData.value / 100
+  //Give minCell the opacity of iCellData.value / 100
+  console.log(`setting opacity of min cell ${minCell.id} to ${iCellData.value / 100}`)
+  minCell.style.opacity = iCellData.value / 100
+  //Move iCell to iCellData.x, iCellData.y
+  iCell.style.top = iCellData.y
+  iCell.style.left = iCellData.x
+  //Move minCell to minCellData.x, minCellData.y
+  minCell.style.top = minCellData.y
+  minCell.style.left = minCellData.x
+}
+
+function swapElements(
+  arrayToSort,
+  i,
+  minIndex
+) {
+  const tmpValue = arrayToSort[i].value
+  arrayToSort[i].value = arrayToSort[minIndex].value
+  arrayToSort[minIndex].value = tmpValue
+  return arrayToSort
+}
+
 function displaySetCurrentCellOrdered (i) {
   const currentCell = document.getElementById('_' + i)
   if(!currentCell){
@@ -145,7 +187,6 @@ function displaySetCurrentCellOrdered (i) {
 }
 
 function displaySetNextCellActive (i) {
-  console.log("dispalyCurrentCellActive()");
   const currentCell = document.getElementById('_' + i)
   if(!currentCell){
     throw new Error("Element _" + i + " does not exist.")
@@ -153,28 +194,11 @@ function displaySetNextCellActive (i) {
   currentCell.className = 'active'
 }
 
-function selectionSort(
-  arrayToSort/* :Array<Object> */,
-  i /* :number */
-) /* :void|null */ {
-  if(i >=arrayToSort.length) {
-    return null
-  }
-  const minIndex = minElementIndex(arrayToSort,i)
-  displaySwapCellValues(
-    i,
-    minIndex,
-    arrayToSort[i].value,
-    arrayToSort[minIndex].value
-  )
-  swapElementValues(arrayToSort,i,minIndex)
-}
-
-function makeArrayToSort() /* :Array<Object> */ {
+function makeArrayToSort(colls, rows) /* :Array<Object> */ {
+  const numItems = colls * rows
   const arrayToSort = []
   let randomNumber = 0
-  for(let i = 0; i < NUM_ITEMS; i++){
-    randomNumber = _.random(100)
+  for(let i = 0; i < numItems; i++){ randomNumber = _.random(100)
     arrayToSort.push({
       value: randomNumber,
       id: '_' + i.toString()
@@ -182,37 +206,6 @@ function makeArrayToSort() /* :Array<Object> */ {
   }
   // console.log("The array:", arrayToSort)
   return arrayToSort
-}
-
-function swapElementValues(
-  arrayToSort,
-  currentIndex,
-  minIndex
-) {
-
-  const tmp = arrayToSort[currentIndex].value
-  arrayToSort[currentIndex].value = arrayToSort[minIndex].value
-  arrayToSort[minIndex].value = tmp
-
-  return arrayToSort
-}
-
-function displaySwapCellValues(
-  currentIndex,
-  minIndex,
-  currentCellValue,
-  minCellValue
-) {
-  console.log('Getting current cell ' + '_' + currentIndex)
-  const currentCell = document.getElementById( '_' + currentIndex)
-  console.log('Getting min cell ' + '_' + minIndex)
-  const minCell = document.getElementById('_' + minIndex)
-  if(minCell &&
-    currentCell){
-    minCell.className = 'min'
-    currentCell.textContent = minCellValue
-    minCell.textContent = currentCellValue
-  }
 }
 
 function minElementIndex(
@@ -233,6 +226,5 @@ function minElementIndex(
 module.exports = {
   makeArrayToSort,
   getAnimationInterval,
-  minElementIndex,
-  swapElementValues
+  minElementIndex
 }
