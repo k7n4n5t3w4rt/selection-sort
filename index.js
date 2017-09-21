@@ -3,9 +3,9 @@
 /* eslint-env browser */
 // const _ = require('lodash')
 
-const FPS = 60
-const COLLS = 70
-const ROWS = 70
+const FPS = 1
+const COLLS = 10
+const ROWS = 10
 
 function main() /* :void */ { // eslint-disable-line no-unused-vars
   // The input
@@ -147,24 +147,29 @@ function displaySwapCells (iCellData, minCellData) {
   const minCell = document.getElementById(minCellData.id)
   //Move iCell to minCellData.x, minCellData.y
   console.log(`moving i cell ${iCell.id} to ${Math.ceil(minCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(minCellData.x/(window.innerWidth/COLLS)) + 1}`)
-  iCell.style.top = minCellData.y
-  iCell.style.left = minCellData.x
+  iCell.addEventListener('transitionEnd', function(event) {
+    //Give iCell the opacity of minCellData.value / 100
+    console.log(`setting opacity of i cell ${iCell.id} to ${minCellData.value / 100}`)
+    iCell.style.opacity = minCellData.value / 100
+    //Move iCell to iCellData.x, iCellData.y
+    iCell.style.top = iCellData.y
+    iCell.style.left = iCellData.x
+  }, false)
+  iCell.style.transition = 'translate 1s'
+  iCell.style.transform = `translate(${minCellData.x},${minCellData.y})`
   //Move minCell to iCellData.x, iCellData.y
   console.log(`moving i cell ${minCell.id} to ${Math.ceil(iCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(iCellData.x/(window.innerWidth/COLLS)) + 1}`)
-  minCell.style.top = iCellData.y
-  minCell.style.left = iCellData.x
-  //Give iCell the opacity of minCellData.value / 100
-  console.log(`setting opacity of i cell ${iCell.id} to ${minCellData.value / 100}`)
-  iCell.style.opacity = minCellData.value / 100
-  //Give minCell the opacity of iCellData.value / 100
-  console.log(`setting opacity of min cell ${minCell.id} to ${iCellData.value / 100}`)
-  minCell.style.opacity = iCellData.value / 100
-  //Move iCell to iCellData.x, iCellData.y
-  iCell.style.top = iCellData.y
-  iCell.style.left = iCellData.x
-  //Move minCell to minCellData.x, minCellData.y
-  minCell.style.top = minCellData.y
-  minCell.style.left = minCellData.x
+  // https://developer.mozilla.org/en-US/docs/Web/CSS/transition
+  minCell.addEventListener('transitionEnd', function(event) {
+    //Give minCell the opacity of iCellData.value / 100
+    console.log(`setting opacity of min cell ${minCell.id} to ${iCellData.value / 100}`)
+    minCell.style.opacity = iCellData.value / 100
+    //Move minCell to minCellData.x, minCellData.y
+    minCell.style.top = minCellData.y
+    minCell.style.left = minCellData.x
+  }, false)
+  minCell.style.transition = 'translate 1s'
+  minCell.style.transform = `translate(${iCellData.x},${iCellData.y})`
 }
 
 function swapElements(
