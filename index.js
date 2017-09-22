@@ -142,34 +142,35 @@ function selectionSort(
   return swapElements(arrayToSort,i,minIndex)
 }
 
+function displayMoveCells(
+  movingCell/* :Object */,
+  newValue/* :number */,
+  newX/* :number */,
+  newY/* :number */,
+  oldX/* :number */,
+  oldY/* :number */
+){
+  //Move movingCell to newX, newY
+  movingCell.addEventListener('transitionend', function() {
+    //Give movingCell the opacity of newValue / 100
+    console.log(`setting opacity of i cell ${movingCell.id} to ${newValue / 100}`)
+    movingCell.style.opacity = newValue / 100
+    //Move movingCell to movingCellData.x, movingCellData.y
+    console.log(`Moving currentCell ${movingCell.id} to ${newValue / 100}`)
+    movingCell.style.top = oldY + 'px'
+    movingCell.style.left = oldX + 'px'
+  }, false)
+  console.log(`moving i cell ${movingCell.id} to ${Math.ceil(newY/(window.innerHeight/ROWS)) + 1},${Math.ceil(newX/(window.innerWidth/COLLS)) + 1}`)
+  movingCell.style.transition = 'all 1s ease-out'
+  movingCell.style.top = `${newY}px`
+  movingCell.style.left = `${newX}px`
+}
+
 function displaySwapCells (iCellData, minCellData) {
   const iCell = document.getElementById( iCellData.id)
   const minCell = document.getElementById(minCellData.id)
-  //Move iCell to minCellData.x, minCellData.y
-  console.log(`moving i cell ${iCell.id} to ${Math.ceil(minCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(minCellData.x/(window.innerWidth/COLLS)) + 1}`)
-  iCell.addEventListener('transitionEnd', function(event) {
-    //Give iCell the opacity of minCellData.value / 100
-    console.log(`setting opacity of i cell ${iCell.id} to ${minCellData.value / 100}`)
-    iCell.style.opacity = minCellData.value / 100
-    //Move iCell to iCellData.x, iCellData.y
-    iCell.style.top = iCellData.y
-    iCell.style.left = iCellData.x
-  }, false)
-  iCell.style.transition = 'translate 1s'
-  iCell.style.transform = `translate(${minCellData.x},${minCellData.y})`
-  //Move minCell to iCellData.x, iCellData.y
-  console.log(`moving i cell ${minCell.id} to ${Math.ceil(iCellData.y/(window.innerHeight/ROWS)) + 1},${Math.ceil(iCellData.x/(window.innerWidth/COLLS)) + 1}`)
-  // https://developer.mozilla.org/en-US/docs/Web/CSS/transition
-  minCell.addEventListener('transitionEnd', function(event) {
-    //Give minCell the opacity of iCellData.value / 100
-    console.log(`setting opacity of min cell ${minCell.id} to ${iCellData.value / 100}`)
-    minCell.style.opacity = iCellData.value / 100
-    //Move minCell to minCellData.x, minCellData.y
-    minCell.style.top = minCellData.y
-    minCell.style.left = minCellData.x
-  }, false)
-  minCell.style.transition = 'translate 1s'
-  minCell.style.transform = `translate(${iCellData.x},${iCellData.y})`
+  displayMoveCells(iCell, minCellData.value, minCellData.x, minCellData.y, iCellData.x, iCellData.y)
+  displayMoveCells(minCell, iCellData.value, iCellData.x, iCellData.y, minCellData.x, minCellData.y)
 }
 
 function swapElements(
