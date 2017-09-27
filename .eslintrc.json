@@ -9,6 +9,10 @@
     "promise"
   ],
   "rules": {
-    "no-console": "off"
+    "no-console": "off",
+    "node/no-unsupported-features": "off"
+  },
+  "parserOptions": {
+    "sourceType": "module"
   }
 }

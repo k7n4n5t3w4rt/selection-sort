@@ -2,25 +2,22 @@
   <head>
     <link rel="stylesheet" type="text/css" href="reset.css">
     <link rel="stylesheet" type="text/css" href="main.css">
-    <script src="./node_modules/lodash/lodash.min.js"></script>
     <script>
+      // A stub for the module.exports in index.js
       var module = {}
-      // function require (moduleName) {
-      //   switch(moduleName){
-      //     case 'lodash':
-      //       return _
-      //     case './display.js':
-      //       return {
-
-      //       }
-      //   }
-      // }
+      // Config
+      window.algorithmsConfig = {}
+      window.algorithmsConfig.FPS = .5
+      window.algorithmsConfig.COLLS = 1
+      window.algorithmsConfig.ROWS = 20
     </script>
   </head>
   <body>
-    <script src="./display.js"></script>
-    <script src="./index.js"></script>
-    <script>
+    <div id="selection-sort"></div>
+    <script src="./display.js" type="module"></script>
+    <script src="./index.js" type="module"></script>
+    <script type="module">
+      import { main } from "./index.js"
       document.body.onload = main
     </script>
   </body>

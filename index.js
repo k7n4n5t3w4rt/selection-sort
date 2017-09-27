@@ -1,182 +1,127 @@
 // @flow
 'use strict'
 /* eslint-env browser */
-// const _ = require('lodash')
 
-const FPS = 1
-const COLLS = 10
-const ROWS = 10
+import {
+  displayGrid,
+  setCurrentCellDisplayToActive,
+  clearActiveCellsDisplay,
+  swapActiveCellsDisplay,
+  getAnimationInterval,
+  getClick,
+  setCellDisplay,
+  random,
+  swapCells
+  // $FlowFixMe (Required module not found)
+} from './display.js'
 
-function main() /* :void */ { // eslint-disable-line no-unused-vars
+window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
+window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
+window.algorithmsConfig.COLLS = window.algorithmsConfig.COLLS || 5
+window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 10
+window.algorithmsConfig.ANIMATION_INTERVAL = getAnimationInterval(window.algorithmsConfig.FPS)
+window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS) / 10
+
+export function main() /* :void */ { // eslint-disable-line no-unused-vars
   // The input
-  const arrayToSort = makeArrayToSort(COLLS, ROWS)
+  const arrayToSort = makeArrayToSort(window.algorithmsConfig.COLLS, window.algorithmsConfig.ROWS)
   // The display
   displayGrid(
     arrayToSort,
-    COLLS,
-    ROWS
+    window.algorithmsConfig.COLLS,
+    window.algorithmsConfig.ROWS
   )
-  // The animation
-  const i = 0
-  // displaySetNextCellActive(i)
-  const animationInterval = getAnimationInterval(FPS)
-  const now = window.performance.now()
-  const then = now
-  animate(
-    arrayToSort,
-    i,
-    animationInterval,
-    then,
-    now
-  )
+  selectionSort(arrayToSort, 0)
 }
 
-function getMatrix (arrayToSort, colls) {
-  return arrayToSort.reduce((grid, currentValue, currentIndex) => {
-    const lastIndex = grid.length - 1
-    grid[lastIndex].push(currentValue)
-    if(
-      !((currentIndex + 1) % colls)
-    ){
-      grid.push([])
-    }
-    return grid
-  },[[]])
-}
-
-function getMatrixXYValues (matrix, cellWidth, cellHeight) {
-  return matrix.map((row, currentIndex) => {
-    const y = currentIndex * cellHeight
-    return row.map((cell, currentIndex) => {
-      const x = currentIndex * cellWidth
-      cell.y = y
-      cell.x = x
-      return cell
-    })
-  })
-}
-
-function displayGrid(
-  arrayToSort /* :Array<object> */,
-  colls /* :number */,
-  rows /* :number */
-) /* :void */ {
-  const cellWidth = Math.ceil(window.innerWidth / colls)
-  const cellHeight = Math.ceil(window.innerHeight / rows)
-  const matrix = getMatrix(arrayToSort,colls)
-  const matrixXY = getMatrixXYValues(matrix, cellWidth, cellHeight)
-  console.log(matrixXY)
-  // Make the basic grid container
-  const grid = document.createElement('ul')
-  // $FlowFixMe
-  document.body.appendChild(grid)
-  matrixXY.forEach((row) => {
-    row.forEach((cell) => {
-      const listItem = document.createElement('li')
-      listItem.id = cell.id
-      const cellElement = grid
-        .appendChild(
-          listItem
-        )
-      cellElement.style.opacity = cell.value / 100
-      cellElement.style.width = cellWidth
-      cellElement.style.height = cellHeight
-      cellElement.style.top = cell.y
-      cellElement.style.left = cell.x
-    })
-  })
-}
-
-function getAnimationInterval (
-  fps /* :number */
-) /* :number */ {
-  return 1000 / fps
-}
-
-function animate (
-  arrayToSort /* :Array<Object> */,
-  i /* :number */,
-  animationInterval /* :number */,
-  then /* :number */,
-  now /* :number */
-) /* :void|null */ {
-  if (
-    i < arrayToSort.length &&
-    (now - then) >= animationInterval
-  ) {
-    arrayToSort = selectionSort(arrayToSort,i)
-    // displaySetCurrentCellOrdered (i)
-    ++i
-    //  i >= 2 * COLLS ||
-    if (
-      i >= arrayToSort.length
-    ) {
-      return null
-    } else {
-      // displaySetNextCellActive(i)
-      // Get ready for next frame by setting then=now
-      then = now
-    }
-  }
-  // request another frame
-  requestAnimationFrame((now) => {
-    animate(
-      arrayToSort,
-      i,
-      animationInterval,
-      then,
-      now
-    )
-  })
-}
-
-function selectionSort(
+export function selectionSort(
   arrayToSort/* :Array<Object> */,
   i /* :number */
-) /* :Array<Object> */ {
+) /* :null|void */ {
   if(i >=arrayToSort.length) {
+    setPageReload(--i)
     return null
   }
-  const minIndex = minElementIndex(arrayToSort,i)
-  displaySwapCells(arrayToSort[i], arrayToSort[minIndex])
-  return swapElements(arrayToSort,i,minIndex)
+  setCurrentCellDisplayToActive(i)
+  findMinIndex(arrayToSort,i)
+    .then(minIndex => {
+      // If this one is already in the right position
+      // jump to the next cell and return out
+      if(minIndex === i){
+        skipToNextLoop(arrayToSort,i,minIndex)
+        return null
+      }
+      swapAndLoopAgain(arrayToSort,i,minIndex)
+    }
+  )
 }
 
-function displayMoveCells(
-  movingCell/* :Object */,
-  newValue/* :number */,
-  newX/* :number */,
-  newY/* :number */,
-  oldX/* :number */,
-  oldY/* :number */
-){
-  //Move movingCell to newX, newY
-  movingCell.addEventListener('transitionend', function() {
-    //Give movingCell the opacity of newValue / 100
-    console.log(`setting opacity of i cell ${movingCell.id} to ${newValue / 100}`)
-    movingCell.style.opacity = newValue / 100
-    //Move movingCell to movingCellData.x, movingCellData.y
-    console.log(`Moving currentCell ${movingCell.id} to ${newValue / 100}`)
-    movingCell.style.top = oldY + 'px'
-    movingCell.style.left = oldX + 'px'
-  }, false)
-  console.log(`moving i cell ${movingCell.id} to ${Math.ceil(newY/(window.innerHeight/ROWS)) + 1},${Math.ceil(newX/(window.innerWidth/COLLS)) + 1}`)
-  movingCell.style.transition = 'all 1s ease-out'
-  movingCell.style.top = `${newY}px`
-  movingCell.style.left = `${newX}px`
+export function skipToNextLoop (
+  arrayToSort /* :Array<Object> */,
+  i /* :number */,
+  minIndex /* :number */
+) /* :void */ {
+  setCurrentCellDisplayToActive(i)
+  window.setTimeout(() => {
+    clearActiveCellsDisplay(i, minIndex)
+    selectionSort(arrayToSort, ++i)
+  }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
 }
 
-function displaySwapCells (iCellData, minCellData) {
-  const iCell = document.getElementById( iCellData.id)
-  const minCell = document.getElementById(minCellData.id)
-  displayMoveCells(iCell, minCellData.value, minCellData.x, minCellData.y, iCellData.x, iCellData.y)
-  displayMoveCells(minCell, iCellData.value, iCellData.x, iCellData.y, minCellData.x, minCellData.y)
+export function swapAndLoopAgain(
+  arrayToSort /* :Array<Object> */,
+  i /* :number */,
+  minIndex /* :number */
+) /* :void */ {
+  window.setTimeout(() => {
+    swapCells(arrayToSort, i, minIndex)
+    .then(() => {
+      swapActiveCellsDisplay(i, minIndex)
+      return swapArrayElements(arrayToSort,i,minIndex)
+    })
+    .then((arrayToSort) => {
+      window.setTimeout(() => {
+        clearActiveCellsDisplay(i, minIndex)
+        ++i
+        selectionSort(arrayToSort, i)
+      }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+    })
+  }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
 }
 
-function swapElements(
-  arrayToSort,
-  i,
-  minIndex
+export function findMinIndex(
+  arrayToSort /* :Array<Object> */,
+  j /* :number */
+) /* :Promise<number> */ {
+  let minValue = arrayToSort[j].value
+  let minIndex = j
+  return new Promise((resolve) => {
+    const intervalID = window.setInterval(() => {
+      setCellDisplay(j,'remove','actively-looking')
+      ++j
+      if(j >= arrayToSort.length){
+        window.clearInterval(intervalID)
+        console.log(`Returning ${minIndex}`)
+        setCellDisplay(minIndex,'remove','min')
+        setCellDisplay(minIndex,'remove','actively-looking')
+        setCellDisplay(minIndex,'add','active-min')
+        return resolve(minIndex)
+      }
+      setCellDisplay(j,'add','actively-looking')
+      if ( arrayToSort[j].value < minValue) {
+        setCellDisplay(minIndex,'remove','min')
+        minValue = arrayToSort[j].value
+        minIndex = j
+        setCellDisplay(minIndex,'add','min')
+      }
+    },window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+  })
+}
+
+export function swapArrayElements(
+  arrayToSort/* :Array<Object>*/,
+  i/* :number */,
+  minIndex/* :number */
 ) {
   const tmpValue = arrayToSort[i].value
   arrayToSort[i].value = arrayToSort[minIndex].value
@@ -184,27 +129,14 @@ function swapElements(
   return arrayToSort
 }
 
-function displaySetCurrentCellOrdered (i) {
-  const currentCell = document.getElementById('_' + i)
-  if(!currentCell){
-    throw new Error("Element _" + i + " does not exist.")
-  }
-  currentCell.className = 'ordered'
-}
-
-function displaySetNextCellActive (i) {
-  const currentCell = document.getElementById('_' + i)
-  if(!currentCell){
-    throw new Error("Element _" + i + " does not exist.")
-  }
-  currentCell.className = 'active'
-}
-
-function makeArrayToSort(colls, rows) /* :Array<Object> */ {
+export function makeArrayToSort(
+  colls/* :number */,
+  rows/* :number */
+) /* :Array<Object> */ {
   const numItems = colls * rows
   const arrayToSort = []
   let randomNumber = 0
-  for(let i = 0; i < numItems; i++){ randomNumber = _.random(100)
+  for(let i = 0; i < numItems; i++){ randomNumber = random(100)
     arrayToSort.push({
       value: randomNumber,
       id: '_' + i.toString()
@@ -214,23 +146,14 @@ function makeArrayToSort(colls, rows) /* :Array<Object> */ {
   return arrayToSort
 }
 
-function minElementIndex(
-  arrayToSort /* :Array<number> */,
-  i /* :number */
-) /* :number */ {
-  let minValue = arrayToSort[i].value
-  let minIndex = i
-  for( ++i; i < arrayToSort.length; i++) {
-    if ( arrayToSort[i].value < minValue) {
-      minValue = arrayToSort[i].value
-      minIndex = i
-    }
-  }
-  return minIndex
-}
-
-module.exports = {
-  makeArrayToSort,
-  getAnimationInterval,
-  minElementIndex
+export function setPageReload(
+  lastAtiveElementIndex /* :number */
+) /* :void */ {
+  setCellDisplay(lastAtiveElementIndex,'remove','active')
+  window.setTimeout(
+    () => {
+      document.location.reload()
+    },
+    5000
+  )
 }
