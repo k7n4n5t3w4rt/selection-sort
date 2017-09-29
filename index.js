@@ -13,7 +13,7 @@ import {
   random,
   swapCells
   // $FlowFixMe (Required module not found)
-} from './display.js'
+} from './node_modules/display/index.js'
 
 window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
 window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
