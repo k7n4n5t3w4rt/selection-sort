@@ -1,20 +1,20 @@
 <html>
   <head>
-    <link rel="stylesheet" type="text/css" href="reset.css">
-    <link rel="stylesheet" type="text/css" href="main.css">
+      <link rel="stylesheet" type="text/css" href="./node_modules/display/reset.css">
+      <link rel="stylesheet" type="text/css" href="./node_modules/display/main.css">
+      <link rel="stylesheet" type="text/css" href="./index.css">
     <script>
       // A stub for the module.exports in index.js
       var module = {}
       // Config
       window.algorithmsConfig = {}
       window.algorithmsConfig.FPS = .5
-      window.algorithmsConfig.COLLS = 1
-      window.algorithmsConfig.ROWS = 20
+      window.algorithmsConfig.COLLS = 6
+      window.algorithmsConfig.ROWS = 4
     </script>
   </head>
   <body>
-    <div id="selection-sort"></div>
-    <script src="./display.js" type="module"></script>
+    <script src="./node_modules/display/index.js" type="module"></script>
     <script src="./index.js" type="module"></script>
     <script type="module">
       import { main } from "./index.js"

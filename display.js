@@ -71,7 +71,6 @@ export function setNewCellOpacity(
 ) /* :Object */ {
   // movingCell.style.opacity = newValue / 100
   movingCell.style.background = `rgba(0,0,0,${newValue / 100})`
-  console.log(movingCell.style.background)
   return movingCell
 }
 
@@ -143,14 +142,20 @@ export function swapCells (
   const minCellData = arrayToSort[minIndex]
   const iCell = document.getElementById( iCellData.id) || {}
   const minCell = document.getElementById(minCellData.id) || {}
+  const transitionSpeed = getTransitionSpeed(
+    iCellData.x/* :number */,
+    iCellData.y/* :number */,
+    minCellData.x/* :number */,
+    minCellData.y/* :number */
+  )
   return Promise.all(
     [
-      moveCell(iCell, minCellData.x, minCellData.y)
+      moveCell(iCell, minCellData.x, minCellData.y,transitionSpeed)
         .then(iCell => {
           moveCellBackQuickly(iCell, iCellData.x, iCellData.y)
           setNewCellOpacity(iCell, minCellData.value)
       }),
-      moveCell(minCell, iCellData.x, iCellData.y)
+      moveCell(minCell, iCellData.x, iCellData.y,transitionSpeed)
         .then(minCell => {
           moveCellBackQuickly(minCell, minCellData.x, minCellData.y)
           setNewCellOpacity(minCell, iCellData.value)
@@ -163,7 +168,8 @@ export function swapCells (
 export function moveCell(
   movingCell/* :Object */,
   newX/* :number */,
-  newY/* :number */
+  newY/* :number */,
+  transitionSpeed/* :number */
 ) /* :Object */ {
   if(!movingCell.id){
     throw new Error('movingCell() called without an element to move')
@@ -179,11 +185,35 @@ export function moveCell(
     }, false)
     requestAnimationFrame(() => {
       //console.log(`moving cell ${movingCell.id} to ${Math.ceil(newY/(window.innerHeight/ROWS)) + 1},${Math.ceil(newX/(window.innerWidth/COLLS)) + 1}`)
-      movingCell.style.transition = `left ${window.algorithmsConfig.ANIMATION_INTERVAL}s ease-out, top ${window.algorithmsConfig.ANIMATION_INTERVAL}s ease-out` // eslint-disable-line no-undef
+      console.log("transitionSpeed: ", transitionSpeed)
+      movingCell.style.transition = `left ${transitionSpeed}s linear, top ${transitionSpeed}s linear`
       movingCell.style.top = `${newY}px`
       movingCell.style.left = `${newX}px`
     })
   })
+}
+
+export function getTransitionSpeed (
+  currentX/* :number */,
+  currentY/* :number */,
+  newX/* :number */,
+  newY/* :number */
+) /* :number */ {
+  // Constants
+  const colls = window.algorithmsConfig.COLLS
+  const rows = window.algorithmsConfig.ROWS
+  const selectionSort = document.getElementById('selection-sort') || document.body
+  const cellWidth = Math.ceil(selectionSort.clientWidth / colls)
+  const cellHeight = Math.ceil(selectionSort.clientHeight / rows)
+  const x = newX - currentX
+  const y = newY - currentY
+  const distance = Math.sqrt(Math.pow(x,2)+Math.pow(y,2))
+  const maxX = colls*cellWidth
+  const maxY = rows*cellHeight
+  const maxDistance = Math.sqrt(Math.pow(maxX,2)+Math.pow(maxY,2))
+  const distanceFraction = distance / maxDistance
+  console.log(window.algorithmsConfig.ANIMATION_INTERVAL * distanceFraction)
+  return window.algorithmsConfig.ANIMATION_INTERVAL * distanceFraction
 }
 
 export function moveCellBackQuickly (

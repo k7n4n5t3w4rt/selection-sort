@@ -22,7 +22,7 @@ window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 10
 window.algorithmsConfig.ANIMATION_INTERVAL = getAnimationInterval(window.algorithmsConfig.FPS)
 window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS) / 10
 
-export function main() /* :void */ { // eslint-disable-line no-unused-vars
+export function main() /* :void */ {
   // The input
   const arrayToSort = makeArrayToSort(window.algorithmsConfig.COLLS, window.algorithmsConfig.ROWS)
   // The display
@@ -83,8 +83,10 @@ export function swapAndLoopAgain(
       window.setTimeout(() => {
         clearActiveCellsDisplay(i, minIndex)
         ++i
-        selectionSort(arrayToSort, i)
       }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+      window.setTimeout(() => {
+        selectionSort(arrayToSort, i)
+      }, window.algorithmsConfig.CLICK*2) // eslint-disable-line no-undef
     })
   }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
 }
@@ -101,7 +103,6 @@ export function findMinIndex(
       ++j
       if(j >= arrayToSort.length){
         window.clearInterval(intervalID)
-        console.log(`Returning ${minIndex}`)
         setCellDisplay(minIndex,'remove','min')
         setCellDisplay(minIndex,'remove','actively-looking')
         setCellDisplay(minIndex,'add','active-min')

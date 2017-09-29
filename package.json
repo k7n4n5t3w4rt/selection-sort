@@ -27,6 +27,7 @@
   },
   "homepage": "https://github.com/k7n4n5t3w4rt/selection-sort#readme",
   "dependencies": {
+    "display": "git+ssh://git@github.com/k7n4n5t3w4rt/algorithms-display.git",
     "lodash": "^4.17.4"
   },
   "devDependencies": {
