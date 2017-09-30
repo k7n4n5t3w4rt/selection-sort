@@ -17,7 +17,7 @@ import {
 window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
 window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
 window.algorithmsConfig.COLLS = window.algorithmsConfig.COLLS || 5
-window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 10
+window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 5
 window.algorithmsConfig.ANIMATION_INTERVAL = getAnimationInterval(window.algorithmsConfig.FPS)
 window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS) / 10
 
