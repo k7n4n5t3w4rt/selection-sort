@@ -39,7 +39,9 @@ export function selectionSort(
   i /* :number */
 ) /* :null|void */ {
   if(i >=arrayToSort.length) {
-    setPageReload(--i)
+    if(window.algorithmsConfig.LOOP) {
+      setPageReload(--i)
+    }
     return null
   }
   setCurrentCellDisplayToActive(i)
