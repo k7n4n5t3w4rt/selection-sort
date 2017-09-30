@@ -10,10 +10,9 @@ import {
   getAnimationInterval,
   getClick,
   setCellDisplay,
-  random,
   swapCells
   // $FlowFixMe (Required module not found)
-} from '/node_modules/display/index.js'
+} from '/node_modules/algorithms-display/index.js'
 
 window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
 window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
@@ -139,7 +138,7 @@ export function makeArrayToSort(
   const numItems = colls * rows
   const arrayToSort = []
   let randomNumber = 0
-  for(let i = 0; i < numItems; i++){ randomNumber = random(100)
+  for(let i = 0; i < numItems; i++){ randomNumber = Math.random()
     arrayToSort.push({
       value: randomNumber,
       id: '_' + i.toString()

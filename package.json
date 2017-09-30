@@ -1,6 +1,6 @@
 {
   "name": "selection-sort",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "The standard selection sort algorithm with a graphic visualisation",
   "main": "index.js",
   "engines": {
