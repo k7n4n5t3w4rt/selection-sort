@@ -19,7 +19,7 @@ window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
 window.algorithmsConfig.COLLS = window.algorithmsConfig.COLLS || 5
 window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 5
 window.algorithmsConfig.ANIMATION_INTERVAL = getAnimationInterval(window.algorithmsConfig.FPS)
-window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS) / 10
+window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS)
 
 export function main() /* :void */ {
   // The input
@@ -28,7 +28,8 @@ export function main() /* :void */ {
   displayGrid(
     arrayToSort,
     window.algorithmsConfig.COLLS,
-    window.algorithmsConfig.ROWS
+    window.algorithmsConfig.ROWS,
+    'selection-sort'
   )
   selectionSort(arrayToSort, 0)
 }
