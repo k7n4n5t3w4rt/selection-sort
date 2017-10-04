@@ -10,21 +10,14 @@ import {
 // The display
 const selectionSortD = new Display('selection-sort')
 
-window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
-window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
-window.algorithmsConfig.COLLS = window.algorithmsConfig.COLLS || 5
-window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 5
-window.algorithmsConfig.ANIMATION_INTERVAL = selectionSortD.getAnimationInterval(window.algorithmsConfig.FPS)
-window.algorithmsConfig.CLICK = selectionSortD.getClick(window.algorithmsConfig.FPS)
-
 export function selectionSort() /* :void */ {
   // The input
-  const arrayToSort = makeArrayToSort(window.algorithmsConfig.COLLS, window.algorithmsConfig.ROWS)
+  const arrayToSort = makeArrayToSort(selectionSortD.COLLS, selectionSortD.ROWS)
   // The display
   selectionSortD.displayGrid(
     arrayToSort,
-    window.algorithmsConfig.COLLS,
-    window.algorithmsConfig.ROWS
+    selectionSortD.COLLS,
+    selectionSortD.ROWS
   )
   loop(arrayToSort, 0)
 }
@@ -34,7 +27,7 @@ export function loop(
   i /* :number */
 ) /* :null|void */ {
   if(i >=arrayToSort.length) {
-    if(window.algorithmsConfig.LOOP) {
+    if(selectionSortD.LOOP) {
       setPageReload(--i)
     }
     return null
@@ -62,7 +55,7 @@ export function skipToNextLoop (
   window.setTimeout(() => {
     selectionSortD.clearActiveCellsDisplay(i, minIndex)
     loop(arrayToSort, ++i)
-  }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+  }, selectionSortD.CLICK*1) // eslint-disable-line no-undef
 }
 
 export function swapAndLoopAgain(
@@ -80,12 +73,12 @@ export function swapAndLoopAgain(
       window.setTimeout(() => {
         selectionSortD.clearActiveCellsDisplay(i, minIndex)
         ++i
-      }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+      }, selectionSortD.CLICK*1) // eslint-disable-line no-undef
       window.setTimeout(() => {
         loop(arrayToSort, i)
-      }, window.algorithmsConfig.CLICK*2) // eslint-disable-line no-undef
+      }, selectionSortD.CLICK*2) // eslint-disable-line no-undef
     })
-  }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+  }, selectionSortD.CLICK*1) // eslint-disable-line no-undef
 }
 
 export function findMinIndex(
@@ -112,7 +105,7 @@ export function findMinIndex(
         minIndex = j
         selectionSortD.setCellDisplay(minIndex,'add','min')
       }
-    },window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
+    },selectionSortD.CLICK*1) // eslint-disable-line no-undef
   })
 }
 
