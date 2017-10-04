@@ -3,38 +3,33 @@
 /* eslint-env browser */
 
 import {
-  displayGrid,
-  setCurrentCellDisplayToActive,
-  clearActiveCellsDisplay,
-  swapActiveCellsDisplay,
-  getAnimationInterval,
-  getClick,
-  setCellDisplay,
-  swapCells
+  Display
   // $FlowFixMe (Required module not found)
 } from '/node_modules/algorithms-display/index.js'
+
+// The display
+const selectionSortD = new Display('selection-sort')
 
 window.algorithmsConfig = window.algorithmsConfig || {} // eslint-disable-line no-unused-vars
 window.algorithmsConfig.FPS = window.algorithmsConfig.FPS || .5
 window.algorithmsConfig.COLLS = window.algorithmsConfig.COLLS || 5
 window.algorithmsConfig.ROWS = window.algorithmsConfig.ROWS || 5
-window.algorithmsConfig.ANIMATION_INTERVAL = getAnimationInterval(window.algorithmsConfig.FPS)
-window.algorithmsConfig.CLICK = getClick(window.algorithmsConfig.FPS)
+window.algorithmsConfig.ANIMATION_INTERVAL = selectionSortD.getAnimationInterval(window.algorithmsConfig.FPS)
+window.algorithmsConfig.CLICK = selectionSortD.getClick(window.algorithmsConfig.FPS)
 
-export function main() /* :void */ {
+export function selectionSort() /* :void */ {
   // The input
   const arrayToSort = makeArrayToSort(window.algorithmsConfig.COLLS, window.algorithmsConfig.ROWS)
   // The display
-  displayGrid(
+  selectionSortD.displayGrid(
     arrayToSort,
     window.algorithmsConfig.COLLS,
-    window.algorithmsConfig.ROWS,
-    'selection-sort'
+    window.algorithmsConfig.ROWS
   )
-  selectionSort(arrayToSort, 0)
+  loop(arrayToSort, 0)
 }
 
-export function selectionSort(
+export function loop(
   arrayToSort/* :Array<Object> */,
   i /* :number */
 ) /* :null|void */ {
@@ -44,7 +39,7 @@ export function selectionSort(
     }
     return null
   }
-  setCurrentCellDisplayToActive(i)
+  selectionSortD.setCurrentCellDisplayToActive(i)
   findMinIndex(arrayToSort,i)
     .then(minIndex => {
       // If this one is already in the right position
@@ -63,10 +58,10 @@ export function skipToNextLoop (
   i /* :number */,
   minIndex /* :number */
 ) /* :void */ {
-  setCurrentCellDisplayToActive(i)
+  selectionSortD.setCurrentCellDisplayToActive(i)
   window.setTimeout(() => {
-    clearActiveCellsDisplay(i, minIndex)
-    selectionSort(arrayToSort, ++i)
+    selectionSortD.clearActiveCellsDisplay(i, minIndex)
+    loop(arrayToSort, ++i)
   }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
 }
 
@@ -76,18 +71,18 @@ export function swapAndLoopAgain(
   minIndex /* :number */
 ) /* :void */ {
   window.setTimeout(() => {
-    swapCells(arrayToSort, i, minIndex)
+    selectionSortD.swapCells(arrayToSort, i, minIndex)
     .then(() => {
-      swapActiveCellsDisplay(i, minIndex)
+      selectionSortD.swapActiveCellsDisplay(i, minIndex)
       return swapArrayElements(arrayToSort,i,minIndex)
     })
     .then((arrayToSort) => {
       window.setTimeout(() => {
-        clearActiveCellsDisplay(i, minIndex)
+        selectionSortD.clearActiveCellsDisplay(i, minIndex)
         ++i
       }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
       window.setTimeout(() => {
-        selectionSort(arrayToSort, i)
+        loop(arrayToSort, i)
       }, window.algorithmsConfig.CLICK*2) // eslint-disable-line no-undef
     })
   }, window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
@@ -101,21 +96,21 @@ export function findMinIndex(
   let minIndex = j
   return new Promise((resolve) => {
     const intervalID = window.setInterval(() => {
-      setCellDisplay(j,'remove','actively-looking')
+      selectionSortD.setCellDisplay(j,'remove','actively-looking')
       ++j
       if(j >= arrayToSort.length){
         window.clearInterval(intervalID)
-        setCellDisplay(minIndex,'remove','min')
-        setCellDisplay(minIndex,'remove','actively-looking')
-        setCellDisplay(minIndex,'add','active-min')
+        selectionSortD.setCellDisplay(minIndex,'remove','min')
+        selectionSortD.setCellDisplay(minIndex,'remove','actively-looking')
+        selectionSortD.setCellDisplay(minIndex,'add','active-min')
         return resolve(minIndex)
       }
-      setCellDisplay(j,'add','actively-looking')
+      selectionSortD.setCellDisplay(j,'add','actively-looking')
       if ( arrayToSort[j].value < minValue) {
-        setCellDisplay(minIndex,'remove','min')
+        selectionSortD.setCellDisplay(minIndex,'remove','min')
         minValue = arrayToSort[j].value
         minIndex = j
-        setCellDisplay(minIndex,'add','min')
+        selectionSortD.setCellDisplay(minIndex,'add','min')
       }
     },window.algorithmsConfig.CLICK*1) // eslint-disable-line no-undef
   })
@@ -152,7 +147,7 @@ export function makeArrayToSort(
 export function setPageReload(
   lastAtiveElementIndex /* :number */
 ) /* :void */ {
-  setCellDisplay(lastAtiveElementIndex,'remove','active')
+  selectionSortD.setCellDisplay(lastAtiveElementIndex,'remove','active')
   window.setTimeout(
     () => {
       document.location.reload()
