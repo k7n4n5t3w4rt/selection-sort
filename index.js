@@ -8,27 +8,36 @@ import {
 } from '/node_modules/algorithms-display/index.js'
 
 export function selectionSort(
-  config/* :Object */ = {}
+  {
+    CONTAINER_ID = 'NOT_SET',
+    SHOW_WORKING = true,
+    FPS = 10,
+    COLS = 5,
+    CLICK = 1,
+    ROWS = 5,
+    MAX_SECONDS_TRANSITION_INTERVAL = 1,
+    CONSTANT_TRANSITION_SPEED = false
+  }/* :Object */
 ) /* :void */ {
-  // Set the config with defaults if necessary
-  config.CONTAINER_ID = config.CONTAINER_ID || 'NOT_SET'
-  config.SHOW_WORKING = config.SHOW_WORKING || true
-  config.FPS = config.FPS || 10
+  const config = {
+    CONTAINER_ID,
+    SHOW_WORKING,
+    FPS,
+    CLICK,
+    COLS,
+    ROWS,
+    MAX_SECONDS_TRANSITION_INTERVAL,
+    CONSTANT_TRANSITION_SPEED
+  }
   config.CLICK = getClick(config.FPS)
-  config.COLLS = config.COLLS || 5
-  config.ROWS = config.ROWS || 5
-  config.MAX_SECONDS_TRANSITION_INTERVAL = config.MAX_SECONDS_TRANSITION_INTERVAL || 1
-  config.CONSTANT_TRANSITION_SPEED = config.CONSTANT_TRANSITION_SPEED || false
-
   // The display
   const selectionSortD = Display(config)
-
   // The input
-  const a = makeArrayToSort(config.COLLS, config.ROWS)
+  const a = makeArrayToSort(config.COLS, config.ROWS)
   // The display
   selectionSortD.displayGrid(
     a,
-    config.COLLS,
+    config.COLS,
     config.ROWS
   )
 
@@ -103,6 +112,7 @@ export function selectionSort(
       return 0
     }
     return 1000 / fps
+    // return 1000 / fps
   }
 
   function findMinIndex (
@@ -145,10 +155,10 @@ export function selectionSort(
   }
 
   function makeArrayToSort(
-    colls/* :number */,
+    cols/* :number */,
     rows/* :number */
   ) /* :Array<Object> */ {
-    const numItems = colls * rows
+    const numItems = cols * rows
     const a = []
     let randomNumber = 0
     for(let i = 0; i < numItems; i++){ randomNumber = Math.random()
