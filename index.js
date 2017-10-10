@@ -186,3 +186,8 @@ export function selectionSort(
   loop(a, 0)
 }
 
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    selectionSort
+  }
+}
