@@ -1,27 +1,35 @@
 <html>
   <head>
-      <link rel="stylesheet" type="text/css" href="./node_modules/display/reset.css">
-      <link rel="stylesheet" type="text/css" href="./node_modules/display/main.css">
-      <link rel="stylesheet" type="text/css" href="./index.css">
+    <link rel="stylesheet" type="text/css" href="./node_modules/algorithms-display/reset.css">
+    <link rel="stylesheet" type="text/css" href="./node_modules/algorithms-display/main.css">
+    <link rel="stylesheet" type="text/css" href="./index.css">
     <script>
-      // A stub for the module.exports in index.js
-      var module = {}
       // Config
-      window.algorithmsConfig = {
-        FPS: .5,
-        COLLS: 20,
-        ROWS: 1,
+      const sharedConfig = {
+        FPS: 20,
+        MAX_SECONDS_TRANSITION_INTERVAL: 1,
+        COLS: 10,
+        ROWS: 10,
         SHOW_WORKING: true,
-        LOOP: true
+        LOOP: true,
+        CONSTANT_TRANSITION_SPEED: false
       }
     </script>
   </head>
   <body>
-    <script src="./node_modules/display/index.js" type="module"></script>
+    <!-- SELECTION-SORT -->
     <script src="./index.js" type="module"></script>
+    <!-- SELECTION-SORT -->
     <script type="module">
-      import { main } from "./index.js"
-      document.body.onload = main
+      import { selectionSort } from "./index.js"
+      document.body.onload = () => {
+        selectionSort(Object.assign(
+          sharedConfig,
+          {
+            CONTAINER_ID:'selection-sort'
+          }
+        ))
+      }
     </script>
   </body>
 </html>
