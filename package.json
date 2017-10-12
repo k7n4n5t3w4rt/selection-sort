@@ -1,33 +1,16 @@
 {
   "name": "selection-sort",
-  "version": "1.0.6",
   "description": "The standard selection sort algorithm with a graphic visualisation",
-  "main": "index.js",
-  "engines": {
-    "node": ">=8",
-    "npm": ">=5"
+  "version": "1.0.6",
+  "@std/esm": {
+    "esm": "js"
   },
-  "scripts": {
-    "test": "tape test.js",
-    "start": "browser-sync start --server --files *.css *.html *.js",
-    "eslint": "eslint --fix --cache .",
-    "pretest": "npm run eslint && npm run remark && npm run fixpack",
-    "remark": "remark . --use remark-preset-lint-recommended",
-    "flow_check": "flow check",
-    "fixpack": "fixpack"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+ssh://git@github.com/k7n4n5t3w4rt/selection-sort.git"
-  },
-  "author": "",
-  "license": "MIT",
   "bugs": {
     "url": "https://github.com/k7n4n5t3w4rt/selection-sort/issues"
   },
-  "homepage": "https://github.com/k7n4n5t3w4rt/selection-sort#readme",
   "dependencies": {
-    "display": "git+ssh://git@github.com/k7n4n5t3w4rt/algorithms-display.git",
+    "@std/esm": "^0.11.3",
+    "algorithms-display": "git+ssh://git@github.com/k7n4n5t3w4rt/algorithms-display.git",
     "lodash": "^4.17.4"
   },
   "devDependencies": {
@@ -42,5 +25,25 @@
     "remark-preset-lint-recommended": "^3.0.1",
     "tape": "^4.8.0"
   },
-  "keywords": []
+  "engines": {
+    "node": ">=8",
+    "npm": ">=5"
+  },
+  "homepage": "https://github.com/k7n4n5t3w4rt/selection-sort#readme",
+  "keywords": [],
+  "license": "MIT",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/k7n4n5t3w4rt/selection-sort.git"
+  },
+  "scripts": {
+    "eslint": "eslint --fix --cache .",
+    "fixpack": "fixpack",
+    "flow_check": "flow check",
+    "pretest": "npm run eslint && npm run remark && npm run fixpack",
+    "remark": "remark . --use remark-preset-lint-recommended",
+    "start": "browser-sync start --server --files *.css *.html *.js",
+    "test": "tape index.test.js"
+  }
 }

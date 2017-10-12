@@ -5,7 +5,7 @@
     <link rel="stylesheet" type="text/css" href="./index.css">
     <script>
       // Config
-      const sharedConfig = {
+      const config = {
         FPS: 20,
         MAX_SECONDS_TRANSITION_INTERVAL: 1,
         COLS: 10,
@@ -21,14 +21,13 @@
     <script src="./index.js" type="module"></script>
     <!-- SELECTION-SORT -->
     <script type="module">
+      import { Display } from "./node_modules/algorithms-display/index.js"
       import { selectionSort } from "./index.js"
       document.body.onload = () => {
-        selectionSort(Object.assign(
-          sharedConfig,
-          {
-            CONTAINER_ID:'selection-sort'
-          }
-        ))
+        selectionSort(
+          config,
+          Display
+        )
       }
     </script>
   </body>

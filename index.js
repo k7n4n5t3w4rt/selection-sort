@@ -2,11 +2,6 @@
 'use strict'
 /* eslint-env browser */
 
-import {
-  Display
-  // $FlowFixMe (Required module not found)
-} from '/node_modules/algorithms-display/index.js'
-
 export function selectionSort(
   {
     CONTAINER_ID = 'NOT_SET',
@@ -17,7 +12,8 @@ export function selectionSort(
     ROWS = 5,
     MAX_SECONDS_TRANSITION_INTERVAL = 1,
     CONSTANT_TRANSITION_SPEED = false
-  }/* :Object */
+  }/* :Object */,
+  Display/* :function */
 ) /* :void */ {
   const config = {
     CONTAINER_ID,
@@ -186,8 +182,9 @@ export function selectionSort(
   loop(a, 0)
 }
 
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    selectionSort
-  }
+export function returnArrayForTest() /* :Array<Object> */ {
+  const a = []
+  a.push({})
+  //
+  return a
 }
