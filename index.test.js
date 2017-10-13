@@ -32,9 +32,17 @@ test('getClick returns milliseconds', (t) => {
 // ----------------------------------------------
 // TEST
 // ----------------------------------------------
+test('makeArrayToSort returns an array', (t) => {
+  t.plan(1)
+  t.assert(Array.isArray(code.selectionSort(config, fakeDisplay).makeArrayToSort()))
+})
+
+// ----------------------------------------------
+// TEST
+// ----------------------------------------------
 test('minElementIndex returns the index of the smallest value of the remaining part of the array', (t) => {
   t.plan(3)
-  const arrayToSort = [
+  const a = [
     {
       value: 9,
       id: '_9'
@@ -52,15 +60,15 @@ test('minElementIndex returns the index of the smallest value of the remaining p
       id: '_3'
     }
   ]
-  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 1)
+  code.selectionSort(config, fakeDisplay).findMinIndex(a, 1)
     .then((result) => {
       t.assert(result === 1)
     })
-  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 0)
+  code.selectionSort(config, fakeDisplay).findMinIndex(a, 0)
     .then((result) => {
       t.assert(result === 1)
     })
-  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 2)
+  code.selectionSort(config, fakeDisplay).findMinIndex(a, 2)
     .then((result) => {
       t.assert(result === 2)
     })

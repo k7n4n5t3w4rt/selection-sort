@@ -13,7 +13,7 @@ export function selectionSort (
     MAX_SECONDS_TRANSITION_INTERVAL = 2,
     CONSTANT_TRANSITION_SPEED = false
   }/* :Object */,
-  Display/* :function */
+  algorithmsDisplay/* :function */
 ) /* :Object */ {
   const config = {
     CONTAINER_ID,
@@ -27,7 +27,7 @@ export function selectionSort (
   }
   config.CLICK = getClick(config.FPS)
   // The display
-  const selectionSortD = Display(config)
+  const D = algorithmsDisplay(config)
 
   function loop (
     a/* :Array<Object> */,
@@ -39,7 +39,7 @@ export function selectionSort (
       }
       return null
     }
-    selectionSortD.setCurrentCellDisplayToActive(i)
+    D.setCurrentCellDisplayToActive(i)
     findMinIndex(a, i)
       .then(minIndex => {
         // If this one is already in the right position
@@ -58,9 +58,9 @@ export function selectionSort (
     i /* :number */,
     minIndex /* :number */
   ) /* :void */ {
-    selectionSortD.setCurrentCellDisplayToActive(i)
+    D.setCurrentCellDisplayToActive(i)
     setTimeout(() => {
-      selectionSortD.clearActiveCellsDisplay(i, minIndex)
+      D.clearActiveCellsDisplay(i, minIndex)
       loop(a, ++i)
     }, config.CLICK * 1) // eslint-disable-line no-undef
   }
@@ -71,14 +71,14 @@ export function selectionSort (
     minIndex /* :number */
   ) /* :void */ {
     setTimeout(() => {
-      selectionSortD.swapCells(a, i, minIndex)
+      D.swapCells(a, i, minIndex)
         .then(() => {
-          selectionSortD.swapActiveCellsDisplay(i, minIndex)
+          D.swapActiveCellsDisplay(i, minIndex)
           return swapArrayElements(a, i, minIndex)
         })
         .then((a) => {
           setTimeout(() => {
-            selectionSortD.clearActiveCellsDisplay(i, minIndex)
+            D.clearActiveCellsDisplay(i, minIndex)
             ++i
           }, config.CLICK * 1) // eslint-disable-line no-undef
           setTimeout(() => {
@@ -110,21 +110,21 @@ export function selectionSort (
     let minIndex = j
     return new Promise((resolve) => {
       const intervalID = setInterval(() => {
-        selectionSortD.setCellDisplay(j, 'remove', 'actively-looking')
+        D.setCellDisplay(j, 'remove', 'actively-looking')
         ++j
         if (j >= a.length) {
           clearInterval(intervalID)
-          selectionSortD.setCellDisplay(minIndex, 'remove', 'min')
-          selectionSortD.setCellDisplay(minIndex, 'remove', 'actively-looking')
-          selectionSortD.setCellDisplay(minIndex, 'add', 'active-min')
+          D.setCellDisplay(minIndex, 'remove', 'min')
+          D.setCellDisplay(minIndex, 'remove', 'actively-looking')
+          D.setCellDisplay(minIndex, 'add', 'active-min')
           return resolve(minIndex)
         }
-        selectionSortD.setCellDisplay(j, 'add', 'actively-looking')
+        D.setCellDisplay(j, 'add', 'actively-looking')
         if (a[j].value < minValue) {
-          selectionSortD.setCellDisplay(minIndex, 'remove', 'min')
+          D.setCellDisplay(minIndex, 'remove', 'min')
           minValue = a[j].value
           minIndex = j
-          selectionSortD.setCellDisplay(minIndex, 'add', 'min')
+          D.setCellDisplay(minIndex, 'add', 'min')
         }
       }, config.CLICK * 1) // eslint-disable-line no-undef
     })
@@ -134,7 +134,7 @@ export function selectionSort (
     a/* :Array<Object> */,
     i/* :number */,
     minIndex/* :number */
-  ) {
+  ) /* :Array<Object> */ {
     const tmpValue = a[i].value
     a[i].value = a[minIndex].value
     a[minIndex].value = tmpValue
@@ -162,7 +162,7 @@ export function selectionSort (
   function setPageReload (
     lastAtiveElementIndex /* :number */
   ) /* :void */ {
-    selectionSortD.setCellDisplay(lastAtiveElementIndex, 'remove', 'active')
+    D.setCellDisplay(lastAtiveElementIndex, 'remove', 'active')
     setTimeout(
       () => {
         if (document && document.location) {
@@ -178,7 +178,7 @@ export function selectionSort (
       // The input
       const a = makeArrayToSort(config.COLS, config.ROWS)
       // The display
-      selectionSortD.displayGrid(
+      D.displayGrid(
         a,
         config.COLS,
         config.ROWS
