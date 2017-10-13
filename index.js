@@ -11,7 +11,8 @@ export function selectionSort (
     CLICK = 1,
     ROWS = 5,
     MAX_SECONDS_TRANSITION_INTERVAL = 2,
-    CONSTANT_TRANSITION_SPEED = false
+    CONSTANT_TRANSITION_SPEED = false,
+    LOOP = true
   }/* :Object */,
   algorithmsDisplay/* :function */
 ) /* :Object */ {
@@ -23,7 +24,8 @@ export function selectionSort (
     COLS,
     ROWS,
     MAX_SECONDS_TRANSITION_INTERVAL,
-    CONSTANT_TRANSITION_SPEED
+    CONSTANT_TRANSITION_SPEED,
+    LOOP
   }
   config.CLICK = getClick(config.FPS)
   // The display
