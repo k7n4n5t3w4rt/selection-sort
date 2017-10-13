@@ -2,7 +2,7 @@
 'use strict'
 /* eslint-env browser */
 
-export function selectionSort(
+export function selectionSort (
   {
     CONTAINER_ID = 'NOT_SET',
     SHOW_WORKING = true,
@@ -10,11 +10,11 @@ export function selectionSort(
     COLS = 5,
     CLICK = 1,
     ROWS = 5,
-    MAX_SECONDS_TRANSITION_INTERVAL = 1,
+    MAX_SECONDS_TRANSITION_INTERVAL = 2,
     CONSTANT_TRANSITION_SPEED = false
   }/* :Object */,
   Display/* :function */
-) /* :void */ {
+) /* :Object */ {
   const config = {
     CONTAINER_ID,
     SHOW_WORKING,
@@ -28,37 +28,29 @@ export function selectionSort(
   config.CLICK = getClick(config.FPS)
   // The display
   const selectionSortD = Display(config)
-  // The input
-  const a = makeArrayToSort(config.COLS, config.ROWS)
-  // The display
-  selectionSortD.displayGrid(
-    a,
-    config.COLS,
-    config.ROWS
-  )
 
-  function loop(
+  function loop (
     a/* :Array<Object> */,
     i /* :number */
   ) /* :null|void */ {
-    if(i >=a.length) {
-      if(config.LOOP) {
+    if (i >= a.length) {
+      if (config.LOOP) {
         setPageReload(--i)
       }
       return null
     }
     selectionSortD.setCurrentCellDisplayToActive(i)
-    findMinIndex(a,i)
+    findMinIndex(a, i)
       .then(minIndex => {
         // If this one is already in the right position
         // jump to the next cell and return out
-        if(minIndex === i){
-          skipToNextLoop(a,i,minIndex)
+        if (minIndex === i) {
+          skipToNextLoop(a, i, minIndex)
           return null
         }
-        swapAndLoopAgain(a,i,minIndex)
+        swapAndLoopAgain(a, i, minIndex)
       }
-    )
+      )
   }
 
   function skipToNextLoop (
@@ -67,44 +59,43 @@ export function selectionSort(
     minIndex /* :number */
   ) /* :void */ {
     selectionSortD.setCurrentCellDisplayToActive(i)
-    window.setTimeout(() => {
+    setTimeout(() => {
       selectionSortD.clearActiveCellsDisplay(i, minIndex)
       loop(a, ++i)
-    }, config.CLICK*1) // eslint-disable-line no-undef
+    }, config.CLICK * 1) // eslint-disable-line no-undef
   }
 
-  function swapAndLoopAgain(
+  function swapAndLoopAgain (
     a /* :Array<Object> */,
     i /* :number */,
     minIndex /* :number */
   ) /* :void */ {
-    window.setTimeout(() => {
+    setTimeout(() => {
       selectionSortD.swapCells(a, i, minIndex)
-      .then(() => {
-
-        selectionSortD.swapActiveCellsDisplay(i, minIndex)
-        return swapArrayElements(a,i,minIndex)
-      })
-      .then((a) => {
-        window.setTimeout(() => {
-          selectionSortD.clearActiveCellsDisplay(i, minIndex)
-          ++i
-        }, config.CLICK*1) // eslint-disable-line no-undef
-        window.setTimeout(() => {
-          loop(a, i)
-        }, config.CLICK*2) // eslint-disable-line no-undef
-      })
-      .catch((e) => {
-        console.error(e)
-        throw new Error(e)
-      })
-    }, config.CLICK*1) // eslint-disable-line no-undef
+        .then(() => {
+          selectionSortD.swapActiveCellsDisplay(i, minIndex)
+          return swapArrayElements(a, i, minIndex)
+        })
+        .then((a) => {
+          setTimeout(() => {
+            selectionSortD.clearActiveCellsDisplay(i, minIndex)
+            ++i
+          }, config.CLICK * 1) // eslint-disable-line no-undef
+          setTimeout(() => {
+            loop(a, i)
+          }, config.CLICK * 2) // eslint-disable-line no-undef
+        })
+        .catch((e) => {
+          console.error(e)
+          throw new Error(e)
+        })
+    }, config.CLICK * 1) // eslint-disable-line no-undef
   }
 
   function getClick (
     fps /* :number */
   ) /* :number */ {
-    if(!config.SHOW_WORKING){
+    if (!config.SHOW_WORKING) {
       return 0
     }
     return 1000 / fps
@@ -118,29 +109,29 @@ export function selectionSort(
     let minValue = a[j].value
     let minIndex = j
     return new Promise((resolve) => {
-      const intervalID = window.setInterval(() => {
-        selectionSortD.setCellDisplay(j,'remove','actively-looking')
+      const intervalID = setInterval(() => {
+        selectionSortD.setCellDisplay(j, 'remove', 'actively-looking')
         ++j
-        if(j >= a.length){
-          window.clearInterval(intervalID)
-          selectionSortD.setCellDisplay(minIndex,'remove','min')
-          selectionSortD.setCellDisplay(minIndex,'remove','actively-looking')
-          selectionSortD.setCellDisplay(minIndex,'add','active-min')
+        if (j >= a.length) {
+          clearInterval(intervalID)
+          selectionSortD.setCellDisplay(minIndex, 'remove', 'min')
+          selectionSortD.setCellDisplay(minIndex, 'remove', 'actively-looking')
+          selectionSortD.setCellDisplay(minIndex, 'add', 'active-min')
           return resolve(minIndex)
         }
-        selectionSortD.setCellDisplay(j,'add','actively-looking')
-        if ( a[j].value < minValue) {
-          selectionSortD.setCellDisplay(minIndex,'remove','min')
+        selectionSortD.setCellDisplay(j, 'add', 'actively-looking')
+        if (a[j].value < minValue) {
+          selectionSortD.setCellDisplay(minIndex, 'remove', 'min')
           minValue = a[j].value
           minIndex = j
-          selectionSortD.setCellDisplay(minIndex,'add','min')
+          selectionSortD.setCellDisplay(minIndex, 'add', 'min')
         }
-      },config.CLICK*1) // eslint-disable-line no-undef
+      }, config.CLICK * 1) // eslint-disable-line no-undef
     })
   }
 
-  function swapArrayElements(
-    a/* :Array<Object>*/,
+  function swapArrayElements (
+    a/* :Array<Object> */,
     i/* :number */,
     minIndex/* :number */
   ) {
@@ -150,14 +141,15 @@ export function selectionSort(
     return a
   }
 
-  function makeArrayToSort(
+  function makeArrayToSort (
     cols/* :number */,
     rows/* :number */
   ) /* :Array<Object> */ {
     const numItems = cols * rows
     const a = []
     let randomNumber = 0
-    for(let i = 0; i < numItems; i++){ randomNumber = Math.random()
+    for (let i = 0; i < numItems; i++) {
+      randomNumber = Math.random()
       a.push({
         value: randomNumber,
         id: '_' + i.toString()
@@ -167,24 +159,39 @@ export function selectionSort(
     return a
   }
 
-  function setPageReload(
+  function setPageReload (
     lastAtiveElementIndex /* :number */
   ) /* :void */ {
-    selectionSortD.setCellDisplay(lastAtiveElementIndex,'remove','active')
-    window.setTimeout(
+    selectionSortD.setCellDisplay(lastAtiveElementIndex, 'remove', 'active')
+    setTimeout(
       () => {
-        document.location.reload()
+        if (document && document.location) {
+          document.location.reload()
+        }
       },
       5000
     )
   }
 
-  loop(a, 0)
-}
-
-export function returnArrayForTest() /* :Array<Object> */ {
-  const a = []
-  a.push({})
-  //
-  return a
+  return {
+    run: () => {
+      // The input
+      const a = makeArrayToSort(config.COLS, config.ROWS)
+      // The display
+      selectionSortD.displayGrid(
+        a,
+        config.COLS,
+        config.ROWS
+      )
+      loop(a, 0)
+    },
+    loop,
+    skipToNextLoop,
+    swapAndLoopAgain,
+    getClick,
+    findMinIndex,
+    swapArrayElements,
+    makeArrayToSort,
+    setPageReload
+  }
 }

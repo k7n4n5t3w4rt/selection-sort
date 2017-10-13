@@ -1,17 +1,38 @@
-const test = require('tape') // eslint-disable-line node/no-unpublished-require
-const index = require('./index.js')
+const test = require('blue-tape') // eslint-disable-line node/no-unpublished-require
+const td = require('testdouble') // eslint-disable-line node/no-unpublished-require
+require = require('@std/esm')(module, true) // eslint-disable-line no-global-assign
+const code = require('./index.js')
 
-test('the data input is an array',(t) => {
+const config = {
+  FPS: 20,
+  MAX_SECONDS_TRANSITION_INTERVAL: 1,
+  COLS: 10,
+  ROWS: 10,
+  SHOW_WORKING: true,
+  LOOP: true,
+  CONSTANT_TRANSITION_SPEED: false
+}
+// https://goo.gl/a8bG6X
+const realDisplay = require('algorithms-display')
+const fakeDisplay = td.function()
+td.when(
+  fakeDisplay(td.matchers.anything())
+)
+  .thenReturn(
+    td.object(realDisplay.Display(config))
+  )
+// ----------------------------------------------
+// TEST
+// ----------------------------------------------
+test('getClick returns milliseconds', (t) => {
   t.plan(1)
-  t.assert(Array.isArray(index.makeArrayToSort()))
+  t.assert(code.selectionSort(config, fakeDisplay).getClick(10) === 100)
 })
 
-test('generating the animation intterval returns milliseconds',(t) => {
-  t.plan(1)
-  t.assert(index.getAnimationInterval(25) === 40)
-})
-
-test('minElementIndex returns the index of the smallest value',(t) => {
+// ----------------------------------------------
+// TEST
+// ----------------------------------------------
+test('minElementIndex returns the index of the smallest value of the remaining part of the array', (t) => {
   t.plan(3)
   const arrayToSort = [
     {
@@ -29,16 +50,25 @@ test('minElementIndex returns the index of the smallest value',(t) => {
     {
       value: 3,
       id: '_3'
-    },
+    }
   ]
-  t.assert(index.minElementIndex(arrayToSort,1) === 1)
-  t.assert(index.minElementIndex(arrayToSort,0) === 1)
-  t.assert(index.minElementIndex(arrayToSort,2) === 2)
+  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 1)
+    .then((result) => {
+      t.assert(result === 1)
+    })
+  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 0)
+    .then((result) => {
+      t.assert(result === 1)
+    })
+  code.selectionSort(config, fakeDisplay).findMinIndex(arrayToSort, 2)
+    .then((result) => {
+      t.assert(result === 2)
+    })
 })
 
-test('swapElements returns an array with the values swapped',(t) => {
+test('swapElements returns an array with the values swapped', (t) => {
   t.plan(1)
-  const arrayToSort = [
+  const a = [
     {
       value: 3,
       id: '_3'
@@ -74,5 +104,8 @@ test('swapElements returns an array with the values swapped',(t) => {
       id: '_0'
     }
   ]
-  t.deepEquals(index.swapElementValues(arrayToSort,0,3),testReturnArray)
+  t.deepEquals(
+    code.selectionSort(config, fakeDisplay).swapArrayElements(a, 0, 3),
+    testReturnArray
+  )
 })
