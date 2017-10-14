@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@std/esm": "^0.11.3",
-    "algorithms-display": "git+ssh://git@github.com/k7n4n5t3w4rt/algorithms-display.git"
+    "grid-display": "git+ssh://git@github.com/k7n4n5t3w4rt/grid-display.git"
   },
   "devDependencies": {
     "blue-tape": "^1.0.0",
