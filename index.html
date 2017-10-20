@@ -6,10 +6,10 @@
     <script>
       // Config
       const config = {
-        FPS: 10,
+        FPS: 2,
         MAX_SECONDS_TRANSITION_INTERVAL: 2,
         COLS: 5,
-        ROWS: 5,
+        ROWS: 1,
         SHOW_WORKING: true,
         CONSTANT_TRANSITION_SPEED: false,
         LOOP: true
@@ -21,12 +21,12 @@
     <script src="./index.js" type="module"></script>
     <!-- SELECTION-SORT -->
     <script type="module">
-      import { Display } from "./node_modules/grid-display/index.js"
+      import { gridDisplay } from "./node_modules/grid-display/index.js"
       import { selectionSort } from "./index.js"
       document.body.onload = () => {
         selectionSort(
           config,
-          Display
+          gridDisplay
         ).run()
       }
     </script>

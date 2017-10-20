@@ -12,9 +12,10 @@ export function selectionSort (
     ROWS = 5,
     MAX_SECONDS_TRANSITION_INTERVAL = 2,
     CONSTANT_TRANSITION_SPEED = false,
-    LOOP = true
+    LOOP = true,
+    FINISH_COUNTER = {}
   }/* :Object */,
-  algorithmsDisplay/* :function */
+  gridDisplay/* :function */
 ) /* :Object */ {
   const config = {
     CONTAINER_ID,
@@ -25,19 +26,29 @@ export function selectionSort (
     ROWS,
     MAX_SECONDS_TRANSITION_INTERVAL,
     CONSTANT_TRANSITION_SPEED,
-    LOOP
+    LOOP,
+    FINISH_COUNTER
   }
   config.CLICK = getClick(config.FPS)
   // The display
-  const D = algorithmsDisplay(config)
+  const D = gridDisplay(config)
 
   function loop (
     a/* :Array<Object> */,
     i /* :number */
   ) /* :null|void */ {
     if (i >= a.length) {
-      if (config.LOOP) {
-        setPageReload(--i)
+      ++config.FINISH_COUNTER.COUNT
+      if (
+        config.LOOP
+      ) {
+        if (
+          !config.FINISH_COUNTER.COUNT ||
+          config.FINISH_COUNTER.COUNT === config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE
+        ) {
+          console.log('here')
+          setPageReload(--i)
+        }
       }
       return null
     }
