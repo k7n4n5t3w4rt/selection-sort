@@ -2,7 +2,7 @@
 'use strict'
 /* eslint-env browser */
 
-export function selectionSort (
+export function selectionSortFactory (
   {
     CONTAINER_ID = 'NOT_SET',
     SHOW_WORKING = true,
@@ -29,9 +29,9 @@ export function selectionSort (
     LOOP,
     FINISH_COUNTER
   }
-  config.CLICK = getClick(config.FPS)
   // The display
   const D = gridDisplay(config)
+  config.CLICK = D.getClick(config.SHOW_WORKING,config.FPS)
 
   function loop (
     a/* :Array<Object> */,
@@ -64,6 +64,10 @@ export function selectionSort (
         swapAndLoopAgain(a, i, minIndex)
       }
       )
+  }
+
+  function toggleShowWorking () /* :void */ {
+    D.toggleShowWorking(config)
   }
 
   function skipToNextLoop (
@@ -103,16 +107,6 @@ export function selectionSort (
           throw new Error(e)
         })
     }, config.CLICK * 1) // eslint-disable-line no-undef
-  }
-
-  function getClick (
-    fps /* :number */
-  ) /* :number */ {
-    if (!config.SHOW_WORKING) {
-      return 0
-    }
-    return 1000 / fps
-    // return 1000 / fps
   }
 
   function findMinIndex (
@@ -201,10 +195,10 @@ export function selectionSort (
     loop,
     skipToNextLoop,
     swapAndLoopAgain,
-    getClick,
     findMinIndex,
     swapArrayElements,
     makeArrayToSort,
-    setPageReload
+    setPageReload,
+    toggleShowWorking
   }
 }
