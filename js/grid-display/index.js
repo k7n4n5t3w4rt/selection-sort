@@ -1,0 +1,307 @@
+// @flow
+'use strict'
+/* eslint-env browser */
+
+export function gridDisplay (
+  config/* :Object */
+) /* : Object */ {
+  function displayGrid (
+    a /* :Array<Object> */,
+    cols /* :number */,
+    rows /* :number */
+  ) /* :void */ {
+    // If `config.CONTAINER_ID` is "NOT_SET" then
+    // `document.getElementById(config.CONTAINER_ID)
+    // will be "undefined"
+    const selectionSort = document.getElementById(config.CONTAINER_ID) || document.body
+    const cellWidth = selectionSort.clientWidth / cols
+    const cellHeight = selectionSort.clientHeight / rows
+    const matrix = this.getMatrix(a,cols)
+    const matrixXY = this.getMatrixXYValues(matrix, cellWidth, cellHeight)
+    // Make the basic grid container
+    const grid = document.createElement('ul')
+    selectionSort.appendChild(grid)
+    matrixXY.forEach((row) => {
+      row.forEach((cell) => {
+        const listItem = document.createElement('li')
+        listItem.id = config.CONTAINER_ID + cell.id
+        const cellElement = grid
+          .appendChild(
+            listItem
+          )
+        // cellElement.style.background = `rgba(0,0,0,${cell.value})`
+        const cellColour = 255 - Math.ceil(255 * cell.value)
+        console.log(cellColour)
+        cellElement.style.background = `rgb(${cellColour},${cellColour},${cellColour})`
+        cellElement.style.width = cellWidth.toString()
+        cellElement.style.height = cellHeight.toString()
+        cellElement.style.top = cell.y
+        cellElement.style.left = cell.x
+      })
+    })
+  }
+
+  function setCurrentCellDisplayToActive (
+    i /* :number */
+  ) /* :void */ {
+    window.requestAnimationFrame(() => {
+      this.setCellDisplay(i,'add','active')
+    })
+  }
+
+  function clearActiveCellsDisplay (
+    _1 /* :number */,
+    _2 /* :number */
+  ) /* :void */ {
+    window.requestAnimationFrame(() => {
+      this.setCellDisplay(_1,'remove','active')
+      this.setCellDisplay(_2,'remove','active-min')
+      this.setCellDisplay(_2,'remove','active')
+      this.setCellDisplay(_1,'remove','active-min')
+    })
+  }
+
+  function swapActiveCellsDisplay (
+    _1 /* :number */,
+    _2 /* :number */
+  ) /* :void */ {
+    window.requestAnimationFrame(() => {
+      this.setCellDisplay(_1,'remove','active')
+      this.setCellDisplay(_2,'remove','active-min')
+      this.setCellDisplay(_2,'add','active')
+      this.setCellDisplay(_1,'add','active-min')
+    })
+  }
+
+  function setNewCellColour (
+    movingCell/* :Object */,
+    newValue/* :number */
+  ) /* :Object */ {
+    // movingCell.style.opacity = newValue / 100
+    // movingCell.style.background = `rgba(0,0,0,${newValue})`
+    const newColour = 255 - Math.ceil(255 * newValue)
+    movingCell.style.background = `rgb(${newColour},${newColour},${newColour})`
+    return movingCell
+  }
+
+  function getMatrix (
+    a/* :Array<Object> */,
+    cols/* :number */
+  ) {
+    return a.reduce((grid, currentValue, currentIndex) => {
+      const lastIndex = grid.length - 1
+      grid[lastIndex].push(currentValue)
+      if(
+        !((currentIndex + 1) % cols)
+      ){
+        grid.push([])
+      }
+      return grid
+    },[[]])
+  }
+
+  function getMatrixXYValues (
+    matrix/* :Array<Array<Object>> */,
+    cellWidth/* :number */,
+    cellHeight/* :number */
+  ) {
+    return matrix.map((row, currentIndex) => {
+      const y = currentIndex * cellHeight
+      return row.map((cell, currentIndex) => {
+        const x = currentIndex * cellWidth
+        cell.y = y
+        cell.x = x
+        return cell
+      })
+    })
+  }
+
+  function setCellDisplay (
+    i/* :number */,
+    action/* :string */,
+    className/* :string */
+  ) /* :void */ {
+    if(!config.SHOW_WORKING){
+      return
+    }
+    const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
+    if(!currentCell){
+      throw new Error("Element " + config.CONTAINER_ID + "_ " + i + " does not exist.")
+    }
+    if(action === 'add') {
+      currentCell.classList.add(className)
+    } else if (action === 'remove') {
+      currentCell.classList.remove(className)
+    }
+  }
+
+  function clearCellDisplay (
+    i/* :number */,
+    className/* :string */
+  ) /* :void */ {
+    const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
+    if(!currentCell){
+      throw new Error("Element " + config.CONTAINER_ID + "_ " + i + " does not exist.")
+    }
+    console.log('clearCellDisplay',currentCell)
+    currentCell.classList.remove(className)
+  }
+
+  function random (
+    max/* :number */
+  ) {
+    const min = 0
+    max = Math.floor(max)
+    return Math.floor(Math.random() * (max - min)) + min
+  }
+
+  function swapCells (
+    a/* :Array<Object> */,
+    _2/* :number */,
+    _1/* :number */
+  ) /* :Promise<Array<Object>> */ {
+    const _1CellData = a[_1]
+    const _2CellData = a[_2]
+    const _1Cell = document.getElementById(config.CONTAINER_ID + _1CellData.id) || {}
+    const _2Cell = document.getElementById(config.CONTAINER_ID + _2CellData.id) || {}
+    if (!_1Cell.id || !_2Cell.id) {
+      console.error('There was a problem getting the DOM elements we want to swap...')
+    }
+    const transitionSpeed = this.getTransitionSpeed(
+      _1CellData.x,
+      _1CellData.y,
+      _2CellData.x,
+      _2CellData.y
+    )
+    return Promise.all(
+      [
+        this.moveCell(_1Cell, _2CellData.x, _2CellData.y,transitionSpeed)
+          .then(_1Cell => {
+            this.moveCellBackQuickly(_1Cell, _1CellData.x, _1CellData.y)
+            this.setNewCellColour(_1Cell, _2CellData.value)
+        }),
+        this.moveCell(_2Cell, _1CellData.x, _1CellData.y,transitionSpeed)
+          .then(_2Cell => {
+            this.moveCellBackQuickly(_2Cell, _2CellData.x, _2CellData.y)
+            this.setNewCellColour(_2Cell, _1CellData.value)
+        }),
+      ]
+    )
+    .then(() => a)
+  }
+
+  function moveCell (
+    movingCell/* :Object */,
+    newX/* :number */,
+    newY/* :number */,
+    transitionSpeed/* :number */
+  ) /* :Object */ {
+    if(!movingCell.id){
+      throw new Error('movingCell() called without an element to move')
+    }
+    return new Promise((resolve) => {
+      movingCell.addEventListener('transitionend', function(e) { // eslint-disable-line no-unused-vars
+        // //
+        movingCell.style.zIndex = 1
+        movingCell.removeEventListener(
+          'transitionend',
+          resolve
+        )
+        return resolve(movingCell)
+      }, false)
+      requestAnimationFrame(() => {
+        movingCell.style.transition = `left ${transitionSpeed}s linear, top ${transitionSpeed}s linear`
+        movingCell.style.top = `${newY}px`
+        movingCell.style.left = `${newX}px`
+        movingCell.style.zIndex = 2
+      })
+    })
+  }
+
+  function getTransitionSpeed (
+    currentX/* :number */,
+    currentY/* :number */,
+    newX/* :number */,
+    newY/* :number */
+  ) /* :number */ {
+    if(config.CONSTANT_TRANSITION_SPEED){
+      return config.MAX_SECONDS_TRANSITION_INTERVAL
+    }
+    const cols = config.COLS
+    const rows = config.ROWS
+    const selectionSort = document.getElementById(config.CONTAINER_ID) || document.body
+    const cellWidth = Math.ceil(selectionSort.clientWidth / cols)
+    const cellHeight = Math.ceil(selectionSort.clientHeight / rows)
+    const x = newX - currentX
+    const y = newY - currentY
+    const distance = Math.sqrt(Math.pow(x,2)+Math.pow(y,2))
+    const maxX = cols*cellWidth
+    const maxY = rows*cellHeight
+    const maxDistance = Math.sqrt(Math.pow(maxX,2)+Math.pow(maxY,2))
+    const distanceFraction = distance / maxDistance
+
+
+    return config.MAX_SECONDS_TRANSITION_INTERVAL * distanceFraction
+  }
+
+  function moveCellBackQuickly (
+    movingCell/* :Object */,
+    oldX/* :number */,
+    oldY/* :number */
+  ) /* :Object */ {
+    movingCell.style.transition = ''
+    movingCell.style.top = oldY + 'px'
+    movingCell.style.left = oldX + 'px'
+    return movingCell
+  }
+
+  function getClick (
+    SHOW_WORKING /* :boolean */,
+    FPS /* :number */
+  ) /* :number */ {
+    if (!SHOW_WORKING) {
+      return 0
+    }
+    return 1000 / FPS
+    // return 1000 / fps
+  }
+
+  function toggleShowWorking (
+    config /* :Object */
+  ) /* : void */ {
+    config.SHOW_WORKING = !config.SHOW_WORKING
+    config.CLICK = getClick(config.SHOW_WORKING, config.FPS)
+    clearShowWorkingCellsDisplay(config.COLS,config.ROWS)
+  }
+
+  function clearShowWorkingCellsDisplay (
+    COLS /* : number */,
+    ROWS /* : number */
+  ) /* : void */ {
+    for ( let i = 0; i < COLS * ROWS; ++i) {
+      console.log("here")
+      clearCellDisplay(i,'active')
+      clearCellDisplay(i,'active-min')
+      clearCellDisplay(i,'actively-looking')
+      clearCellDisplay(i,'min')
+    }
+  }
+
+  return {
+    displayGrid,
+    setCurrentCellDisplayToActive,
+    clearActiveCellsDisplay,
+    swapActiveCellsDisplay,
+    setNewCellColour,
+    getMatrix,
+    getMatrixXYValues,
+    setCellDisplay,
+    random,
+    swapCells,
+    moveCell,
+    getTransitionSpeed,
+    moveCellBackQuickly,
+    getClick,
+    toggleShowWorking
+  }
+}

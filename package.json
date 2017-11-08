@@ -41,12 +41,18 @@
     "url": "git+ssh://git@github.com/k7n4n5t3w4rt/selection-sort.git"
   },
   "scripts": {
+    "build": "npm run css && npm run js",
+    "css": "cp -r ./node_modules/grid-display/main.css ./css/grid-display/ ",
+    "js": "cp -r ./node_modules/grid-display/index.js ./js/grid-display/",
+    "un-build": "npm run un-css && npm run un-js",
+    "un-css": "cp -r ./css/grid-display/main.css ./node_modules/grid-display/ ",
+    "un-js": "cp -r ./js/grid-display/index.js ./node_modules/grid-display/",
     "eslint": "eslint --fix --cache .",
     "fixpack": "fixpack",
     "flow_check": "flow check",
     "pretest": "npm run eslint && npm run remark && npm run fixpack",
     "remark": "remark . --use remark-preset-lint-recommended",
-    "start": "browser-sync start --server --files *.css *.html *.js",
+    "start": "npm build && browser-sync start --server --files *.css *.html *.js",
     "test": "tape index.test.js"
   }
 }
