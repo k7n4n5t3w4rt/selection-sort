@@ -11,8 +11,8 @@ import { gridDisplay } from './grid-display/index.js'
 const config = {
   FPS: 10,
   MAX_SECONDS_TRANSITION_INTERVAL: 2,
-  COLS: 10,
-  ROWS: 10,
+  COLS: 5,
+  ROWS: 5,
   SHOW_WORKING: true,
   LOOP: true,
   CONSTANT_TRANSITION_SPEED: false,
