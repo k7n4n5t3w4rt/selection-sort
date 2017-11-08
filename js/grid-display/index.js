@@ -13,10 +13,10 @@ export function gridDisplay (
     // If `config.CONTAINER_ID` is "NOT_SET" then
     // `document.getElementById(config.CONTAINER_ID)
     // will be "undefined"
-    const selectionSort = document.getElementById(config.CONTAINER_ID) || document.body
+    const selectionSort = getGridContainer(config.CONTAINER_ID)
     const cellWidth = selectionSort.clientWidth / cols
     const cellHeight = selectionSort.clientHeight / rows
-    const matrix = this.getMatrix(a,cols)
+    const matrix = this.getMatrix(a, cols)
     const matrixXY = this.getMatrixXYValues(matrix, cellWidth, cellHeight)
     // Make the basic grid container
     const grid = document.createElement('ul')
@@ -31,7 +31,6 @@ export function gridDisplay (
           )
         // cellElement.style.background = `rgba(0,0,0,${cell.value})`
         const cellColour = 255 - Math.ceil(255 * cell.value)
-        console.log(cellColour)
         cellElement.style.background = `rgb(${cellColour},${cellColour},${cellColour})`
         cellElement.style.width = cellWidth.toString()
         cellElement.style.height = cellHeight.toString()
@@ -45,7 +44,7 @@ export function gridDisplay (
     i /* :number */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      this.setCellDisplay(i,'add','active')
+      this.setCellDisplay(i, 'add', 'active')
     })
   }
 
@@ -54,10 +53,10 @@ export function gridDisplay (
     _2 /* :number */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      this.setCellDisplay(_1,'remove','active')
-      this.setCellDisplay(_2,'remove','active-min')
-      this.setCellDisplay(_2,'remove','active')
-      this.setCellDisplay(_1,'remove','active-min')
+      setCellDisplay(_1, 'remove', 'active')
+      setCellDisplay(_2, 'remove', 'active-min')
+      setCellDisplay(_2, 'remove', 'active')
+      setCellDisplay(_1, 'remove', 'active-min')
     })
   }
 
@@ -66,10 +65,10 @@ export function gridDisplay (
     _2 /* :number */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      this.setCellDisplay(_1,'remove','active')
-      this.setCellDisplay(_2,'remove','active-min')
-      this.setCellDisplay(_2,'add','active')
-      this.setCellDisplay(_1,'add','active-min')
+      setCellDisplay(_1, 'remove', 'active')
+      setCellDisplay(_2, 'remove', 'active-min')
+      setCellDisplay(_2, 'add', 'active')
+      setCellDisplay(_1, 'add', 'active-min')
     })
   }
 
@@ -91,13 +90,13 @@ export function gridDisplay (
     return a.reduce((grid, currentValue, currentIndex) => {
       const lastIndex = grid.length - 1
       grid[lastIndex].push(currentValue)
-      if(
+      if (
         !((currentIndex + 1) % cols)
-      ){
+      ) {
         grid.push([])
       }
       return grid
-    },[[]])
+    }, [[]])
   }
 
   function getMatrixXYValues (
@@ -121,14 +120,14 @@ export function gridDisplay (
     action/* :string */,
     className/* :string */
   ) /* :void */ {
-    if(!config.SHOW_WORKING){
+    if (!config.SHOW_WORKING) {
       return
     }
     const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
-    if(!currentCell){
-      throw new Error("Element " + config.CONTAINER_ID + "_ " + i + " does not exist.")
+    if (!currentCell) {
+      throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
     }
-    if(action === 'add') {
+    if (action === 'add') {
       currentCell.classList.add(className)
     } else if (action === 'remove') {
       currentCell.classList.remove(className)
@@ -140,10 +139,9 @@ export function gridDisplay (
     className/* :string */
   ) /* :void */ {
     const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
-    if(!currentCell){
-      throw new Error("Element " + config.CONTAINER_ID + "_ " + i + " does not exist.")
+    if (!currentCell) {
+      throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
     }
-    console.log('clearCellDisplay',currentCell)
     currentCell.classList.remove(className)
   }
 
@@ -175,19 +173,19 @@ export function gridDisplay (
     )
     return Promise.all(
       [
-        this.moveCell(_1Cell, _2CellData.x, _2CellData.y,transitionSpeed)
+        this.moveCell(_1Cell, _2CellData.x, _2CellData.y, transitionSpeed)
           .then(_1Cell => {
             this.moveCellBackQuickly(_1Cell, _1CellData.x, _1CellData.y)
             this.setNewCellColour(_1Cell, _2CellData.value)
-        }),
-        this.moveCell(_2Cell, _1CellData.x, _1CellData.y,transitionSpeed)
+          }),
+        this.moveCell(_2Cell, _1CellData.x, _1CellData.y, transitionSpeed)
           .then(_2Cell => {
             this.moveCellBackQuickly(_2Cell, _2CellData.x, _2CellData.y)
             this.setNewCellColour(_2Cell, _1CellData.value)
-        }),
+          })
       ]
     )
-    .then(() => a)
+      .then(() => a)
   }
 
   function moveCell (
@@ -196,11 +194,11 @@ export function gridDisplay (
     newY/* :number */,
     transitionSpeed/* :number */
   ) /* :Object */ {
-    if(!movingCell.id){
+    if (!movingCell.id) {
       throw new Error('movingCell() called without an element to move')
     }
     return new Promise((resolve) => {
-      movingCell.addEventListener('transitionend', function(e) { // eslint-disable-line no-unused-vars
+      movingCell.addEventListener('transitionend', function (e) { // eslint-disable-line no-unused-vars
         // //
         movingCell.style.zIndex = 1
         movingCell.removeEventListener(
@@ -224,22 +222,21 @@ export function gridDisplay (
     newX/* :number */,
     newY/* :number */
   ) /* :number */ {
-    if(config.CONSTANT_TRANSITION_SPEED){
+    if (config.CONSTANT_TRANSITION_SPEED) {
       return config.MAX_SECONDS_TRANSITION_INTERVAL
     }
     const cols = config.COLS
     const rows = config.ROWS
-    const selectionSort = document.getElementById(config.CONTAINER_ID) || document.body
+    const selectionSort = getGridContainer(config.CONTAINER_ID)
     const cellWidth = Math.ceil(selectionSort.clientWidth / cols)
     const cellHeight = Math.ceil(selectionSort.clientHeight / rows)
     const x = newX - currentX
     const y = newY - currentY
-    const distance = Math.sqrt(Math.pow(x,2)+Math.pow(y,2))
-    const maxX = cols*cellWidth
-    const maxY = rows*cellHeight
-    const maxDistance = Math.sqrt(Math.pow(maxX,2)+Math.pow(maxY,2))
+    const distance = Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2))
+    const maxX = cols * cellWidth
+    const maxY = rows * cellHeight
+    const maxDistance = Math.sqrt(Math.pow(maxX, 2) + Math.pow(maxY, 2))
     const distanceFraction = distance / maxDistance
-
 
     return config.MAX_SECONDS_TRANSITION_INTERVAL * distanceFraction
   }
@@ -271,19 +268,19 @@ export function gridDisplay (
   ) /* : void */ {
     config.SHOW_WORKING = !config.SHOW_WORKING
     config.CLICK = getClick(config.SHOW_WORKING, config.FPS)
-    clearShowWorkingCellsDisplay(config.COLS,config.ROWS)
+    clearShowWorkingCellsDisplay(config.COLS, config.ROWS)
   }
 
   function clearShowWorkingCellsDisplay (
     COLS /* : number */,
     ROWS /* : number */
   ) /* : void */ {
-    for ( let i = 0; i < COLS * ROWS; ++i) {
-      console.log("here")
-      clearCellDisplay(i,'active')
-      clearCellDisplay(i,'active-min')
-      clearCellDisplay(i,'actively-looking')
-      clearCellDisplay(i,'min')
+    for (let i = 0; i < COLS * ROWS; ++i) {
+      console.log('here')
+      clearCellDisplay(i, 'active')
+      clearCellDisplay(i, 'active-min')
+      clearCellDisplay(i, 'actively-looking')
+      clearCellDisplay(i, 'min')
     }
   }
 
@@ -303,5 +300,30 @@ export function gridDisplay (
     moveCellBackQuickly,
     getClick,
     toggleShowWorking
+  }
+
+  // --------------------------------- //
+  // HELPERS
+  // --------------------------------- //
+  function getGridContainer  (
+    id /* :string */
+  ) /*: HTMLElement */ {
+    const element = document.getElementById(id)
+    if (!element) {
+      const body = document.body
+      if (!body) {
+        throw new Error(`The element with id ${id} is not present in the DOM, nor is the document.body`)
+      }
+      return body
+    }
+    return element
+  }
+
+  function documentBody () /*: HTMLElement */ {
+    const body = document.body
+    if (!body) {
+      throw new Error(`The body is nowhere to be found`)
+    }
+    return body
   }
 }
