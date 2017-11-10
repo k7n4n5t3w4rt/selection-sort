@@ -11,8 +11,8 @@ import { gridDisplay } from './grid-display/index.js'
 const config = {
   FPS: 10,
   MAX_SECONDS_TRANSITION_INTERVAL: 2,
-  COLS: 5,
-  ROWS: 5,
+  COLS: 3,
+  ROWS: 3,
   SHOW_WORKING: true,
   LOOP: true,
   CONSTANT_TRANSITION_SPEED: false,
@@ -33,6 +33,8 @@ documentBody().onload = () => {
 // --------------------------------- //
 // FUNCTIONS
 // --------------------------------- //
+// This one keeps @flow happy - document.body will
+// always be defined
 function documentBody (
 ) /*: HTMLElement */ {
   const body = document.body

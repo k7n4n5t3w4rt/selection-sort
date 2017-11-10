@@ -4,11 +4,11 @@
 
 export function selectionSortFactory (
   {
-    CONTAINER_ID = 'NOT_SET',
+    CONTAINER_ID = '',
     SHOW_WORKING = true,
     FPS = 10,
-    COLS = 5,
     CLICK = 1,
+    COLS = 5,
     ROWS = 5,
     MAX_SECONDS_TRANSITION_INTERVAL = 2,
     CONSTANT_TRANSITION_SPEED = false,
@@ -31,25 +31,14 @@ export function selectionSortFactory (
   }
   // The display
   const D = gridDisplay(config)
-  config.CLICK = D.getClick(config.SHOW_WORKING,config.FPS)
+  config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
 
   function loop (
     a/* :Array<Object> */,
     i /* :number */
   ) /* :null|void */ {
-    if (i >= a.length) {
-      ++config.FINISH_COUNTER.COUNT
-      if (
-        config.LOOP
-      ) {
-        if (
-          !config.FINISH_COUNTER.COUNT ||
-          config.FINISH_COUNTER.COUNT === config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE
-        ) {
-          console.log('here')
-          setPageReload(--i)
-        }
-      }
+    reloadPageIfFinishedLooping(a.length, i)
+    if (i === a.length) {
       return null
     }
     D.setCurrentCellDisplayToActive(i)
@@ -64,6 +53,42 @@ export function selectionSortFactory (
         swapAndLoopAgain(a, i, minIndex)
       }
       )
+  }
+
+  function thereAreMultipleAlgorithmsOnView () /* :boolean */ {
+    // TODO: Put in a @flow type for the config object
+    if (
+      config.FINISH_COUNTER &&
+      config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE > 1
+    ) {
+      return true
+    }
+    return false
+  }
+
+  function allAlgorithmsHaveFinished () {
+    if (
+      thereAreMultipleAlgorithmsOnView() &&
+      config.FINISH_COUNTER.COUNT !== config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE
+    ) {
+      return false
+    }
+    return true
+  }
+
+  function reloadPageIfFinishedLooping (
+    aLength/* :number */,
+    i /* :number */
+  ) /* :boolean */ {
+    if (
+      config.LOOP &&
+      i >= aLength &&
+      allAlgorithmsHaveFinished()
+    ) {
+      setPageReload(--i)
+      return true
+    }
+    return false
   }
 
   function toggleShowWorking () /* :void */ {

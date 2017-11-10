@@ -10,9 +10,6 @@ export function gridDisplay (
     cols /* :number */,
     rows /* :number */
   ) /* :void */ {
-    // If `config.CONTAINER_ID` is "NOT_SET" then
-    // `document.getElementById(config.CONTAINER_ID)
-    // will be "undefined"
     const selectionSort = getGridContainer(config.CONTAINER_ID)
     const cellWidth = selectionSort.clientWidth / cols
     const cellHeight = selectionSort.clientHeight / rows
@@ -123,7 +120,7 @@ export function gridDisplay (
     if (!config.SHOW_WORKING) {
       return
     }
-    const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
+    const currentCell = getElementIfExists(config.CONTAINER_ID + '_' + i)
     if (!currentCell) {
       throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
     }
@@ -138,7 +135,7 @@ export function gridDisplay (
     i/* :number */,
     className/* :string */
   ) /* :void */ {
-    const currentCell = document.getElementById(config.CONTAINER_ID + '_' + i)
+    const currentCell = getElementById(config.CONTAINER_ID + '_' + i)
     if (!currentCell) {
       throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
     }
@@ -160,8 +157,8 @@ export function gridDisplay (
   ) /* :Promise<Array<Object>> */ {
     const _1CellData = a[_1]
     const _2CellData = a[_2]
-    const _1Cell = document.getElementById(config.CONTAINER_ID + _1CellData.id) || {}
-    const _2Cell = document.getElementById(config.CONTAINER_ID + _2CellData.id) || {}
+    const _1Cell = getElementById(config.CONTAINER_ID + _1CellData.id) || {}
+    const _2Cell = getElementById(config.CONTAINER_ID + _2CellData.id) || {}
     if (!_1Cell.id || !_2Cell.id) {
       console.error('There was a problem getting the DOM elements we want to swap...')
     }
@@ -305,25 +302,43 @@ export function gridDisplay (
   // --------------------------------- //
   // HELPERS
   // --------------------------------- //
-  function getGridContainer  (
+  function getGridContainer (
+    id /* :string */
+  ) /*: HTMLElement */ {
+    if (id) {
+      try {
+        return getElementById(id)
+      } catch (e) {
+        console.error(e)
+      }
+    }
+    return documentBody()
+  }
+
+  function documentBody () {
+    const body = document.body
+    if (!body) {
+      throw new Error(`There is no document.body`)
+    }
+    return body
+  }
+  function getElementById (
     id /* :string */
   ) /*: HTMLElement */ {
     const element = document.getElementById(id)
     if (!element) {
-      const body = document.body
-      if (!body) {
-        throw new Error(`The element with id ${id} is not present in the DOM, nor is the document.body`)
-      }
-      return body
+      throw new Error(`The element with id ${id} is not present in the DOM`)
     }
     return element
   }
 
-  function documentBody () /*: HTMLElement */ {
-    const body = document.body
-    if (!body) {
-      throw new Error(`The body is nowhere to be found`)
+  function getElementIfExists (
+    id /* :string */
+  ) /*: HTMLElement|boolean */ {
+    const element = document.getElementById(id)
+    if (element) {
+      return element
     }
-    return body
+    return false
   }
 }
