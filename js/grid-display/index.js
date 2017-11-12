@@ -121,7 +121,7 @@ export function gridDisplay (
     if (!config.SHOW_WORKING) {
       return
     }
-    const currentCell = getElementIfExists(config.CONTAINER_ID + '_' + i)
+    const currentCell = getElementById(config.CONTAINER_ID + '_' + i)
     if (!currentCell) {
       throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
     }
