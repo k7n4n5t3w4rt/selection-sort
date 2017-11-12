@@ -159,12 +159,13 @@ export function gridDisplay (
   function swapCells (
     a/* :Array<Object> */,
     _2/* :number */,
-    _1/* :number */
+    _1/* :number */,
+    containerId /* :string */
   ) /* :Promise<Array<Object>> */ {
     const _1CellData = a[_1]
     const _2CellData = a[_2]
-    const _1Cell = getElementById(config.CONTAINER_ID + _1CellData.id) || {}
-    const _2Cell = getElementById(config.CONTAINER_ID + _2CellData.id) || {}
+    const _1Cell = getElementById(containerId + _1CellData.id) || {}
+    const _2Cell = getElementById(containerId + _2CellData.id) || {}
     if (!_1Cell.id || !_2Cell.id) {
       console.error('There was a problem getting the DOM elements we want to swap...')
     }

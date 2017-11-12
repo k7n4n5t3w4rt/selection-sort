@@ -112,7 +112,7 @@ export function selectionSortFactory (
     minIndex /* :number */
   ) /* :void */ {
     setTimeout(() => {
-      D.swapCells(a, i, minIndex)
+      D.swapCells(a, i, minIndex, config.CONTAINER_ID)
         .then(() => {
           D.swapActiveCellsDisplay(i, minIndex, config.CONTAINER_ID)
           return swapArrayElements(a, i, minIndex)
