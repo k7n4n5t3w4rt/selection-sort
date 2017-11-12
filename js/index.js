@@ -15,11 +15,7 @@ const config = {
   ROWS: 3,
   SHOW_WORKING: true,
   LOOP: true,
-  CONSTANT_TRANSITION_SPEED: false,
-  FINISH_COUNTER: {
-    NUMBER_OF_ALGORITHMS_ON_PAGE: 2,
-    COUNT: 0
-  }
+  CONSTANT_TRANSITION_SPEED: false
 }
 
 // Onload

@@ -8,9 +8,10 @@ export function gridDisplay (
   function displayGrid (
     a /* :Array<Object> */,
     cols /* :number */,
-    rows /* :number */
+    rows /* :number */,
+    containerId /* :string */
   ) /* :void */ {
-    const selectionSort = getGridContainer(config.CONTAINER_ID)
+    const selectionSort = getGridContainer(containerId)
     const cellWidth = selectionSort.clientWidth / cols
     const cellHeight = selectionSort.clientHeight / rows
     const matrix = this.getMatrix(a, cols)
@@ -21,7 +22,7 @@ export function gridDisplay (
     matrixXY.forEach((row) => {
       row.forEach((cell) => {
         const listItem = document.createElement('li')
-        listItem.id = config.CONTAINER_ID + cell.id
+        listItem.id = containerId + cell.id
         const cellElement = grid
           .appendChild(
             listItem

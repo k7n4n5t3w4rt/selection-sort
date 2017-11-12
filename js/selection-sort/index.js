@@ -204,7 +204,6 @@ export function selectionSortFactory (
       5000
     )
   }
-
   return {
     run: () => {
       // The input
@@ -213,7 +212,8 @@ export function selectionSortFactory (
       D.displayGrid(
         a,
         config.COLS,
-        config.ROWS
+        config.ROWS,
+        config.CONTAINER_ID
       )
       loop(a, 0)
     },
