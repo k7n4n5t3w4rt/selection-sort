@@ -138,11 +138,12 @@ export function gridDisplay (
 
   function clearCellDisplay (
     i/* :number */,
-    className/* :string */
+    className/* :string */,
+    containerId /* :string */
   ) /* :void */ {
-    const currentCell = getElementById(config.CONTAINER_ID + '_' + i)
+    const currentCell = getElementById(containerId + '_' + i)
     if (!currentCell) {
-      throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
+      throw new Error('Element ' + containerId + '_ ' + i + ' does not exist.')
     }
     currentCell.classList.remove(className)
   }
@@ -266,23 +267,25 @@ export function gridDisplay (
   }
 
   function toggleShowWorking (
-    config /* :Object */
+    config /* :Object */,
+    containerId /* :string */ = ''
   ) /* : void */ {
     config.SHOW_WORKING = !config.SHOW_WORKING
     config.CLICK = getClick(config.SHOW_WORKING, config.FPS)
-    clearShowWorkingCellsDisplay(config.COLS, config.ROWS)
+    clearShowWorkingCellsDisplay(config.COLS, config.ROWS, containerId)
   }
 
   function clearShowWorkingCellsDisplay (
     COLS /* : number */,
-    ROWS /* : number */
+    ROWS /* : number */,
+    containerId /* :string */
   ) /* : void */ {
     for (let i = 0; i < COLS * ROWS; ++i) {
       console.log('here')
-      clearCellDisplay(i, 'active')
-      clearCellDisplay(i, 'active-min')
-      clearCellDisplay(i, 'actively-looking')
-      clearCellDisplay(i, 'min')
+      clearCellDisplay(i, 'active', containerId)
+      clearCellDisplay(i, 'active-min', containerId)
+      clearCellDisplay(i, 'actively-looking', containerId)
+      clearCellDisplay(i, 'min', containerId)
     }
   }
 

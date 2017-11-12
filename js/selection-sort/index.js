@@ -51,8 +51,7 @@ export function selectionSortFactory (
           return null
         }
         swapAndLoopAgain(a, i, minIndex)
-      }
-      )
+      })
   }
 
   function thereAreMultipleAlgorithmsOnView () /* :boolean */ {
