@@ -173,7 +173,8 @@ export function gridDisplay (
       _1CellData.x,
       _1CellData.y,
       _2CellData.x,
-      _2CellData.y
+      _2CellData.y,
+      containerId
     )
     return Promise.all(
       [
@@ -224,14 +225,15 @@ export function gridDisplay (
     currentX/* :number */,
     currentY/* :number */,
     newX/* :number */,
-    newY/* :number */
+    newY/* :number */,
+    containerId
   ) /* :number */ {
     if (config.CONSTANT_TRANSITION_SPEED) {
       return config.MAX_SECONDS_TRANSITION_INTERVAL
     }
     const cols = config.COLS
     const rows = config.ROWS
-    const selectionSort = getGridContainer(config.CONTAINER_ID)
+    const selectionSort = getGridContainer(containerId)
     const cellWidth = Math.ceil(selectionSort.clientWidth / cols)
     const cellHeight = Math.ceil(selectionSort.clientHeight / rows)
     const x = newX - currentX
