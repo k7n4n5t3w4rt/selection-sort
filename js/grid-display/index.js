@@ -39,34 +39,37 @@ export function gridDisplay (
   }
 
   function setCurrentCellDisplayToActive (
-    i /* :number */
+    i /* :number */,
+    containerId /* :string */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      this.setCellDisplay(i, 'add', 'active')
+      this.setCellDisplay(i, 'add', 'active', containerId)
     })
   }
 
   function clearActiveCellsDisplay (
     _1 /* :number */,
-    _2 /* :number */
+    _2 /* :number */,
+    containerId /* : string */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active')
-      setCellDisplay(_2, 'remove', 'active-min')
-      setCellDisplay(_2, 'remove', 'active')
-      setCellDisplay(_1, 'remove', 'active-min')
+      setCellDisplay(_1, 'remove', 'active', containerId)
+      setCellDisplay(_2, 'remove', 'active-min', containerId)
+      setCellDisplay(_2, 'remove', 'active', containerId)
+      setCellDisplay(_1, 'remove', 'active-min', containerId)
     })
   }
 
   function swapActiveCellsDisplay (
     _1 /* :number */,
-    _2 /* :number */
+    _2 /* :number */,
+    containerId /* : string */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active')
-      setCellDisplay(_2, 'remove', 'active-min')
-      setCellDisplay(_2, 'add', 'active')
-      setCellDisplay(_1, 'add', 'active-min')
+      setCellDisplay(_1, 'remove', 'active', containerId)
+      setCellDisplay(_2, 'remove', 'active-min', containerId)
+      setCellDisplay(_2, 'add', 'active', containerId)
+      setCellDisplay(_1, 'add', 'active-min', containerId)
     })
   }
 
@@ -116,14 +119,15 @@ export function gridDisplay (
   function setCellDisplay (
     i/* :number */,
     action/* :string */,
-    className/* :string */
+    className/* :string */,
+    containerId/* :string */
   ) /* :void */ {
     if (!config.SHOW_WORKING) {
       return
     }
-    const currentCell = getElementById(config.CONTAINER_ID + '_' + i)
+    const currentCell = getElementById(containerId + '_' + i)
     if (!currentCell) {
-      throw new Error('Element ' + config.CONTAINER_ID + '_ ' + i + ' does not exist.')
+      throw new Error('Element ' + containerId + '_ ' + i + ' does not exist.')
     }
     if (action === 'add') {
       currentCell.classList.add(className)
