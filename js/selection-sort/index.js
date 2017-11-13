@@ -112,7 +112,14 @@ export function selectionSortFactory (
     minIndex /* :number */
   ) /* :void */ {
     setTimeout(() => {
-      D.swapCells(a, i, minIndex, config.CONTAINER_ID)
+      D.swapCells(
+        a,
+        i,
+        minIndex,
+        config.CONTAINER_ID,
+        config.CONSTANT_TRANSITION_SPEED,
+        config.MAX_SECONDS_TRANSITION_INTERVAL
+      )
         .then(() => {
           D.swapActiveCellsDisplay(i, minIndex, config.CONTAINER_ID)
           return swapArrayElements(a, i, minIndex)
@@ -141,21 +148,21 @@ export function selectionSortFactory (
     let minIndex = j
     return new Promise((resolve) => {
       const intervalID = setInterval(() => {
-        D.setCellDisplay(j, 'remove', 'actively-looking', config.CONTAINER_ID)
+        D.setCellDisplay(j, 'remove', 'actively-looking', config.CONTAINER_ID, config.SHOW_WORKING)
         ++j
         if (j >= a.length) {
           clearInterval(intervalID)
-          D.setCellDisplay(minIndex, 'remove', 'min', config.CONTAINER_ID)
-          D.setCellDisplay(minIndex, 'remove', 'actively-looking', config.CONTAINER_ID)
-          D.setCellDisplay(minIndex, 'add', 'active-min', config.CONTAINER_ID)
+          D.setCellDisplay(minIndex, 'remove', 'min', config.CONTAINER_ID, config.SHOW_WORKING)
+          D.setCellDisplay(minIndex, 'remove', 'actively-looking', config.CONTAINER_ID, config.SHOW_WORKING)
+          D.setCellDisplay(minIndex, 'add', 'active-min', config.CONTAINER_ID, config.SHOW_WORKING)
           return resolve(minIndex)
         }
-        D.setCellDisplay(j, 'add', 'actively-looking', config.CONTAINER_ID)
+        D.setCellDisplay(j, 'add', 'actively-looking', config.CONTAINER_ID, config.SHOW_WORKING)
         if (a[j].value < minValue) {
-          D.setCellDisplay(minIndex, 'remove', 'min', config.CONTAINER_ID)
+          D.setCellDisplay(minIndex, 'remove', 'min', config.CONTAINER_ID, config.SHOW_WORKING)
           minValue = a[j].value
           minIndex = j
-          D.setCellDisplay(minIndex, 'add', 'min', config.CONTAINER_ID)
+          D.setCellDisplay(minIndex, 'add', 'min', config.CONTAINER_ID, config.SHOW_WORKING)
         }
       }, config.CLICK * 1) // eslint-disable-line no-undef
     })
@@ -193,7 +200,7 @@ export function selectionSortFactory (
   function setPageReload (
     lastAtiveElementIndex /* :number */
   ) /* :void */ {
-    D.setCellDisplay(lastAtiveElementIndex, 'remove', 'active', config.CONTAINER_ID)
+    D.setCellDisplay(lastAtiveElementIndex, 'remove', 'active', config.CONTAINER_ID, config.SHOW_WORKING)
     setTimeout(
       () => {
         if (document && document.location) {

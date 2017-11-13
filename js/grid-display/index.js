@@ -50,7 +50,7 @@ export function gridDisplay (
   function clearActiveCellsDisplay (
     _1 /* :number */,
     _2 /* :number */,
-    containerId /* : string */
+    containerId /* :string */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
       setCellDisplay(_1, 'remove', 'active', containerId)
@@ -63,7 +63,7 @@ export function gridDisplay (
   function swapActiveCellsDisplay (
     _1 /* :number */,
     _2 /* :number */,
-    containerId /* : string */
+    containerId /* :string */
   ) /* :void */ {
     window.requestAnimationFrame(() => {
       setCellDisplay(_1, 'remove', 'active', containerId)
@@ -120,15 +120,12 @@ export function gridDisplay (
     i/* :number */,
     action/* :string */,
     className/* :string */,
-    containerId/* :string */
+    containerId /* :string */
   ) /* :void */ {
     if (!config.SHOW_WORKING) {
       return
     }
     const currentCell = getElementById(containerId + '_' + i)
-    if (!currentCell) {
-      throw new Error('Element ' + containerId + '_ ' + i + ' does not exist.')
-    }
     if (action === 'add') {
       currentCell.classList.add(className)
     } else if (action === 'remove') {
@@ -173,8 +170,7 @@ export function gridDisplay (
       _1CellData.x,
       _1CellData.y,
       _2CellData.x,
-      _2CellData.y,
-      containerId
+      _2CellData.y
     )
     return Promise.all(
       [
@@ -226,7 +222,7 @@ export function gridDisplay (
     currentY/* :number */,
     newX/* :number */,
     newY/* :number */,
-    containerId
+    containerId /* :string */
   ) /* :number */ {
     if (config.CONSTANT_TRANSITION_SPEED) {
       return config.MAX_SECONDS_TRANSITION_INTERVAL
@@ -271,7 +267,7 @@ export function gridDisplay (
 
   function toggleShowWorking (
     config /* :Object */,
-    containerId /* :string */ = ''
+    containerId /* :string */
   ) /* : void */ {
     config.SHOW_WORKING = !config.SHOW_WORKING
     config.CLICK = getClick(config.SHOW_WORKING, config.FPS)
@@ -341,15 +337,5 @@ export function gridDisplay (
       throw new Error(`The element with id ${id} is not present in the DOM`)
     }
     return element
-  }
-
-  function getElementIfExists (
-    id /* :string */
-  ) /*: HTMLElement|boolean */ {
-    const element = document.getElementById(id)
-    if (element) {
-      return element
-    }
-    return false
   }
 }
