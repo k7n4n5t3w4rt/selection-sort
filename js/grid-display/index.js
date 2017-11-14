@@ -61,10 +61,10 @@ export function gridDisplay (
       return
     }
     window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active', containerId)
-      setCellDisplay(_2, 'remove', 'active-min', containerId)
-      setCellDisplay(_2, 'remove', 'active', containerId)
-      setCellDisplay(_1, 'remove', 'active-min', containerId)
+      setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
+      setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
+      setCellDisplay(_2, 'remove', 'active', containerId, showWorking)
+      setCellDisplay(_1, 'remove', 'active-min', containerId, showWorking)
     })
   }
 
@@ -78,10 +78,10 @@ export function gridDisplay (
       return
     }
     window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active', containerId)
-      setCellDisplay(_2, 'remove', 'active-min', containerId)
-      setCellDisplay(_2, 'add', 'active', containerId)
-      setCellDisplay(_1, 'add', 'active-min', containerId)
+      setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
+      setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
+      setCellDisplay(_2, 'add', 'active', containerId, showWorking)
+      setCellDisplay(_1, 'add', 'active-min', containerId, showWorking)
     })
   }
 
@@ -186,6 +186,7 @@ export function gridDisplay (
       _1CellData.y,
       _2CellData.x,
       _2CellData.y,
+      containerId,
       constantTransitionSpeed,
       maxSecondsTransitionInterval
     )
