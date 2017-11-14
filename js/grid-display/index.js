@@ -40,8 +40,12 @@ export function gridDisplay (
 
   function setCurrentCellDisplayToActive (
     i /* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    showWorking /* :boolean */
   ) /* :void */ {
+    if (!showWorking) {
+      return
+    }
     window.requestAnimationFrame(() => {
       this.setCellDisplay(i, 'add', 'active', containerId)
     })
@@ -50,8 +54,12 @@ export function gridDisplay (
   function clearActiveCellsDisplay (
     _1 /* :number */,
     _2 /* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    showWorking /* :boolean */
   ) /* :void */ {
+    if (!showWorking) {
+      return
+    }
     window.requestAnimationFrame(() => {
       setCellDisplay(_1, 'remove', 'active', containerId)
       setCellDisplay(_2, 'remove', 'active-min', containerId)
@@ -63,8 +71,12 @@ export function gridDisplay (
   function swapActiveCellsDisplay (
     _1 /* :number */,
     _2 /* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    showWorking /* :boolean */
   ) /* :void */ {
+    if (!showWorking) {
+      return
+    }
     window.requestAnimationFrame(() => {
       setCellDisplay(_1, 'remove', 'active', containerId)
       setCellDisplay(_2, 'remove', 'active-min', containerId)
@@ -120,9 +132,10 @@ export function gridDisplay (
     i/* :number */,
     action/* :string */,
     className/* :string */,
-    containerId /* :string */
+    containerId /* :string */,
+    showWorking /* :boolean */
   ) /* :void */ {
-    if (!config.SHOW_WORKING) {
+    if (!showWorking) {
       return
     }
     const currentCell = getElementById(containerId + '_' + i)

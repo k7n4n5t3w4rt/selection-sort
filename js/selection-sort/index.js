@@ -41,7 +41,7 @@ export function selectionSortFactory (
     if (i === a.length) {
       return null
     }
-    D.setCurrentCellDisplayToActive(i, config.CONTAINER_ID)
+    D.setCurrentCellDisplayToActive(i, config.CONTAINER_ID, config.SHOW_WORKING)
     findMinIndex(a, i)
       .then(minIndex => {
         // If this one is already in the right position
@@ -99,9 +99,9 @@ export function selectionSortFactory (
     i /* :number */,
     minIndex /* :number */
   ) /* :void */ {
-    D.setCurrentCellDisplayToActive(i, config.CONTAINER_ID)
+    D.setCurrentCellDisplayToActive(i, config.CONTAINER_ID, config.SHOW_WORKING)
     setTimeout(() => {
-      D.clearActiveCellsDisplay(i, minIndex, config.CONTAINER_ID)
+      D.clearActiveCellsDisplay(i, minIndex, config.CONTAINER_ID, config.SHOW_WORKING)
       loop(a, ++i)
     }, config.CLICK * 1) // eslint-disable-line no-undef
   }
@@ -121,12 +121,12 @@ export function selectionSortFactory (
         config.MAX_SECONDS_TRANSITION_INTERVAL
       )
         .then(() => {
-          D.swapActiveCellsDisplay(i, minIndex, config.CONTAINER_ID)
+          D.swapActiveCellsDisplay(i, minIndex, config.CONTAINER_ID, config.SHOW_WORKING)
           return swapArrayElements(a, i, minIndex)
         })
         .then((a) => {
           setTimeout(() => {
-            D.clearActiveCellsDisplay(i, minIndex, config.CONTAINER_ID)
+            D.clearActiveCellsDisplay(i, minIndex, config.CONTAINER_ID, config.SHOW_WORKING)
             ++i
           }, config.CLICK * 1) // eslint-disable-line no-undef
           setTimeout(() => {
