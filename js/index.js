@@ -15,6 +15,7 @@ const config = {
   ROWS: 3,
   SHOW_WORKING: true,
   LOOP: true,
+  RELOAD_INTERVAL: 2000,
   CONSTANT_TRANSITION_SPEED: false
 }
 
