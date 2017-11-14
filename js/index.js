@@ -13,7 +13,7 @@ const config = {
   MAX_SECONDS_TRANSITION_INTERVAL: 2,
   COLS: 3,
   ROWS: 3,
-  SHOW_WORKING: false,
+  SHOW_WORKING: true,
   LOOP: true,
   CONSTANT_TRANSITION_SPEED: false
 }

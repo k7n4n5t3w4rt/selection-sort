@@ -13,6 +13,7 @@ export function selectionSortFactory (
     MAX_SECONDS_TRANSITION_INTERVAL = 2,
     CONSTANT_TRANSITION_SPEED = false,
     LOOP = true,
+    RELOAD_INTERVAL = 1000,
     FINISH_COUNTER = {}
   }/* :Object */,
   gridDisplay/* :function */
@@ -27,21 +28,38 @@ export function selectionSortFactory (
     MAX_SECONDS_TRANSITION_INTERVAL,
     CONSTANT_TRANSITION_SPEED,
     LOOP,
+    RELOAD_INTERVAL,
     FINISH_COUNTER
   }
   // The display
   const D = gridDisplay(config)
   config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
 
+  function run () {
+    // The input
+    const a = makeArrayToSort(config.COLS, config.ROWS)
+    // The display
+    D.displayGrid(
+      a,
+      config.COLS,
+      config.ROWS,
+      config.CONTAINER_ID
+    )
+    loop(a, 0)
+  }
+
   function loop (
     a/* :Array<Object> */,
     i /* :number */
   ) /* :null|void */ {
-    reloadPageIfFinishedLooping(a.length, i)
-    if (i === a.length) {
-      return null
+    // reloadPageIfFinishedLooping(a.length, i)
+    if (
+      config.LOOP &&
+      i === a.length
+    ) {
+      return reloadIfFinishedLooping(config.RELOAD_INTERVAL)
     }
-    D.setCurrentCellDisplayToActive(i, config.CONTAINER_ID, config.SHOW_WORKING)
+    D.setCellDisplay(i, 'add', 'active', config.CONTAINER_ID, config.SHOW_WORKING)
     findMinIndex(a, i)
       .then(minIndex => {
         // If this one is already in the right position
@@ -52,6 +70,12 @@ export function selectionSortFactory (
         }
         swapAndLoopAgain(a, i, minIndex)
       })
+  }
+
+  function setReload (
+    reloadInterval /* :number */
+  ) /* :void */ {
+    setTimeout(() => { run() }, reloadInterval)
   }
 
   function thereAreMultipleAlgorithmsOnView () /* :boolean */ {
@@ -75,19 +99,12 @@ export function selectionSortFactory (
     return true
   }
 
-  function reloadPageIfFinishedLooping (
-    aLength/* :number */,
-    i /* :number */
-  ) /* :boolean */ {
-    if (
-      config.LOOP &&
-      i >= aLength &&
-      allAlgorithmsHaveFinished()
-    ) {
-      setPageReload(--i)
-      return true
+  function reloadIfFinishedLooping (
+    reloadInterval /* :number */
+  ) /* :void */ {
+    if (allAlgorithmsHaveFinished()) {
+      setReload(reloadInterval)
     }
-    return false
   }
 
   function toggleShowWorking () /* :void */ {
@@ -197,39 +214,15 @@ export function selectionSortFactory (
     return a
   }
 
-  function setPageReload (
-    lastAtiveElementIndex /* :number */
-  ) /* :void */ {
-    D.setCellDisplay(lastAtiveElementIndex, 'remove', 'active', config.CONTAINER_ID, config.SHOW_WORKING)
-    setTimeout(
-      () => {
-        if (document && document.location) {
-          document.location.reload()
-        }
-      },
-      5000
-    )
-  }
   return {
-    run: () => {
-      // The input
-      const a = makeArrayToSort(config.COLS, config.ROWS)
-      // The display
-      D.displayGrid(
-        a,
-        config.COLS,
-        config.ROWS,
-        config.CONTAINER_ID
-      )
-      loop(a, 0)
-    },
+    run,
     loop,
     skipToNextLoop,
     swapAndLoopAgain,
     findMinIndex,
     swapArrayElements,
     makeArrayToSort,
-    setPageReload,
+    setReload,
     toggleShowWorking
   }
 }

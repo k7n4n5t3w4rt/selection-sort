@@ -12,6 +12,9 @@ export function gridDisplay (
     containerId /* :string */
   ) /* :void */ {
     const selectionSort = getGridContainer(containerId)
+    while (selectionSort.firstChild) {
+      selectionSort.removeChild(selectionSort.firstChild)
+    }
     const cellWidth = selectionSort.clientWidth / cols
     const cellHeight = selectionSort.clientHeight / rows
     const matrix = this.getMatrix(a, cols)

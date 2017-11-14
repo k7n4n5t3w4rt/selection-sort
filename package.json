@@ -49,7 +49,7 @@
     "un-js": "cp -r ./js/grid-display/index.js ./node_modules/grid-display/",
     "eslint": "eslint --fix --cache .",
     "fixpack": "fixpack",
-    "flow_check": "flow check",
+    "flow-check": "flow check",
     "pretest": "npm run eslint && npm run remark && npm run fixpack",
     "remark": "remark . --use remark-preset-lint-recommended",
     "start": "npm run un-build && npm run build && browser-sync start --server --files css/*.css css/*/*.css *.html js/*.js js/*/*.js",
