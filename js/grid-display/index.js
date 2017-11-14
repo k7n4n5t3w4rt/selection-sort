@@ -170,7 +170,9 @@ export function gridDisplay (
     a/* :Array<Object> */,
     _2/* :number */,
     _1/* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    constantTransitionSpeed/* :boolean */,
+    maxSecondsTransitionInterval/* :number */
   ) /* :Promise<Array<Object>> */ {
     const _1CellData = a[_1]
     const _2CellData = a[_2]
@@ -183,7 +185,9 @@ export function gridDisplay (
       _1CellData.x,
       _1CellData.y,
       _2CellData.x,
-      _2CellData.y
+      _2CellData.y,
+      constantTransitionSpeed,
+      maxSecondsTransitionInterval
     )
     return Promise.all(
       [
@@ -235,10 +239,12 @@ export function gridDisplay (
     currentY/* :number */,
     newX/* :number */,
     newY/* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    constantTransitionSpeed/* :boolean */,
+    maxSecondsTransitionInterval/* :number */
   ) /* :number */ {
-    if (config.CONSTANT_TRANSITION_SPEED) {
-      return config.MAX_SECONDS_TRANSITION_INTERVAL
+    if (constantTransitionSpeed) {
+      return maxSecondsTransitionInterval
     }
     const cols = config.COLS
     const rows = config.ROWS
@@ -253,7 +259,7 @@ export function gridDisplay (
     const maxDistance = Math.sqrt(Math.pow(maxX, 2) + Math.pow(maxY, 2))
     const distanceFraction = distance / maxDistance
 
-    return config.MAX_SECONDS_TRANSITION_INTERVAL * distanceFraction
+    return maxSecondsTransitionInterval * distanceFraction
   }
 
   function moveCellBackQuickly (
