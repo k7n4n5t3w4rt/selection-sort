@@ -135,7 +135,9 @@ export function selectionSortFactory (
         minIndex,
         config.CONTAINER_ID,
         config.CONSTANT_TRANSITION_SPEED,
-        config.MAX_SECONDS_TRANSITION_INTERVAL
+        config.MAX_SECONDS_TRANSITION_INTERVAL,
+        config.COLS,
+        config.ROWS
       )
         .then(() => {
           D.swapActiveCellsDisplay(i, minIndex, config.CONTAINER_ID, config.SHOW_WORKING)
