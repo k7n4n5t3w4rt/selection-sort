@@ -3,7 +3,6 @@
 /* eslint-env browser */
 
 export function gridDisplay (
-  config/* :Object */
 ) /* : Object */ {
   function displayGrid (
     a /* :Array<Object> */,
@@ -30,7 +29,6 @@ export function gridDisplay (
           .appendChild(
             listItem
           )
-        // cellElement.style.background = `rgba(0,0,0,${cell.value})`
         const cellColour = 255 - Math.ceil(255 * cell.value)
         cellElement.style.background = `rgb(${cellColour},${cellColour},${cellColour})`
         cellElement.style.width = cellWidth.toString()
@@ -49,9 +47,7 @@ export function gridDisplay (
     if (!showWorking) {
       return
     }
-    window.requestAnimationFrame(() => {
-      this.setCellDisplay(i, 'add', 'active', containerId)
-    })
+    this.setCellDisplay(i, 'add', 'active', containerId)
   }
 
   function clearActiveCellsDisplay (
@@ -63,12 +59,10 @@ export function gridDisplay (
     if (!showWorking) {
       return
     }
-    window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
-      setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
-      setCellDisplay(_2, 'remove', 'active', containerId, showWorking)
-      setCellDisplay(_1, 'remove', 'active-min', containerId, showWorking)
-    })
+    setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
+    setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
+    setCellDisplay(_2, 'remove', 'active', containerId, showWorking)
+    setCellDisplay(_1, 'remove', 'active-min', containerId, showWorking)
   }
 
   function swapActiveCellsDisplay (
@@ -80,12 +74,10 @@ export function gridDisplay (
     if (!showWorking) {
       return
     }
-    window.requestAnimationFrame(() => {
-      setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
-      setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
-      setCellDisplay(_2, 'add', 'active', containerId, showWorking)
-      setCellDisplay(_1, 'add', 'active-min', containerId, showWorking)
-    })
+    setCellDisplay(_1, 'remove', 'active', containerId, showWorking)
+    setCellDisplay(_2, 'remove', 'active-min', containerId, showWorking)
+    setCellDisplay(_2, 'add', 'active', containerId, showWorking)
+    setCellDisplay(_1, 'add', 'active-min', containerId, showWorking)
   }
 
   function setNewCellColour (
@@ -142,11 +134,13 @@ export function gridDisplay (
       return
     }
     const currentCell = getElementById(containerId + '_' + i)
-    if (action === 'add') {
-      currentCell.classList.add(className)
-    } else if (action === 'remove') {
-      currentCell.classList.remove(className)
-    }
+    window.requestAnimationFrame(() => {
+      if (action === 'add') {
+        currentCell.classList.add(className)
+      } else if (action === 'remove') {
+        currentCell.classList.remove(className)
+      }
+    })
   }
 
   function clearCellDisplay (
@@ -175,7 +169,9 @@ export function gridDisplay (
     _1/* :number */,
     containerId /* :string */,
     constantTransitionSpeed/* :boolean */,
-    maxSecondsTransitionInterval/* :number */
+    maxSecondsTransitionInterval/* :number */,
+    cols/* :number */,
+    rows/* :number */
   ) /* :Promise<Array<Object>> */ {
     const _1CellData = a[_1]
     const _2CellData = a[_2]
@@ -191,7 +187,9 @@ export function gridDisplay (
       _2CellData.y,
       containerId,
       constantTransitionSpeed,
-      maxSecondsTransitionInterval
+      maxSecondsTransitionInterval,
+      cols,
+      rows
     )
     return Promise.all(
       [
@@ -245,13 +243,13 @@ export function gridDisplay (
     newY/* :number */,
     containerId /* :string */,
     constantTransitionSpeed/* :boolean */,
-    maxSecondsTransitionInterval/* :number */
+    maxSecondsTransitionInterval/* :number */,
+    cols/* :number */,
+    rows/* :number */
   ) /* :number */ {
     if (constantTransitionSpeed) {
       return maxSecondsTransitionInterval
     }
-    const cols = config.COLS
-    const rows = config.ROWS
     const selectionSort = getGridContainer(containerId)
     const cellWidth = Math.ceil(selectionSort.clientWidth / cols)
     const cellHeight = Math.ceil(selectionSort.clientHeight / rows)
@@ -288,15 +286,6 @@ export function gridDisplay (
     // return 1000 / fps
   }
 
-  function toggleShowWorking (
-    config /* :Object */,
-    containerId /* :string */
-  ) /* : void */ {
-    config.SHOW_WORKING = !config.SHOW_WORKING
-    config.CLICK = getClick(config.SHOW_WORKING, config.FPS)
-    clearShowWorkingCellsDisplay(config.COLS, config.ROWS, containerId)
-  }
-
   function clearShowWorkingCellsDisplay (
     COLS /* : number */,
     ROWS /* : number */,
@@ -326,7 +315,7 @@ export function gridDisplay (
     getTransitionSpeed,
     moveCellBackQuickly,
     getClick,
-    toggleShowWorking
+    clearShowWorkingCellsDisplay
   }
 
   // --------------------------------- //

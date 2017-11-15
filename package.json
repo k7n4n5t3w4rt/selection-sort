@@ -52,7 +52,7 @@
     "flow-check": "flow check",
     "pretest": "npm run eslint && npm run remark && npm run fixpack",
     "remark": "remark . --use remark-preset-lint-recommended",
-    "start": "npm run un-build && npm run build && browser-sync start --server --files css/*.css css/*/*.css *.html js/*.js js/*/*.js",
+    "start": "browser-sync start --server --files css/*.css css/*/*.css *.html js/*.js js/*/*.js",
     "test": "tape index.test.js"
   }
 }
