@@ -75,14 +75,21 @@ export function selectionSortFactory (
   function setReload (
     reloadInterval /* :number */
   ) /* :void */ {
-    setTimeout(() => { run() }, reloadInterval)
+    if (thereAreMultipleAlgorithmsOnView()) {
+      config.FINISH_COUNTER.ALGORITHMS.forEach((algorithm) => {
+        setTimeout(() => { algorithm.run() }, reloadInterval)
+      })
+    } else {
+      setTimeout(() => { run() }, reloadInterval)
+    }
   }
 
   function thereAreMultipleAlgorithmsOnView () /* :boolean */ {
     // TODO: Put in a @flow type for the config object
     if (
       config.FINISH_COUNTER &&
-      config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE > 1
+      config.FINISH_COUNTER.ALGORITHMS &&
+      config.FINISH_COUNTER.ALGORITHMS.length > 1
     ) {
       return true
     }
@@ -90,13 +97,22 @@ export function selectionSortFactory (
   }
 
   function allAlgorithmsHaveFinished () {
-    if (
-      thereAreMultipleAlgorithmsOnView() &&
-      config.FINISH_COUNTER.COUNT !== config.FINISH_COUNTER.NUMBER_OF_ALGORITHMS_ON_PAGE
-    ) {
-      return false
+    if (!thereAreMultipleAlgorithmsOnView()) {
+      return true
     }
-    return true
+    if (
+      thereAreMultipleAlgorithmsOnView()
+    ) {
+      ++config.FINISH_COUNTER.COUNT
+      console.log(config.FINISH_COUNTER.COUNT)
+      if (
+        config.FINISH_COUNTER.COUNT === config.FINISH_COUNTER.ALGORITHMS.length
+      ) {
+        config.FINISH_COUNTER.COUNT = 0
+        return true
+      }
+    }
+    return false
   }
 
   function reloadIfFinishedLooping (
