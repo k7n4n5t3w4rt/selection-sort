@@ -35,7 +35,7 @@ export function selectionSortFactory (
   const D = gridDisplay()
   config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
 
-  function run () {
+  function run ()/* :void */ {
     // The input
     const a = makeArrayToSort(config.COLS, config.ROWS)
     // The display
@@ -50,8 +50,8 @@ export function selectionSortFactory (
 
   function loop (
     a/* :Array<Object> */,
-    i /* :number */
-  ) /* :null|void */ {
+    i/* :number */
+  )/* :null|void */ {
     // reloadPageIfFinishedLooping(a.length, i)
     if (
       config.LOOP &&
@@ -73,8 +73,8 @@ export function selectionSortFactory (
   }
 
   function setReload (
-    reloadInterval /* :number */
-  ) /* :void */ {
+    reloadInterval/* :number */
+  )/* :void */ {
     if (thereAreMultipleAlgorithmsOnView()) {
       config.FINISH_COUNTER.ALGORITHMS.forEach((algorithm) => {
         setTimeout(() => { algorithm.run() }, reloadInterval)
@@ -96,7 +96,7 @@ export function selectionSortFactory (
     return false
   }
 
-  function allAlgorithmsHaveFinished () {
+  function allAlgorithmsHaveFinished ()/* :boolean */ {
     if (!thereAreMultipleAlgorithmsOnView()) {
       return true
     }
@@ -104,7 +104,6 @@ export function selectionSortFactory (
       thereAreMultipleAlgorithmsOnView()
     ) {
       ++config.FINISH_COUNTER.COUNT
-      console.log(config.FINISH_COUNTER.COUNT)
       if (
         config.FINISH_COUNTER.COUNT === config.FINISH_COUNTER.ALGORITHMS.length
       ) {
@@ -239,6 +238,7 @@ export function selectionSortFactory (
   }
 
   return {
+    config,
     run,
     loop,
     skipToNextLoop,
@@ -247,6 +247,7 @@ export function selectionSortFactory (
     swapArrayElements,
     makeArrayToSort,
     setReload,
-    toggleShowWorking
+    toggleShowWorking,
+    allAlgorithmsHaveFinished
   }
 }
