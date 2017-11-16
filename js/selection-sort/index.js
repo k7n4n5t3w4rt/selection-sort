@@ -32,7 +32,7 @@ export function selectionSortFactory (
     FINISH_COUNTER
   }
   // The display
-  const D = gridDisplay(config)
+  const D = gridDisplay()
   config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
 
   function run () {
@@ -108,7 +108,13 @@ export function selectionSortFactory (
   }
 
   function toggleShowWorking () /* :void */ {
-    D.toggleShowWorking(config)
+    config.SHOW_WORKING = !config.SHOW_WORKING
+    config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
+    D.clearShowWorkingCellsDisplay(
+      config.COLS,
+      config.ROWS,
+      config.CONTAINER_ID
+    )
   }
 
   function skipToNextLoop (
