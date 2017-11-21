@@ -7,6 +7,7 @@ export function selectionSortFactory (
     CONTAINER_ID = '',
     SHOW_WORKING = true,
     FPS = 10,
+    ACCELLERATION = 1,
     CLICK = 1,
     COLS = 5,
     ROWS = 5,
@@ -22,6 +23,7 @@ export function selectionSortFactory (
     CONTAINER_ID,
     SHOW_WORKING,
     FPS,
+    ACCELLERATION,
     CLICK,
     COLS,
     ROWS,
@@ -33,7 +35,7 @@ export function selectionSortFactory (
   }
   // The display
   const D = gridDisplay()
-  config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
+  config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS, config.ACCELLERATION)
 
   function run ()/* :void */ {
     // The input
@@ -45,6 +47,7 @@ export function selectionSortFactory (
       config.ROWS,
       config.CONTAINER_ID
     )
+    D.enableShowWorkingToggleControl(config, toggleShowWorking)
     loop(a, 0)
   }
 
@@ -124,7 +127,7 @@ export function selectionSortFactory (
 
   function toggleShowWorking () /* :void */ {
     config.SHOW_WORKING = !config.SHOW_WORKING
-    config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS)
+    config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS, config.ACCELLERATION)
     D.clearShowWorkingCellsDisplay(
       config.COLS,
       config.ROWS,

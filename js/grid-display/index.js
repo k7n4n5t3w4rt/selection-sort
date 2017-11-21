@@ -1,5 +1,8 @@
 // @flow
 'use strict'
+import { Observable } from '../rxjs/Rx.js'
+const Rx = { Observable }
+
 /* eslint-env browser */
 
 export function gridDisplay (
@@ -37,7 +40,86 @@ export function gridDisplay (
         cellElement.style.left = cell.x
       })
     })
+    // Make the controls
+    makeControlsDisplay(selectionSort)
   }
+
+  function makeControlsDisplay (
+    selectionSort /* :HTMLElement */
+  ) /* :void */ {
+    const controls = document.createElement('div')
+    controls.className = 'hidden'
+    controls.id = 'controls'
+    // makeSpeedControls(controls)
+    makeShowWorkingToggleControl(controls)
+    selectionSort.appendChild(controls)
+    Rx.Observable.fromEvent(selectionSort, 'click') // eslint-disable-line no-undef
+      .subscribe(event => {
+        if (controls.className == 'hidden') {
+          controls.className = 'active'
+        } else if (controls.className == 'active') {
+          controls.className = 'hidden'
+        }
+      })
+  }
+
+  function makeShowWorkingToggleControl (
+    controls /* :HTMLElement */
+  ) /* :void */ {
+    const showWorkingToggle = document.createElement('i')
+    // controls.className = 'hidden'
+    showWorkingToggle.classList.add('fa')
+    showWorkingToggle.classList.add('fa-eye-slash')
+    showWorkingToggle.id = 'show-working-toggle'
+    controls.appendChild(showWorkingToggle)
+  }
+
+  function enableShowWorkingToggleControl (config, toggleShowWorking) {
+    const showWorkingToggle = document.getElementById('show-working-toggle')
+    Rx.Observable.fromEvent(showWorkingToggle, 'click') // eslint-disable-line no-undef
+      .subscribe(event => {
+        event.stopPropagation()
+        toggleShowWorking()
+        if (config.SHOW_WORKING) {
+          event.target.classList.remove('fa-eye-slash')
+          event.target.classList.add('fa-eye')
+        } else {
+          event.target.classList.remove('fa-eye')
+          event.target.classList.add('fa-eye-slash')
+        }
+      })
+    // body
+  }
+
+  // function makeSpeedControl (
+  //   speed /* :string */,
+  //   icon /* :string */,
+  //   controls /* :HTMLElement */,
+  //   algorithm /* Object */
+  // ) /* :void */ {
+  //   const speedControl = document.createElement('i')
+  //   speedControl.classList.add('fa')
+  //   speedControl.classList.add('fa-' + icon)
+  //   speedControl.setAttribute('data-speed', speed)
+  //   speedControl.id = 'speed-' + speed
+  //   controls.appendChild(speedControl)
+  //   Rx.Observable.fromEvent(speedControl, 'click')
+  //     .subscribe(event => {
+  //       console.log(event.target)
+  //     })
+  // }
+
+  // function makeSpeedControls (
+  //   controls /* :HTMLElement */
+  // ) /* :void */ {
+  //   makeSpeedControl('0.25', 'female', controls)
+  //   makeSpeedControl('0.5', 'bicycle', controls)
+  //   makeSpeedControl('0.5', 'car', controls)
+  //   makeSpeedControl('1', 'train', controls)
+  //   makeSpeedControl('1.25', 'fighter-jet', controls)
+  //   makeSpeedControl('1.5', 'rocket', controls)
+  //   makeSpeedControl('1.75', 'space-shuttle', controls)
+  // }
 
   function setCurrentCellDisplayToActive (
     i /* :number */,
@@ -277,13 +359,13 @@ export function gridDisplay (
 
   function getClick (
     SHOW_WORKING /* :boolean */,
-    FPS /* :number */
+    FPS /* :number */,
+    ACCELLERATION /* :number */
   ) /* :number */ {
     if (!SHOW_WORKING) {
       return 0
     }
-    return 1000 / FPS
-    // return 1000 / fps
+    return 1000 / FPS / ACCELLERATION
   }
 
   function clearShowWorkingCellsDisplay (
@@ -292,7 +374,6 @@ export function gridDisplay (
     containerId /* :string */
   ) /* : void */ {
     for (let i = 0; i < COLS * ROWS; ++i) {
-      console.log('here')
       clearCellDisplay(i, 'active', containerId)
       clearCellDisplay(i, 'active-min', containerId)
       clearCellDisplay(i, 'actively-looking', containerId)
@@ -315,7 +396,8 @@ export function gridDisplay (
     getTransitionSpeed,
     moveCellBackQuickly,
     getClick,
-    clearShowWorkingCellsDisplay
+    clearShowWorkingCellsDisplay,
+    enableShowWorkingToggleControl
   }
 
   // --------------------------------- //
