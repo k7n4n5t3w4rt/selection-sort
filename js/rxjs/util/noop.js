@@ -1,3 +1,3 @@
 /* tslint:disable:no-empty */
-export function noop() {}
-//# sourceMappingURL=noop.js.map
+export function noop () {}
+// # sourceMappingURL=noop.js.map

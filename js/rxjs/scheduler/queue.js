@@ -1,5 +1,5 @@
-import { QueueAction } from './QueueAction.js';
-import { QueueScheduler } from './QueueScheduler.js';
+import { QueueAction } from './QueueAction.js'
+import { QueueScheduler } from './QueueScheduler.js'
 /**
  *
  * Queue Scheduler
@@ -61,5 +61,5 @@ import { QueueScheduler } from './QueueScheduler.js';
  * @name queue
  * @owner Scheduler
  */
-export const queue = new QueueScheduler(QueueAction);
-//# sourceMappingURL=queue.js.map
+export const queue = new QueueScheduler(QueueAction)
+// # sourceMappingURL=queue.js.map

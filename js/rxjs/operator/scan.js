@@ -1,4 +1,4 @@
-import { scan as higherOrderScan } from '../operators/scan.js';
+import { scan as higherOrderScan } from '../operators/scan.js'
 /* tslint:enable:max-line-length */
 /**
  * Applies an accumulator function over the source Observable, and returns each
@@ -37,10 +37,10 @@ import { scan as higherOrderScan } from '../operators/scan.js';
  * @method scan
  * @owner Observable
  */
-export function scan(accumulator, seed) {
-    if (arguments.length >= 2) {
-        return higherOrderScan(accumulator, seed)(this);
-    }
-    return higherOrderScan(accumulator)(this);
+export function scan (accumulator, seed) {
+  if (arguments.length >= 2) {
+    return higherOrderScan(accumulator, seed)(this)
+  }
+  return higherOrderScan(accumulator)(this)
 }
-//# sourceMappingURL=scan.js.map
+// # sourceMappingURL=scan.js.map

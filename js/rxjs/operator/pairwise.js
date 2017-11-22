@@ -1,4 +1,4 @@
-import { pairwise as higherOrder } from '../operators/pairwise.js';
+import { pairwise as higherOrder } from '../operators/pairwise.js'
 /**
  * Groups pairs of consecutive emissions together and emits them as an array of
  * two values.
@@ -34,7 +34,7 @@ import { pairwise as higherOrder } from '../operators/pairwise.js';
  * @method pairwise
  * @owner Observable
  */
-export function pairwise() {
-  return higherOrder()(this);
+export function pairwise () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=pairwise.js.map
+// # sourceMappingURL=pairwise.js.map

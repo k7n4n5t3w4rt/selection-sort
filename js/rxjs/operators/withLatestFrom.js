@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /* tslint:enable:max-line-length */
 /**
  * Combines the source Observable with other Observables to create an Observable
@@ -39,24 +39,24 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method withLatestFrom
  * @owner Observable
  */
-export function withLatestFrom(...args) {
-    return source => {
-        let project;
-        if (typeof args[args.length - 1] === 'function') {
-            project = args.pop();
-        }
-        const observables = args;
-        return source.lift(new WithLatestFromOperator(observables, project));
-    };
+export function withLatestFrom (...args) {
+  return source => {
+    let project
+    if (typeof args[args.length - 1] === 'function') {
+      project = args.pop()
+    }
+    const observables = args
+    return source.lift(new WithLatestFromOperator(observables, project))
+  }
 }
 class WithLatestFromOperator {
-    constructor(observables, project) {
-        this.observables = observables;
-        this.project = project;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new WithLatestFromSubscriber(subscriber, this.observables, this.project));
-    }
+  constructor (observables, project) {
+    this.observables = observables
+    this.project = project
+  }
+  call (subscriber, source) {
+    return source.subscribe(new WithLatestFromSubscriber(subscriber, this.observables, this.project))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -64,53 +64,53 @@ class WithLatestFromOperator {
  * @extends {Ignored}
  */
 class WithLatestFromSubscriber extends OuterSubscriber {
-    constructor(destination, observables, project) {
-        super(destination);
-        this.observables = observables;
-        this.project = project;
-        this.toRespond = [];
-        const len = observables.length;
-        this.values = new Array(len);
-        for (let i = 0; i < len; i++) {
-            this.toRespond.push(i);
-        }
-        for (let i = 0; i < len; i++) {
-            let observable = observables[i];
-            this.add(subscribeToResult(this, observable, observable, i));
-        }
+  constructor (destination, observables, project) {
+    super(destination)
+    this.observables = observables
+    this.project = project
+    this.toRespond = []
+    const len = observables.length
+    this.values = new Array(len)
+    for (let i = 0; i < len; i++) {
+      this.toRespond.push(i)
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.values[outerIndex] = innerValue;
-        const toRespond = this.toRespond;
-        if (toRespond.length > 0) {
-            const found = toRespond.indexOf(outerIndex);
-            if (found !== -1) {
-                toRespond.splice(found, 1);
-            }
-        }
+    for (let i = 0; i < len; i++) {
+      let observable = observables[i]
+      this.add(subscribeToResult(this, observable, observable, i))
     }
-    notifyComplete() {
-        // noop
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.values[outerIndex] = innerValue
+    const toRespond = this.toRespond
+    if (toRespond.length > 0) {
+      const found = toRespond.indexOf(outerIndex)
+      if (found !== -1) {
+        toRespond.splice(found, 1)
+      }
     }
-    _next(value) {
-        if (this.toRespond.length === 0) {
-            const args = [value, ...this.values];
-            if (this.project) {
-                this._tryProject(args);
-            } else {
-                this.destination.next(args);
-            }
-        }
+  }
+  notifyComplete () {
+    // noop
+  }
+  _next (value) {
+    if (this.toRespond.length === 0) {
+      const args = [value, ...this.values]
+      if (this.project) {
+        this._tryProject(args)
+      } else {
+        this.destination.next(args)
+      }
     }
-    _tryProject(args) {
-        let result;
-        try {
-            result = this.project.apply(this, args);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.destination.next(result);
+  }
+  _tryProject (args) {
+    let result
+    try {
+      result = this.project.apply(this, args)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
+    this.destination.next(result)
+  }
 }
-//# sourceMappingURL=withLatestFrom.js.map
+// # sourceMappingURL=withLatestFrom.js.map

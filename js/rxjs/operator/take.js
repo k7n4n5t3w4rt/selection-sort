@@ -1,4 +1,4 @@
-import { take as higherOrder } from '../operators/take.js';
+import { take as higherOrder } from '../operators/take.js'
 /**
  * Emits only the first `count` values emitted by the source Observable.
  *
@@ -32,7 +32,7 @@ import { take as higherOrder } from '../operators/take.js';
  * @method take
  * @owner Observable
  */
-export function take(count) {
-  return higherOrder(count)(this);
+export function take (count) {
+  return higherOrder(count)(this)
 }
-//# sourceMappingURL=take.js.map
+// # sourceMappingURL=take.js.map

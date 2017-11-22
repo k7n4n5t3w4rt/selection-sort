@@ -1,4 +1,4 @@
-import { partition as higherOrder } from '../operators/partition.js';
+import { partition as higherOrder } from '../operators/partition.js'
 /**
  * Splits the source Observable into two, one with values that satisfy a
  * predicate, and another with values that don't satisfy the predicate.
@@ -40,7 +40,7 @@ import { partition as higherOrder } from '../operators/partition.js';
  * @method partition
  * @owner Observable
  */
-export function partition(predicate, thisArg) {
-  return higherOrder(predicate, thisArg)(this);
+export function partition (predicate, thisArg) {
+  return higherOrder(predicate, thisArg)(this)
 }
-//# sourceMappingURL=partition.js.map
+// # sourceMappingURL=partition.js.map

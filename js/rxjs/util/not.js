@@ -1,9 +1,9 @@
-export function not(pred, thisArg) {
-    function notPred() {
-        return !notPred.pred.apply(notPred.thisArg, arguments);
-    }
-    notPred.pred = pred;
-    notPred.thisArg = thisArg;
-    return notPred;
+export function not (pred, thisArg) {
+  function notPred () {
+    return !notPred.pred.apply(notPred.thisArg, arguments)
+  }
+  notPred.pred = pred
+  notPred.thisArg = thisArg
+  return notPred
 }
-//# sourceMappingURL=not.js.map
+// # sourceMappingURL=not.js.map

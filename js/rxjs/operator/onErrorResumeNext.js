@@ -1,4 +1,4 @@
-import { onErrorResumeNext as higherOrder } from '../operators/onErrorResumeNext.js';
+import { onErrorResumeNext as higherOrder } from '../operators/onErrorResumeNext.js'
 /* tslint:enable:max-line-length */
 /**
  * When any of the provided Observable emits an complete or error notification, it immediately subscribes to the next one
@@ -61,7 +61,7 @@ import { onErrorResumeNext as higherOrder } from '../operators/onErrorResumeNext
  * @method onErrorResumeNext
  * @owner Observable
  */
-export function onErrorResumeNext(...nextSources) {
-  return higherOrder(...nextSources)(this);
+export function onErrorResumeNext (...nextSources) {
+  return higherOrder(...nextSources)(this)
 }
-//# sourceMappingURL=onErrorResumeNext.js.map
+// # sourceMappingURL=onErrorResumeNext.js.map

@@ -1,4 +1,4 @@
-import { exhaust as higherOrder } from '../operators/exhaust.js';
+import { exhaust as higherOrder } from '../operators/exhaust.js'
 /**
  * Converts a higher-order Observable into a first-order Observable by dropping
  * inner Observables while the previous inner Observable has not yet completed.
@@ -34,7 +34,7 @@ import { exhaust as higherOrder } from '../operators/exhaust.js';
  * @method exhaust
  * @owner Observable
  */
-export function exhaust() {
-  return higherOrder()(this);
+export function exhaust () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=exhaust.js.map
+// # sourceMappingURL=exhaust.js.map

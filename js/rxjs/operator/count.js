@@ -1,4 +1,4 @@
-import { count as higherOrder } from '../operators/count.js';
+import { count as higherOrder } from '../operators/count.js'
 /**
  * Counts the number of emissions on the source and emits that number when the
  * source completes.
@@ -47,7 +47,7 @@ import { count as higherOrder } from '../operators/count.js';
  * @method count
  * @owner Observable
  */
-export function count(predicate) {
-  return higherOrder(predicate)(this);
+export function count (predicate) {
+  return higherOrder(predicate)(this)
 }
-//# sourceMappingURL=count.js.map
+// # sourceMappingURL=count.js.map

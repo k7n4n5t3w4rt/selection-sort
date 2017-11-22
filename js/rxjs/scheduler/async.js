@@ -1,5 +1,5 @@
-import { AsyncAction } from './AsyncAction.js';
-import { AsyncScheduler } from './AsyncScheduler.js';
+import { AsyncAction } from './AsyncAction.js'
+import { AsyncScheduler } from './AsyncScheduler.js'
 /**
  *
  * Async Scheduler
@@ -42,5 +42,5 @@ import { AsyncScheduler } from './AsyncScheduler.js';
  * @name async
  * @owner Scheduler
  */
-export const async = new AsyncScheduler(AsyncAction);
-//# sourceMappingURL=async.js.map
+export const async = new AsyncScheduler(AsyncAction)
+// # sourceMappingURL=async.js.map

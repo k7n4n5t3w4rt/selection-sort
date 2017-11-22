@@ -1,4 +1,4 @@
-import { repeat as higherOrder } from '../operators/repeat.js';
+import { repeat as higherOrder } from '../operators/repeat.js'
 /**
  * Returns an Observable that repeats the stream of items emitted by the source Observable at most count times.
  *
@@ -11,7 +11,7 @@ import { repeat as higherOrder } from '../operators/repeat.js';
  * @method repeat
  * @owner Observable
  */
-export function repeat(count = -1) {
-  return higherOrder(count)(this);
+export function repeat (count = -1) {
+  return higherOrder(count)(this)
 }
-//# sourceMappingURL=repeat.js.map
+// # sourceMappingURL=repeat.js.map

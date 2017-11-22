@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { EmptyError } from '../util/EmptyError.js';
+import { Subscriber } from '../Subscriber.js'
+import { EmptyError } from '../util/EmptyError.js'
 /**
  * Returns an Observable that emits the single item emitted by the source Observable that matches a specified
  * predicate, if that Observable emits one such item. If the source Observable emits more than one such item or no
@@ -16,17 +16,17 @@ import { EmptyError } from '../util/EmptyError.js';
  * @method single
  * @owner Observable
  */
-export function single(predicate) {
-    return source => source.lift(new SingleOperator(predicate, source));
+export function single (predicate) {
+  return source => source.lift(new SingleOperator(predicate, source))
 }
 class SingleOperator {
-    constructor(predicate, source) {
-        this.predicate = predicate;
-        this.source = source;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SingleSubscriber(subscriber, this.predicate, this.source));
-    }
+  constructor (predicate, source) {
+    this.predicate = predicate
+    this.source = source
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SingleSubscriber(subscriber, this.predicate, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -34,46 +34,46 @@ class SingleOperator {
  * @extends {Ignored}
  */
 class SingleSubscriber extends Subscriber {
-    constructor(destination, predicate, source) {
-        super(destination);
-        this.predicate = predicate;
-        this.source = source;
-        this.seenValue = false;
-        this.index = 0;
+  constructor (destination, predicate, source) {
+    super(destination)
+    this.predicate = predicate
+    this.source = source
+    this.seenValue = false
+    this.index = 0
+  }
+  applySingleValue (value) {
+    if (this.seenValue) {
+      this.destination.error('Sequence contains more than one element')
+    } else {
+      this.seenValue = true
+      this.singleValue = value
     }
-    applySingleValue(value) {
-        if (this.seenValue) {
-            this.destination.error('Sequence contains more than one element');
-        } else {
-            this.seenValue = true;
-            this.singleValue = value;
-        }
+  }
+  _next (value) {
+    const index = this.index++
+    if (this.predicate) {
+      this.tryNext(value, index)
+    } else {
+      this.applySingleValue(value)
     }
-    _next(value) {
-        const index = this.index++;
-        if (this.predicate) {
-            this.tryNext(value, index);
-        } else {
-            this.applySingleValue(value);
-        }
+  }
+  tryNext (value, index) {
+    try {
+      if (this.predicate(value, index, this.source)) {
+        this.applySingleValue(value)
+      }
+    } catch (err) {
+      this.destination.error(err)
     }
-    tryNext(value, index) {
-        try {
-            if (this.predicate(value, index, this.source)) {
-                this.applySingleValue(value);
-            }
-        } catch (err) {
-            this.destination.error(err);
-        }
+  }
+  _complete () {
+    const destination = this.destination
+    if (this.index > 0) {
+      destination.next(this.seenValue ? this.singleValue : undefined)
+      destination.complete()
+    } else {
+      destination.error(new EmptyError())
     }
-    _complete() {
-        const destination = this.destination;
-        if (this.index > 0) {
-            destination.next(this.seenValue ? this.singleValue : undefined);
-            destination.complete();
-        } else {
-            destination.error(new EmptyError());
-        }
-    }
+  }
 }
-//# sourceMappingURL=single.js.map
+// # sourceMappingURL=single.js.map

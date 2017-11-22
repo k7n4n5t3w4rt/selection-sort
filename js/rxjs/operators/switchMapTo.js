@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to the same Observable which is flattened multiple
@@ -43,17 +43,17 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method switchMapTo
  * @owner Observable
  */
-export function switchMapTo(innerObservable, resultSelector) {
-    return source => source.lift(new SwitchMapToOperator(innerObservable, resultSelector));
+export function switchMapTo (innerObservable, resultSelector) {
+  return source => source.lift(new SwitchMapToOperator(innerObservable, resultSelector))
 }
 class SwitchMapToOperator {
-    constructor(observable, resultSelector) {
-        this.observable = observable;
-        this.resultSelector = resultSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SwitchMapToSubscriber(subscriber, this.observable, this.resultSelector));
-    }
+  constructor (observable, resultSelector) {
+    this.observable = observable
+    this.resultSelector = resultSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SwitchMapToSubscriber(subscriber, this.observable, this.resultSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -61,53 +61,53 @@ class SwitchMapToOperator {
  * @extends {Ignored}
  */
 class SwitchMapToSubscriber extends OuterSubscriber {
-    constructor(destination, inner, resultSelector) {
-        super(destination);
-        this.inner = inner;
-        this.resultSelector = resultSelector;
-        this.index = 0;
+  constructor (destination, inner, resultSelector) {
+    super(destination)
+    this.inner = inner
+    this.resultSelector = resultSelector
+    this.index = 0
+  }
+  _next (value) {
+    const innerSubscription = this.innerSubscription
+    if (innerSubscription) {
+      innerSubscription.unsubscribe()
     }
-    _next(value) {
-        const innerSubscription = this.innerSubscription;
-        if (innerSubscription) {
-            innerSubscription.unsubscribe();
-        }
-        this.add(this.innerSubscription = subscribeToResult(this, this.inner, value, this.index++));
+    this.add(this.innerSubscription = subscribeToResult(this, this.inner, value, this.index++))
+  }
+  _complete () {
+    const { innerSubscription } = this
+    if (!innerSubscription || innerSubscription.closed) {
+      super._complete()
     }
-    _complete() {
-        const { innerSubscription } = this;
-        if (!innerSubscription || innerSubscription.closed) {
-            super._complete();
-        }
+  }
+  _unsubscribe () {
+    this.innerSubscription = null
+  }
+  notifyComplete (innerSub) {
+    this.remove(innerSub)
+    this.innerSubscription = null
+    if (this.isStopped) {
+      super._complete()
     }
-    _unsubscribe() {
-        this.innerSubscription = null;
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    const { resultSelector, destination } = this
+    if (resultSelector) {
+      this.tryResultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } else {
+      destination.next(innerValue)
     }
-    notifyComplete(innerSub) {
-        this.remove(innerSub);
-        this.innerSubscription = null;
-        if (this.isStopped) {
-            super._complete();
-        }
+  }
+  tryResultSelector (outerValue, innerValue, outerIndex, innerIndex) {
+    const { resultSelector, destination } = this
+    let result
+    try {
+      result = resultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } catch (err) {
+      destination.error(err)
+      return
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        const { resultSelector, destination } = this;
-        if (resultSelector) {
-            this.tryResultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } else {
-            destination.next(innerValue);
-        }
-    }
-    tryResultSelector(outerValue, innerValue, outerIndex, innerIndex) {
-        const { resultSelector, destination } = this;
-        let result;
-        try {
-            result = resultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } catch (err) {
-            destination.error(err);
-            return;
-        }
-        destination.next(result);
-    }
+    destination.next(result)
+  }
 }
-//# sourceMappingURL=switchMapTo.js.map
+// # sourceMappingURL=switchMapTo.js.map

@@ -1,4 +1,4 @@
-import { mergeAll } from './mergeAll.js';
+import { mergeAll } from './mergeAll.js'
 /**
  * Converts a higher-order Observable into a first-order Observable by
  * concatenating the inner Observables in order.
@@ -47,7 +47,7 @@ import { mergeAll } from './mergeAll.js';
  * @method concatAll
  * @owner Observable
  */
-export function concatAll() {
-  return mergeAll(1);
+export function concatAll () {
+  return mergeAll(1)
 }
-//# sourceMappingURL=concatAll.js.map
+// # sourceMappingURL=concatAll.js.map

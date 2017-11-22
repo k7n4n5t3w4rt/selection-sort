@@ -1,7 +1,7 @@
-import { FromObservable } from '../observable/FromObservable.js';
-import { isArray } from '../util/isArray.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { FromObservable } from '../observable/FromObservable.js'
+import { isArray } from '../util/isArray.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /* tslint:enable:max-line-length */
 /**
  * When any of the provided Observable emits an complete or error notification, it immediately subscribes to the next one
@@ -64,54 +64,54 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method onErrorResumeNext
  * @owner Observable
  */
-export function onErrorResumeNext(...nextSources) {
-    if (nextSources.length === 1 && isArray(nextSources[0])) {
-        nextSources = nextSources[0];
-    }
-    return source => source.lift(new OnErrorResumeNextOperator(nextSources));
+export function onErrorResumeNext (...nextSources) {
+  if (nextSources.length === 1 && isArray(nextSources[0])) {
+    nextSources = nextSources[0]
+  }
+  return source => source.lift(new OnErrorResumeNextOperator(nextSources))
 }
 /* tslint:enable:max-line-length */
-export function onErrorResumeNextStatic(...nextSources) {
-    let source = null;
-    if (nextSources.length === 1 && isArray(nextSources[0])) {
-        nextSources = nextSources[0];
-    }
-    source = nextSources.shift();
-    return new FromObservable(source, null).lift(new OnErrorResumeNextOperator(nextSources));
+export function onErrorResumeNextStatic (...nextSources) {
+  let source = null
+  if (nextSources.length === 1 && isArray(nextSources[0])) {
+    nextSources = nextSources[0]
+  }
+  source = nextSources.shift()
+  return new FromObservable(source, null).lift(new OnErrorResumeNextOperator(nextSources))
 }
 class OnErrorResumeNextOperator {
-    constructor(nextSources) {
-        this.nextSources = nextSources;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new OnErrorResumeNextSubscriber(subscriber, this.nextSources));
-    }
+  constructor (nextSources) {
+    this.nextSources = nextSources
+  }
+  call (subscriber, source) {
+    return source.subscribe(new OnErrorResumeNextSubscriber(subscriber, this.nextSources))
+  }
 }
 class OnErrorResumeNextSubscriber extends OuterSubscriber {
-    constructor(destination, nextSources) {
-        super(destination);
-        this.destination = destination;
-        this.nextSources = nextSources;
+  constructor (destination, nextSources) {
+    super(destination)
+    this.destination = destination
+    this.nextSources = nextSources
+  }
+  notifyError (error, innerSub) {
+    this.subscribeToNextSource()
+  }
+  notifyComplete (innerSub) {
+    this.subscribeToNextSource()
+  }
+  _error (err) {
+    this.subscribeToNextSource()
+  }
+  _complete () {
+    this.subscribeToNextSource()
+  }
+  subscribeToNextSource () {
+    const next = this.nextSources.shift()
+    if (next) {
+      this.add(subscribeToResult(this, next))
+    } else {
+      this.destination.complete()
     }
-    notifyError(error, innerSub) {
-        this.subscribeToNextSource();
-    }
-    notifyComplete(innerSub) {
-        this.subscribeToNextSource();
-    }
-    _error(err) {
-        this.subscribeToNextSource();
-    }
-    _complete() {
-        this.subscribeToNextSource();
-    }
-    subscribeToNextSource() {
-        const next = this.nextSources.shift();
-        if (next) {
-            this.add(subscribeToResult(this, next));
-        } else {
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=onErrorResumeNext.js.map
+// # sourceMappingURL=onErrorResumeNext.js.map

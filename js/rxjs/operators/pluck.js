@@ -1,4 +1,4 @@
-import { map } from './map.js';
+import { map } from './map.js'
 /**
  * Maps each source value (an object) to its specified nested property.
  *
@@ -25,26 +25,26 @@ import { map } from './map.js';
  * @method pluck
  * @owner Observable
  */
-export function pluck(...properties) {
-    const length = properties.length;
-    if (length === 0) {
-        throw new Error('list of properties cannot be empty.');
+export function pluck (...properties) {
+  const length = properties.length
+  if (length === 0) {
+    throw new Error('list of properties cannot be empty.')
+  }
+  return source => map(plucker(properties, length))(source)
+}
+function plucker (props, length) {
+  const mapper = x => {
+    let currentProp = x
+    for (let i = 0; i < length; i++) {
+      const p = currentProp[props[i]]
+      if (typeof p !== 'undefined') {
+        currentProp = p
+      } else {
+        return undefined
+      }
     }
-    return source => map(plucker(properties, length))(source);
+    return currentProp
+  }
+  return mapper
 }
-function plucker(props, length) {
-    const mapper = x => {
-        let currentProp = x;
-        for (let i = 0; i < length; i++) {
-            const p = currentProp[props[i]];
-            if (typeof p !== 'undefined') {
-                currentProp = p;
-            } else {
-                return undefined;
-            }
-        }
-        return currentProp;
-    };
-    return mapper;
-}
-//# sourceMappingURL=pluck.js.map
+// # sourceMappingURL=pluck.js.map

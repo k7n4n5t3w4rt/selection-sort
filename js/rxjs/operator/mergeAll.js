@@ -1,4 +1,4 @@
-import { mergeAll as higherOrder } from '../operators/mergeAll.js';
+import { mergeAll as higherOrder } from '../operators/mergeAll.js'
 /**
  * Converts a higher-order Observable into a first-order Observable which
  * concurrently delivers all values that are emitted on the inner Observables.
@@ -43,7 +43,7 @@ import { mergeAll as higherOrder } from '../operators/mergeAll.js';
  * @method mergeAll
  * @owner Observable
  */
-export function mergeAll(concurrent = Number.POSITIVE_INFINITY) {
-  return higherOrder(concurrent)(this);
+export function mergeAll (concurrent = Number.POSITIVE_INFINITY) {
+  return higherOrder(concurrent)(this)
 }
-//# sourceMappingURL=mergeAll.js.map
+// # sourceMappingURL=mergeAll.js.map

@@ -1,4 +1,4 @@
-import { filter as higherOrderFilter } from '../operators/filter.js';
+import { filter as higherOrderFilter } from '../operators/filter.js'
 /* tslint:enable:max-line-length */
 /**
  * Filter items emitted by the source Observable by only emitting those that
@@ -39,7 +39,7 @@ import { filter as higherOrderFilter } from '../operators/filter.js';
  * @method filter
  * @owner Observable
  */
-export function filter(predicate, thisArg) {
-  return higherOrderFilter(predicate, thisArg)(this);
+export function filter (predicate, thisArg) {
+  return higherOrderFilter(predicate, thisArg)(this)
 }
-//# sourceMappingURL=filter.js.map
+// # sourceMappingURL=filter.js.map

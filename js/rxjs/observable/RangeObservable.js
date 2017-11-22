@@ -1,17 +1,17 @@
-import { Observable } from '../Observable.js';
+import { Observable } from '../Observable.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class RangeObservable extends Observable {
-    constructor(start, count, scheduler) {
-        super();
-        this.start = start;
-        this._count = count;
-        this.scheduler = scheduler;
-    }
-    /**
+  constructor (start, count, scheduler) {
+    super()
+    this.start = start
+    this._count = count
+    this.scheduler = scheduler
+  }
+  /**
      * Creates an Observable that emits a sequence of numbers within a specified
      * range.
      *
@@ -41,44 +41,44 @@ export class RangeObservable extends Observable {
      * @name range
      * @owner Observable
      */
-    static create(start = 0, count = 0, scheduler) {
-        return new RangeObservable(start, count, scheduler);
+  static create (start = 0, count = 0, scheduler) {
+    return new RangeObservable(start, count, scheduler)
+  }
+  static dispatch (state) {
+    const { start, index, count, subscriber } = state
+    if (index >= count) {
+      subscriber.complete()
+      return
     }
-    static dispatch(state) {
-        const { start, index, count, subscriber } = state;
-        if (index >= count) {
-            subscriber.complete();
-            return;
+    subscriber.next(start)
+    if (subscriber.closed) {
+      return
+    }
+    state.index = index + 1
+    state.start = start + 1
+    this.schedule(state)
+  }
+  _subscribe (subscriber) {
+    let index = 0
+    let start = this.start
+    const count = this._count
+    const scheduler = this.scheduler
+    if (scheduler) {
+      return scheduler.schedule(RangeObservable.dispatch, 0, {
+        index, count, start, subscriber
+      })
+    } else {
+      do {
+        if (index++ >= count) {
+          subscriber.complete()
+          break
         }
-        subscriber.next(start);
+        subscriber.next(start++)
         if (subscriber.closed) {
-            return;
+          break
         }
-        state.index = index + 1;
-        state.start = start + 1;
-        this.schedule(state);
+      } while (true)
     }
-    _subscribe(subscriber) {
-        let index = 0;
-        let start = this.start;
-        const count = this._count;
-        const scheduler = this.scheduler;
-        if (scheduler) {
-            return scheduler.schedule(RangeObservable.dispatch, 0, {
-                index, count, start, subscriber
-            });
-        } else {
-            do {
-                if (index++ >= count) {
-                    subscriber.complete();
-                    break;
-                }
-                subscriber.next(start++);
-                if (subscriber.closed) {
-                    break;
-                }
-            } while (true);
-        }
-    }
+  }
 }
-//# sourceMappingURL=RangeObservable.js.map
+// # sourceMappingURL=RangeObservable.js.map

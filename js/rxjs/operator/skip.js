@@ -1,4 +1,4 @@
-import { skip as higherOrder } from '../operators/skip.js';
+import { skip as higherOrder } from '../operators/skip.js'
 /**
  * Returns an Observable that skips the first `count` items emitted by the source Observable.
  *
@@ -10,7 +10,7 @@ import { skip as higherOrder } from '../operators/skip.js';
  * @method skip
  * @owner Observable
  */
-export function skip(count) {
-  return higherOrder(count)(this);
+export function skip (count) {
+  return higherOrder(count)(this)
 }
-//# sourceMappingURL=skip.js.map
+// # sourceMappingURL=skip.js.map

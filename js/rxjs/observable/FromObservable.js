@@ -1,26 +1,26 @@
-import { isArray } from '../util/isArray.js';
-import { isArrayLike } from '../util/isArrayLike.js';
-import { isPromise } from '../util/isPromise.js';
-import { PromiseObservable } from './PromiseObservable.js';
-import { IteratorObservable } from './IteratorObservable.js';
-import { ArrayObservable } from './ArrayObservable.js';
-import { ArrayLikeObservable } from './ArrayLikeObservable.js';
-import { iterator as Symbol_iterator } from '../symbol/iterator.js';
-import { Observable } from '../Observable.js';
-import { ObserveOnSubscriber } from '../operators/observeOn.js';
-import { observable as Symbol_observable } from '../symbol/observable.js';
+import { isArray } from '../util/isArray.js'
+import { isArrayLike } from '../util/isArrayLike.js'
+import { isPromise } from '../util/isPromise.js'
+import { PromiseObservable } from './PromiseObservable.js'
+import { IteratorObservable } from './IteratorObservable.js'
+import { ArrayObservable } from './ArrayObservable.js'
+import { ArrayLikeObservable } from './ArrayLikeObservable.js'
+import { iterator as Symbol_iterator } from '../symbol/iterator.js'
+import { Observable } from '../Observable.js'
+import { ObserveOnSubscriber } from '../operators/observeOn.js'
+import { observable as Symbol_observable } from '../symbol/observable.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class FromObservable extends Observable {
-    constructor(ish, scheduler) {
-        super(null);
-        this.ish = ish;
-        this.scheduler = scheduler;
-    }
-    /**
+  constructor (ish, scheduler) {
+    super(null)
+    this.ish = ish
+    this.scheduler = scheduler
+  }
+  /**
      * Creates an Observable from an Array, an array-like object, a Promise, an
      * iterable object, or an Observable-like object.
      *
@@ -76,33 +76,33 @@ export class FromObservable extends Observable {
      * @name from
      * @owner Observable
      */
-    static create(ish, scheduler) {
-        if (ish != null) {
-            if (typeof ish[Symbol_observable] === 'function') {
-                if (ish instanceof Observable && !scheduler) {
-                    return ish;
-                }
-                return new FromObservable(ish, scheduler);
-            } else if (isArray(ish)) {
-                return new ArrayObservable(ish, scheduler);
-            } else if (isPromise(ish)) {
-                return new PromiseObservable(ish, scheduler);
-            } else if (typeof ish[Symbol_iterator] === 'function' || typeof ish === 'string') {
-                return new IteratorObservable(ish, scheduler);
-            } else if (isArrayLike(ish)) {
-                return new ArrayLikeObservable(ish, scheduler);
-            }
+  static create (ish, scheduler) {
+    if (ish != null) {
+      if (typeof ish[Symbol_observable] === 'function') {
+        if (ish instanceof Observable && !scheduler) {
+          return ish
         }
-        throw new TypeError((ish !== null && typeof ish || ish) + ' is not observable');
+        return new FromObservable(ish, scheduler)
+      } else if (isArray(ish)) {
+        return new ArrayObservable(ish, scheduler)
+      } else if (isPromise(ish)) {
+        return new PromiseObservable(ish, scheduler)
+      } else if (typeof ish[Symbol_iterator] === 'function' || typeof ish === 'string') {
+        return new IteratorObservable(ish, scheduler)
+      } else if (isArrayLike(ish)) {
+        return new ArrayLikeObservable(ish, scheduler)
+      }
     }
-    _subscribe(subscriber) {
-        const ish = this.ish;
-        const scheduler = this.scheduler;
-        if (scheduler == null) {
-            return ish[Symbol_observable]().subscribe(subscriber);
-        } else {
-            return ish[Symbol_observable]().subscribe(new ObserveOnSubscriber(subscriber, scheduler, 0));
-        }
+    throw new TypeError((ish !== null && typeof ish || ish) + ' is not observable')
+  }
+  _subscribe (subscriber) {
+    const ish = this.ish
+    const scheduler = this.scheduler
+    if (scheduler == null) {
+      return ish[Symbol_observable]().subscribe(subscriber)
+    } else {
+      return ish[Symbol_observable]().subscribe(new ObserveOnSubscriber(subscriber, scheduler, 0))
     }
+  }
 }
-//# sourceMappingURL=FromObservable.js.map
+// # sourceMappingURL=FromObservable.js.map

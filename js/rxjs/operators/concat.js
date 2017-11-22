@@ -1,4 +1,4 @@
-import { concat as concatStatic } from '../observable/concat.js';
+import { concat as concatStatic } from '../observable/concat.js'
 /* tslint:enable:max-line-length */
 /**
  * Creates an output Observable which sequentially emits all values from every
@@ -49,7 +49,7 @@ import { concat as concatStatic } from '../observable/concat.js';
  * @method concat
  * @owner Observable
  */
-export function concat(...observables) {
-  return source => source.lift.call(concatStatic(source, ...observables));
+export function concat (...observables) {
+  return source => source.lift.call(concatStatic(source, ...observables))
 }
-//# sourceMappingURL=concat.js.map
+// # sourceMappingURL=concat.js.map

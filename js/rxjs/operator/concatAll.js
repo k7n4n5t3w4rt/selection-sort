@@ -1,4 +1,4 @@
-import { concatAll as higherOrder } from '../operators/concatAll.js';
+import { concatAll as higherOrder } from '../operators/concatAll.js'
 /* tslint:enable:max-line-length */
 /**
  * Converts a higher-order Observable into a first-order Observable by
@@ -48,7 +48,7 @@ import { concatAll as higherOrder } from '../operators/concatAll.js';
  * @method concatAll
  * @owner Observable
  */
-export function concatAll() {
-  return higherOrder()(this);
+export function concatAll () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=concatAll.js.map
+// # sourceMappingURL=concatAll.js.map

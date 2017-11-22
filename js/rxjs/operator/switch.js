@@ -1,4 +1,4 @@
-import { switchAll as higherOrder } from '../operators/switchAll.js';
+import { switchAll as higherOrder } from '../operators/switchAll.js'
 /**
  * Converts a higher-order Observable into a first-order Observable by
  * subscribing to only the most recently emitted of those inner Observables.
@@ -41,7 +41,7 @@ import { switchAll as higherOrder } from '../operators/switchAll.js';
  * @name switch
  * @owner Observable
  */
-export function _switch() {
-  return higherOrder()(this);
+export function _switch () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=switch.js.map
+// # sourceMappingURL=switch.js.map

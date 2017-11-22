@@ -1,12 +1,12 @@
-import { ReplaySubject } from '../ReplaySubject.js';
-import { multicast } from './multicast.js';
+import { ReplaySubject } from '../ReplaySubject.js'
+import { multicast } from './multicast.js'
 /* tslint:enable:max-line-length */
-export function publishReplay(bufferSize, windowTime, selectorOrScheduler, scheduler) {
-    if (selectorOrScheduler && typeof selectorOrScheduler !== 'function') {
-        scheduler = selectorOrScheduler;
-    }
-    const selector = typeof selectorOrScheduler === 'function' ? selectorOrScheduler : undefined;
-    const subject = new ReplaySubject(bufferSize, windowTime, scheduler);
-    return source => multicast(() => subject, selector)(source);
+export function publishReplay (bufferSize, windowTime, selectorOrScheduler, scheduler) {
+  if (selectorOrScheduler && typeof selectorOrScheduler !== 'function') {
+    scheduler = selectorOrScheduler
+  }
+  const selector = typeof selectorOrScheduler === 'function' ? selectorOrScheduler : undefined
+  const subject = new ReplaySubject(bufferSize, windowTime, scheduler)
+  return source => multicast(() => subject, selector)(source)
 }
-//# sourceMappingURL=publishReplay.js.map
+// # sourceMappingURL=publishReplay.js.map

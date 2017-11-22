@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Returns an Observable that emits whether or not every item of the source satisfies the condition specified.
  *
@@ -13,18 +13,18 @@ import { Subscriber } from '../Subscriber.js';
  * @method every
  * @owner Observable
  */
-export function every(predicate, thisArg) {
-    return source => source.lift(new EveryOperator(predicate, thisArg, source));
+export function every (predicate, thisArg) {
+  return source => source.lift(new EveryOperator(predicate, thisArg, source))
 }
 class EveryOperator {
-    constructor(predicate, thisArg, source) {
-        this.predicate = predicate;
-        this.thisArg = thisArg;
-        this.source = source;
-    }
-    call(observer, source) {
-        return source.subscribe(new EverySubscriber(observer, this.predicate, this.thisArg, this.source));
-    }
+  constructor (predicate, thisArg, source) {
+    this.predicate = predicate
+    this.thisArg = thisArg
+    this.source = source
+  }
+  call (observer, source) {
+    return source.subscribe(new EverySubscriber(observer, this.predicate, this.thisArg, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -32,32 +32,32 @@ class EveryOperator {
  * @extends {Ignored}
  */
 class EverySubscriber extends Subscriber {
-    constructor(destination, predicate, thisArg, source) {
-        super(destination);
-        this.predicate = predicate;
-        this.thisArg = thisArg;
-        this.source = source;
-        this.index = 0;
-        this.thisArg = thisArg || this;
+  constructor (destination, predicate, thisArg, source) {
+    super(destination)
+    this.predicate = predicate
+    this.thisArg = thisArg
+    this.source = source
+    this.index = 0
+    this.thisArg = thisArg || this
+  }
+  notifyComplete (everyValueMatch) {
+    this.destination.next(everyValueMatch)
+    this.destination.complete()
+  }
+  _next (value) {
+    let result = false
+    try {
+      result = this.predicate.call(this.thisArg, value, this.index++, this.source)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    notifyComplete(everyValueMatch) {
-        this.destination.next(everyValueMatch);
-        this.destination.complete();
+    if (!result) {
+      this.notifyComplete(false)
     }
-    _next(value) {
-        let result = false;
-        try {
-            result = this.predicate.call(this.thisArg, value, this.index++, this.source);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        if (!result) {
-            this.notifyComplete(false);
-        }
-    }
-    _complete() {
-        this.notifyComplete(true);
-    }
+  }
+  _complete () {
+    this.notifyComplete(true)
+  }
 }
-//# sourceMappingURL=every.js.map
+// # sourceMappingURL=every.js.map

@@ -1,8 +1,8 @@
-import { root } from '../util/root.js';
-const Symbol = root.Symbol;
-export const rxSubscriber = typeof Symbol === 'function' && typeof Symbol.for === 'function' ? Symbol.for('rxSubscriber') : '@@rxSubscriber';
+import { root } from '../util/root.js'
+const Symbol = root.Symbol
+export const rxSubscriber = typeof Symbol === 'function' && typeof Symbol.for === 'function' ? Symbol.for('rxSubscriber') : '@@rxSubscriber'
 /**
  * @deprecated use rxSubscriber instead
  */
-export const $$rxSubscriber = rxSubscriber;
-//# sourceMappingURL=rxSubscriber.js.map
+export const $$rxSubscriber = rxSubscriber
+// # sourceMappingURL=rxSubscriber.js.map

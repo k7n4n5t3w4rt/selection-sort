@@ -1,17 +1,17 @@
-import { Observable } from '../Observable.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
+import { Observable } from '../Observable.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class DeferObservable extends Observable {
-    constructor(observableFactory) {
-        super();
-        this.observableFactory = observableFactory;
-    }
-    /**
+  constructor (observableFactory) {
+    super()
+    this.observableFactory = observableFactory
+  }
+  /**
      * Creates an Observable that, on subscribe, calls an Observable factory to
      * make an Observable for each new Observer.
      *
@@ -57,31 +57,31 @@ export class DeferObservable extends Observable {
      * @name defer
      * @owner Observable
      */
-    static create(observableFactory) {
-        return new DeferObservable(observableFactory);
-    }
-    _subscribe(subscriber) {
-        return new DeferSubscriber(subscriber, this.observableFactory);
-    }
+  static create (observableFactory) {
+    return new DeferObservable(observableFactory)
+  }
+  _subscribe (subscriber) {
+    return new DeferSubscriber(subscriber, this.observableFactory)
+  }
 }
 class DeferSubscriber extends OuterSubscriber {
-    constructor(destination, factory) {
-        super(destination);
-        this.factory = factory;
-        this.tryDefer();
+  constructor (destination, factory) {
+    super(destination)
+    this.factory = factory
+    this.tryDefer()
+  }
+  tryDefer () {
+    try {
+      this._callFactory()
+    } catch (err) {
+      this._error(err)
     }
-    tryDefer() {
-        try {
-            this._callFactory();
-        } catch (err) {
-            this._error(err);
-        }
+  }
+  _callFactory () {
+    const result = this.factory()
+    if (result) {
+      this.add(subscribeToResult(this, result))
     }
-    _callFactory() {
-        const result = this.factory();
-        if (result) {
-            this.add(subscribeToResult(this, result));
-        }
-    }
+  }
 }
-//# sourceMappingURL=DeferObservable.js.map
+// # sourceMappingURL=DeferObservable.js.map

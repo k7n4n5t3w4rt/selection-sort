@@ -1,4 +1,4 @@
-import { switchMap as higherOrderSwitchMap } from '../operators/switchMap.js';
+import { switchMap as higherOrderSwitchMap } from '../operators/switchMap.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -47,7 +47,7 @@ import { switchMap as higherOrderSwitchMap } from '../operators/switchMap.js';
  * @method switchMap
  * @owner Observable
  */
-export function switchMap(project, resultSelector) {
-  return higherOrderSwitchMap(project, resultSelector)(this);
+export function switchMap (project, resultSelector) {
+  return higherOrderSwitchMap(project, resultSelector)(this)
 }
-//# sourceMappingURL=switchMap.js.map
+// # sourceMappingURL=switchMap.js.map

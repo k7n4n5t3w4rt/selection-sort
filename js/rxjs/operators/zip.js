@@ -1,9 +1,9 @@
-import { ArrayObservable } from '../observable/ArrayObservable.js';
-import { isArray } from '../util/isArray.js';
-import { Subscriber } from '../Subscriber.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
-import { iterator as Symbol_iterator } from '../symbol/iterator.js';
+import { ArrayObservable } from '../observable/ArrayObservable.js'
+import { isArray } from '../util/isArray.js'
+import { Subscriber } from '../Subscriber.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
+import { iterator as Symbol_iterator } from '../symbol/iterator.js'
 /* tslint:enable:max-line-length */
 /**
  * @param observables
@@ -11,10 +11,10 @@ import { iterator as Symbol_iterator } from '../symbol/iterator.js';
  * @method zip
  * @owner Observable
  */
-export function zip(...observables) {
-    return function zipOperatorFunction(source) {
-        return source.lift.call(zipStatic(source, ...observables));
-    };
+export function zip (...observables) {
+  return function zipOperatorFunction (source) {
+    return source.lift.call(zipStatic(source, ...observables))
+  }
 }
 /* tslint:enable:max-line-length */
 /**
@@ -48,20 +48,20 @@ export function zip(...observables) {
  * @name zip
  * @owner Observable
  */
-export function zipStatic(...observables) {
-    const project = observables[observables.length - 1];
-    if (typeof project === 'function') {
-        observables.pop();
-    }
-    return new ArrayObservable(observables).lift(new ZipOperator(project));
+export function zipStatic (...observables) {
+  const project = observables[observables.length - 1]
+  if (typeof project === 'function') {
+    observables.pop()
+  }
+  return new ArrayObservable(observables).lift(new ZipOperator(project))
 }
 export class ZipOperator {
-    constructor(project) {
-        this.project = project;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new ZipSubscriber(subscriber, this.project));
-    }
+  constructor (project) {
+    this.project = project
+  }
+  call (subscriber, source) {
+    return source.subscribe(new ZipSubscriber(subscriber, this.project))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -69,132 +69,132 @@ export class ZipOperator {
  * @extends {Ignored}
  */
 export class ZipSubscriber extends Subscriber {
-    constructor(destination, project, values = Object.create(null)) {
-        super(destination);
-        this.iterators = [];
-        this.active = 0;
-        this.project = typeof project === 'function' ? project : null;
-        this.values = values;
+  constructor (destination, project, values = Object.create(null)) {
+    super(destination)
+    this.iterators = []
+    this.active = 0
+    this.project = typeof project === 'function' ? project : null
+    this.values = values
+  }
+  _next (value) {
+    const iterators = this.iterators
+    if (isArray(value)) {
+      iterators.push(new StaticArrayIterator(value))
+    } else if (typeof value[Symbol_iterator] === 'function') {
+      iterators.push(new StaticIterator(value[Symbol_iterator]()))
+    } else {
+      iterators.push(new ZipBufferIterator(this.destination, this, value))
     }
-    _next(value) {
-        const iterators = this.iterators;
-        if (isArray(value)) {
-            iterators.push(new StaticArrayIterator(value));
-        } else if (typeof value[Symbol_iterator] === 'function') {
-            iterators.push(new StaticIterator(value[Symbol_iterator]()));
-        } else {
-            iterators.push(new ZipBufferIterator(this.destination, this, value));
-        }
+  }
+  _complete () {
+    const iterators = this.iterators
+    const len = iterators.length
+    if (len === 0) {
+      this.destination.complete()
+      return
     }
-    _complete() {
-        const iterators = this.iterators;
-        const len = iterators.length;
-        if (len === 0) {
-            this.destination.complete();
-            return;
-        }
-        this.active = len;
-        for (let i = 0; i < len; i++) {
-            let iterator = iterators[i];
-            if (iterator.stillUnsubscribed) {
-                this.add(iterator.subscribe(iterator, i));
-            } else {
-                this.active--; // not an observable
-            }
-        }
+    this.active = len
+    for (let i = 0; i < len; i++) {
+      let iterator = iterators[i]
+      if (iterator.stillUnsubscribed) {
+        this.add(iterator.subscribe(iterator, i))
+      } else {
+        this.active-- // not an observable
+      }
     }
-    notifyInactive() {
-        this.active--;
-        if (this.active === 0) {
-            this.destination.complete();
-        }
+  }
+  notifyInactive () {
+    this.active--
+    if (this.active === 0) {
+      this.destination.complete()
     }
-    checkIterators() {
-        const iterators = this.iterators;
-        const len = iterators.length;
-        const destination = this.destination;
-        // abort if not all of them have values
-        for (let i = 0; i < len; i++) {
-            let iterator = iterators[i];
-            if (typeof iterator.hasValue === 'function' && !iterator.hasValue()) {
-                return;
-            }
-        }
-        let shouldComplete = false;
-        const args = [];
-        for (let i = 0; i < len; i++) {
-            let iterator = iterators[i];
-            let result = iterator.next();
-            // check to see if it's completed now that you've gotten
-            // the next value.
-            if (iterator.hasCompleted()) {
-                shouldComplete = true;
-            }
-            if (result.done) {
-                destination.complete();
-                return;
-            }
-            args.push(result.value);
-        }
-        if (this.project) {
-            this._tryProject(args);
-        } else {
-            destination.next(args);
-        }
-        if (shouldComplete) {
-            destination.complete();
-        }
+  }
+  checkIterators () {
+    const iterators = this.iterators
+    const len = iterators.length
+    const destination = this.destination
+    // abort if not all of them have values
+    for (let i = 0; i < len; i++) {
+      let iterator = iterators[i]
+      if (typeof iterator.hasValue === 'function' && !iterator.hasValue()) {
+        return
+      }
     }
-    _tryProject(args) {
-        let result;
-        try {
-            result = this.project.apply(this, args);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.destination.next(result);
+    let shouldComplete = false
+    const args = []
+    for (let i = 0; i < len; i++) {
+      let iterator = iterators[i]
+      let result = iterator.next()
+      // check to see if it's completed now that you've gotten
+      // the next value.
+      if (iterator.hasCompleted()) {
+        shouldComplete = true
+      }
+      if (result.done) {
+        destination.complete()
+        return
+      }
+      args.push(result.value)
     }
+    if (this.project) {
+      this._tryProject(args)
+    } else {
+      destination.next(args)
+    }
+    if (shouldComplete) {
+      destination.complete()
+    }
+  }
+  _tryProject (args) {
+    let result
+    try {
+      result = this.project.apply(this, args)
+    } catch (err) {
+      this.destination.error(err)
+      return
+    }
+    this.destination.next(result)
+  }
 }
 class StaticIterator {
-    constructor(iterator) {
-        this.iterator = iterator;
-        this.nextResult = iterator.next();
-    }
-    hasValue() {
-        return true;
-    }
-    next() {
-        const result = this.nextResult;
-        this.nextResult = this.iterator.next();
-        return result;
-    }
-    hasCompleted() {
-        const nextResult = this.nextResult;
-        return nextResult && nextResult.done;
-    }
+  constructor (iterator) {
+    this.iterator = iterator
+    this.nextResult = iterator.next()
+  }
+  hasValue () {
+    return true
+  }
+  next () {
+    const result = this.nextResult
+    this.nextResult = this.iterator.next()
+    return result
+  }
+  hasCompleted () {
+    const nextResult = this.nextResult
+    return nextResult && nextResult.done
+  }
 }
 class StaticArrayIterator {
-    constructor(array) {
-        this.array = array;
-        this.index = 0;
-        this.length = 0;
-        this.length = array.length;
-    }
-    [Symbol_iterator]() {
-        return this;
-    }
-    next(value) {
-        const i = this.index++;
-        const array = this.array;
-        return i < this.length ? { value: array[i], done: false } : { value: null, done: true };
-    }
-    hasValue() {
-        return this.array.length > this.index;
-    }
-    hasCompleted() {
-        return this.array.length === this.index;
-    }
+  constructor (array) {
+    this.array = array
+    this.index = 0
+    this.length = 0
+    this.length = array.length
+  }
+  [Symbol_iterator] () {
+    return this
+  }
+  next (value) {
+    const i = this.index++
+    const array = this.array
+    return i < this.length ? { value: array[i], done: false } : { value: null, done: true }
+  }
+  hasValue () {
+    return this.array.length > this.index
+  }
+  hasCompleted () {
+    return this.array.length === this.index
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -202,47 +202,47 @@ class StaticArrayIterator {
  * @extends {Ignored}
  */
 class ZipBufferIterator extends OuterSubscriber {
-    constructor(destination, parent, observable) {
-        super(destination);
-        this.parent = parent;
-        this.observable = observable;
-        this.stillUnsubscribed = true;
-        this.buffer = [];
-        this.isComplete = false;
+  constructor (destination, parent, observable) {
+    super(destination)
+    this.parent = parent
+    this.observable = observable
+    this.stillUnsubscribed = true
+    this.buffer = []
+    this.isComplete = false
+  }
+  [Symbol_iterator] () {
+    return this
+  }
+  // NOTE: there is actually a name collision here with Subscriber.next and Iterator.next
+  //    this is legit because `next()` will never be called by a subscription in this case.
+  next () {
+    const buffer = this.buffer
+    if (buffer.length === 0 && this.isComplete) {
+      return { value: null, done: true }
+    } else {
+      return { value: buffer.shift(), done: false }
     }
-    [Symbol_iterator]() {
-        return this;
+  }
+  hasValue () {
+    return this.buffer.length > 0
+  }
+  hasCompleted () {
+    return this.buffer.length === 0 && this.isComplete
+  }
+  notifyComplete () {
+    if (this.buffer.length > 0) {
+      this.isComplete = true
+      this.parent.notifyInactive()
+    } else {
+      this.destination.complete()
     }
-    // NOTE: there is actually a name collision here with Subscriber.next and Iterator.next
-    //    this is legit because `next()` will never be called by a subscription in this case.
-    next() {
-        const buffer = this.buffer;
-        if (buffer.length === 0 && this.isComplete) {
-            return { value: null, done: true };
-        } else {
-            return { value: buffer.shift(), done: false };
-        }
-    }
-    hasValue() {
-        return this.buffer.length > 0;
-    }
-    hasCompleted() {
-        return this.buffer.length === 0 && this.isComplete;
-    }
-    notifyComplete() {
-        if (this.buffer.length > 0) {
-            this.isComplete = true;
-            this.parent.notifyInactive();
-        } else {
-            this.destination.complete();
-        }
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.buffer.push(innerValue);
-        this.parent.checkIterators();
-    }
-    subscribe(value, index) {
-        return subscribeToResult(this, this.observable, this, index);
-    }
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.buffer.push(innerValue)
+    this.parent.checkIterators()
+  }
+  subscribe (value, index) {
+    return subscribeToResult(this, this.observable, this, index)
+  }
 }
-//# sourceMappingURL=zip.js.map
+// # sourceMappingURL=zip.js.map

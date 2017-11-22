@@ -1,4 +1,4 @@
-import { buffer as higherOrder } from '../operators/buffer.js';
+import { buffer as higherOrder } from '../operators/buffer.js'
 /**
  * Buffers the source Observable values until `closingNotifier` emits.
  *
@@ -31,7 +31,7 @@ import { buffer as higherOrder } from '../operators/buffer.js';
  * @method buffer
  * @owner Observable
  */
-export function buffer(closingNotifier) {
-  return higherOrder(closingNotifier)(this);
+export function buffer (closingNotifier) {
+  return higherOrder(closingNotifier)(this)
 }
-//# sourceMappingURL=buffer.js.map
+// # sourceMappingURL=buffer.js.map

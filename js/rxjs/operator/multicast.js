@@ -1,4 +1,4 @@
-import { multicast as higherOrder } from '../operators/multicast.js';
+import { multicast as higherOrder } from '../operators/multicast.js'
 /* tslint:enable:max-line-length */
 /**
  * Allows source Observable to be subscribed only once with a Subject of choice,
@@ -94,7 +94,7 @@ import { multicast as higherOrder } from '../operators/multicast.js';
  * @method multicast
  * @owner Observable
  */
-export function multicast(subjectOrSubjectFactory, selector) {
-  return higherOrder(subjectOrSubjectFactory, selector)(this);
+export function multicast (subjectOrSubjectFactory, selector) {
+  return higherOrder(subjectOrSubjectFactory, selector)(this)
 }
-//# sourceMappingURL=multicast.js.map
+// # sourceMappingURL=multicast.js.map

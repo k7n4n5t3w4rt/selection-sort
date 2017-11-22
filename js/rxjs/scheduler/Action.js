@@ -1,4 +1,4 @@
-import { Subscription } from '../Subscription.js';
+import { Subscription } from '../Subscription.js'
 /**
  * A unit of work to be executed in a {@link Scheduler}. An action is typically
  * created from within a Scheduler and an RxJS user does not need to concern
@@ -14,10 +14,10 @@ import { Subscription } from '../Subscription.js';
  * @class Action<T>
  */
 export class Action extends Subscription {
-    constructor(scheduler, work) {
-        super();
-    }
-    /**
+  constructor (scheduler, work) {
+    super()
+  }
+  /**
      * Schedules this action on its parent Scheduler for execution. May be passed
      * some context object, `state`. May happen at some point in the future,
      * according to the `delay` parameter, if specified.
@@ -27,8 +27,8 @@ export class Action extends Subscription {
      * time unit is implicit and defined by the Scheduler.
      * @return {void}
      */
-    schedule(state, delay = 0) {
-        return this;
-    }
+  schedule (state, delay = 0) {
+    return this
+  }
 }
-//# sourceMappingURL=Action.js.map
+// # sourceMappingURL=Action.js.map

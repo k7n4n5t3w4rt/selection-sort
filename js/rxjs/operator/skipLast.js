@@ -1,4 +1,4 @@
-import { skipLast as higherOrder } from '../operators/skipLast.js';
+import { skipLast as higherOrder } from '../operators/skipLast.js'
 /**
  * Skip the last `count` values emitted by the source Observable.
  *
@@ -31,7 +31,7 @@ import { skipLast as higherOrder } from '../operators/skipLast.js';
  * @method skipLast
  * @owner Observable
  */
-export function skipLast(count) {
-  return higherOrder(count)(this);
+export function skipLast (count) {
+  return higherOrder(count)(this)
 }
-//# sourceMappingURL=skipLast.js.map
+// # sourceMappingURL=skipLast.js.map

@@ -1,6 +1,6 @@
-import { Subscriber } from '../Subscriber.js';
-import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
-import { EmptyObservable } from '../observable/EmptyObservable.js';
+import { Subscriber } from '../Subscriber.js'
+import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js'
+import { EmptyObservable } from '../observable/EmptyObservable.js'
 /**
  * Emits only the last `count` values emitted by the source Observable.
  *
@@ -37,25 +37,25 @@ import { EmptyObservable } from '../observable/EmptyObservable.js';
  * @method takeLast
  * @owner Observable
  */
-export function takeLast(count) {
-    return function takeLastOperatorFunction(source) {
-        if (count === 0) {
-            return new EmptyObservable();
-        } else {
-            return source.lift(new TakeLastOperator(count));
-        }
-    };
+export function takeLast (count) {
+  return function takeLastOperatorFunction (source) {
+    if (count === 0) {
+      return new EmptyObservable()
+    } else {
+      return source.lift(new TakeLastOperator(count))
+    }
+  }
 }
 class TakeLastOperator {
-    constructor(total) {
-        this.total = total;
-        if (this.total < 0) {
-            throw new ArgumentOutOfRangeError();
-        }
+  constructor (total) {
+    this.total = total
+    if (this.total < 0) {
+      throw new ArgumentOutOfRangeError()
     }
-    call(subscriber, source) {
-        return source.subscribe(new TakeLastSubscriber(subscriber, this.total));
-    }
+  }
+  call (subscriber, source) {
+    return source.subscribe(new TakeLastSubscriber(subscriber, this.total))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -63,35 +63,35 @@ class TakeLastOperator {
  * @extends {Ignored}
  */
 class TakeLastSubscriber extends Subscriber {
-    constructor(destination, total) {
-        super(destination);
-        this.total = total;
-        this.ring = new Array();
-        this.count = 0;
+  constructor (destination, total) {
+    super(destination)
+    this.total = total
+    this.ring = new Array()
+    this.count = 0
+  }
+  _next (value) {
+    const ring = this.ring
+    const total = this.total
+    const count = this.count++
+    if (ring.length < total) {
+      ring.push(value)
+    } else {
+      const index = count % total
+      ring[index] = value
     }
-    _next(value) {
-        const ring = this.ring;
-        const total = this.total;
-        const count = this.count++;
-        if (ring.length < total) {
-            ring.push(value);
-        } else {
-            const index = count % total;
-            ring[index] = value;
-        }
+  }
+  _complete () {
+    const destination = this.destination
+    let count = this.count
+    if (count > 0) {
+      const total = this.count >= this.total ? this.total : this.count
+      const ring = this.ring
+      for (let i = 0; i < total; i++) {
+        const idx = count++ % total
+        destination.next(ring[idx])
+      }
     }
-    _complete() {
-        const destination = this.destination;
-        let count = this.count;
-        if (count > 0) {
-            const total = this.count >= this.total ? this.total : this.count;
-            const ring = this.ring;
-            for (let i = 0; i < total; i++) {
-                const idx = count++ % total;
-                destination.next(ring[idx]);
-            }
-        }
-        destination.complete();
-    }
+    destination.complete()
+  }
 }
-//# sourceMappingURL=takeLast.js.map
+// # sourceMappingURL=takeLast.js.map

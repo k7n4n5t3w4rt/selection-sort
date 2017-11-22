@@ -1,4 +1,4 @@
-import { repeatWhen as higherOrder } from '../operators/repeatWhen.js';
+import { repeatWhen as higherOrder } from '../operators/repeatWhen.js'
 /**
  * Returns an Observable that mirrors the source Observable with the exception of a `complete`. If the source
  * Observable calls `complete`, this method will emit to the Observable returned from `notifier`. If that Observable
@@ -13,7 +13,7 @@ import { repeatWhen as higherOrder } from '../operators/repeatWhen.js';
  * @method repeatWhen
  * @owner Observable
  */
-export function repeatWhen(notifier) {
-  return higherOrder(notifier)(this);
+export function repeatWhen (notifier) {
+  return higherOrder(notifier)(this)
 }
-//# sourceMappingURL=repeatWhen.js.map
+// # sourceMappingURL=repeatWhen.js.map

@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /* tslint:enable:max-line-length */
 /**
  * Emits a given value if the source Observable completes without emitting any
@@ -30,16 +30,16 @@ import { Subscriber } from '../Subscriber.js';
  * @method defaultIfEmpty
  * @owner Observable
  */
-export function defaultIfEmpty(defaultValue = null) {
-    return source => source.lift(new DefaultIfEmptyOperator(defaultValue));
+export function defaultIfEmpty (defaultValue = null) {
+  return source => source.lift(new DefaultIfEmptyOperator(defaultValue))
 }
 class DefaultIfEmptyOperator {
-    constructor(defaultValue) {
-        this.defaultValue = defaultValue;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DefaultIfEmptySubscriber(subscriber, this.defaultValue));
-    }
+  constructor (defaultValue) {
+    this.defaultValue = defaultValue
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DefaultIfEmptySubscriber(subscriber, this.defaultValue))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -47,20 +47,20 @@ class DefaultIfEmptyOperator {
  * @extends {Ignored}
  */
 class DefaultIfEmptySubscriber extends Subscriber {
-    constructor(destination, defaultValue) {
-        super(destination);
-        this.defaultValue = defaultValue;
-        this.isEmpty = true;
+  constructor (destination, defaultValue) {
+    super(destination)
+    this.defaultValue = defaultValue
+    this.isEmpty = true
+  }
+  _next (value) {
+    this.isEmpty = false
+    this.destination.next(value)
+  }
+  _complete () {
+    if (this.isEmpty) {
+      this.destination.next(this.defaultValue)
     }
-    _next(value) {
-        this.isEmpty = false;
-        this.destination.next(value);
-    }
-    _complete() {
-        if (this.isEmpty) {
-            this.destination.next(this.defaultValue);
-        }
-        this.destination.complete();
-    }
+    this.destination.complete()
+  }
 }
-//# sourceMappingURL=defaultIfEmpty.js.map
+// # sourceMappingURL=defaultIfEmpty.js.map

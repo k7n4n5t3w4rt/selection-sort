@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Groups pairs of consecutive emissions together and emits them as an array of
  * two values.
@@ -34,13 +34,13 @@ import { Subscriber } from '../Subscriber.js';
  * @method pairwise
  * @owner Observable
  */
-export function pairwise() {
-    return source => source.lift(new PairwiseOperator());
+export function pairwise () {
+  return source => source.lift(new PairwiseOperator())
 }
 class PairwiseOperator {
-    call(subscriber, source) {
-        return source.subscribe(new PairwiseSubscriber(subscriber));
-    }
+  call (subscriber, source) {
+    return source.subscribe(new PairwiseSubscriber(subscriber))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -48,17 +48,17 @@ class PairwiseOperator {
  * @extends {Ignored}
  */
 class PairwiseSubscriber extends Subscriber {
-    constructor(destination) {
-        super(destination);
-        this.hasPrev = false;
+  constructor (destination) {
+    super(destination)
+    this.hasPrev = false
+  }
+  _next (value) {
+    if (this.hasPrev) {
+      this.destination.next([this.prev, value])
+    } else {
+      this.hasPrev = true
     }
-    _next(value) {
-        if (this.hasPrev) {
-            this.destination.next([this.prev, value]);
-        } else {
-            this.hasPrev = true;
-        }
-        this.prev = value;
-    }
+    this.prev = value
+  }
 }
-//# sourceMappingURL=pairwise.js.map
+// # sourceMappingURL=pairwise.js.map

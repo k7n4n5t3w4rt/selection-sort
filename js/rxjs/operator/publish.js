@@ -1,4 +1,4 @@
-import { publish as higherOrder } from '../operators/publish.js';
+import { publish as higherOrder } from '../operators/publish.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns a ConnectableObservable, which is a variety of Observable that waits until its connect method is called
@@ -13,7 +13,7 @@ import { publish as higherOrder } from '../operators/publish.js';
  * @method publish
  * @owner Observable
  */
-export function publish(selector) {
-  return higherOrder(selector)(this);
+export function publish (selector) {
+  return higherOrder(selector)(this)
 }
-//# sourceMappingURL=publish.js.map
+// # sourceMappingURL=publish.js.map

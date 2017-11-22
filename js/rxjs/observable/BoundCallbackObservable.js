@@ -1,23 +1,23 @@
-import { Observable } from '../Observable.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
-import { AsyncSubject } from '../AsyncSubject.js';
+import { Observable } from '../Observable.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
+import { AsyncSubject } from '../AsyncSubject.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class BoundCallbackObservable extends Observable {
-    constructor(callbackFunc, selector, args, context, scheduler) {
-        super();
-        this.callbackFunc = callbackFunc;
-        this.selector = selector;
-        this.args = args;
-        this.context = context;
-        this.scheduler = scheduler;
-    }
-    /* tslint:enable:max-line-length */
-    /**
+  constructor (callbackFunc, selector, args, context, scheduler) {
+    super()
+    this.callbackFunc = callbackFunc
+    this.selector = selector
+    this.args = args
+    this.context = context
+    this.scheduler = scheduler
+  }
+  /* tslint:enable:max-line-length */
+  /**
      * Converts a callback API to a function that returns an Observable.
      *
      * <span class="informal">Give it a function `f` of type `f(x, callback)` and
@@ -156,86 +156,86 @@ export class BoundCallbackObservable extends Observable {
      * @name bindCallback
      * @owner Observable
      */
-    static create(func, selector = undefined, scheduler) {
-        return function (...args) {
-            return new BoundCallbackObservable(func, selector, args, this, scheduler);
-        };
+  static create (func, selector = undefined, scheduler) {
+    return function (...args) {
+      return new BoundCallbackObservable(func, selector, args, this, scheduler)
     }
-    _subscribe(subscriber) {
-        const callbackFunc = this.callbackFunc;
-        const args = this.args;
-        const scheduler = this.scheduler;
-        let subject = this.subject;
-        if (!scheduler) {
-            if (!subject) {
-                subject = this.subject = new AsyncSubject();
-                const handler = function handlerFn(...innerArgs) {
-                    const source = handlerFn.source;
-                    const { selector, subject } = source;
-                    if (selector) {
-                        const result = tryCatch(selector).apply(this, innerArgs);
-                        if (result === errorObject) {
-                            subject.error(errorObject.e);
-                        } else {
-                            subject.next(result);
-                            subject.complete();
-                        }
-                    } else {
-                        subject.next(innerArgs.length <= 1 ? innerArgs[0] : innerArgs);
-                        subject.complete();
-                    }
-                };
-                // use named function instance to avoid closure.
-                handler.source = this;
-                const result = tryCatch(callbackFunc).apply(this.context, args.concat(handler));
-                if (result === errorObject) {
-                    subject.error(errorObject.e);
-                }
-            }
-            return subject.subscribe(subscriber);
-        } else {
-            return scheduler.schedule(BoundCallbackObservable.dispatch, 0, { source: this, subscriber, context: this.context });
-        }
-    }
-    static dispatch(state) {
-        const self = this;
-        const { source, subscriber, context } = state;
-        const { callbackFunc, args, scheduler } = source;
-        let subject = source.subject;
-        if (!subject) {
-            subject = source.subject = new AsyncSubject();
-            const handler = function handlerFn(...innerArgs) {
-                const source = handlerFn.source;
-                const { selector, subject } = source;
-                if (selector) {
-                    const result = tryCatch(selector).apply(this, innerArgs);
-                    if (result === errorObject) {
-                        self.add(scheduler.schedule(dispatchError, 0, { err: errorObject.e, subject }));
-                    } else {
-                        self.add(scheduler.schedule(dispatchNext, 0, { value: result, subject }));
-                    }
-                } else {
-                    const value = innerArgs.length <= 1 ? innerArgs[0] : innerArgs;
-                    self.add(scheduler.schedule(dispatchNext, 0, { value, subject }));
-                }
-            };
-            // use named function to pass values in without closure
-            handler.source = source;
-            const result = tryCatch(callbackFunc).apply(context, args.concat(handler));
+  }
+  _subscribe (subscriber) {
+    const callbackFunc = this.callbackFunc
+    const args = this.args
+    const scheduler = this.scheduler
+    let subject = this.subject
+    if (!scheduler) {
+      if (!subject) {
+        subject = this.subject = new AsyncSubject()
+        const handler = function handlerFn (...innerArgs) {
+          const source = handlerFn.source
+          const { selector, subject } = source
+          if (selector) {
+            const result = tryCatch(selector).apply(this, innerArgs)
             if (result === errorObject) {
-                subject.error(errorObject.e);
+              subject.error(errorObject.e)
+            } else {
+              subject.next(result)
+              subject.complete()
             }
+          } else {
+            subject.next(innerArgs.length <= 1 ? innerArgs[0] : innerArgs)
+            subject.complete()
+          }
         }
-        self.add(subject.subscribe(subscriber));
+        // use named function instance to avoid closure.
+        handler.source = this
+        const result = tryCatch(callbackFunc).apply(this.context, args.concat(handler))
+        if (result === errorObject) {
+          subject.error(errorObject.e)
+        }
+      }
+      return subject.subscribe(subscriber)
+    } else {
+      return scheduler.schedule(BoundCallbackObservable.dispatch, 0, { source: this, subscriber, context: this.context })
     }
+  }
+  static dispatch (state) {
+    const self = this
+    const { source, subscriber, context } = state
+    const { callbackFunc, args, scheduler } = source
+    let subject = source.subject
+    if (!subject) {
+      subject = source.subject = new AsyncSubject()
+      const handler = function handlerFn (...innerArgs) {
+        const source = handlerFn.source
+        const { selector, subject } = source
+        if (selector) {
+          const result = tryCatch(selector).apply(this, innerArgs)
+          if (result === errorObject) {
+            self.add(scheduler.schedule(dispatchError, 0, { err: errorObject.e, subject }))
+          } else {
+            self.add(scheduler.schedule(dispatchNext, 0, { value: result, subject }))
+          }
+        } else {
+          const value = innerArgs.length <= 1 ? innerArgs[0] : innerArgs
+          self.add(scheduler.schedule(dispatchNext, 0, { value, subject }))
+        }
+      }
+      // use named function to pass values in without closure
+      handler.source = source
+      const result = tryCatch(callbackFunc).apply(context, args.concat(handler))
+      if (result === errorObject) {
+        subject.error(errorObject.e)
+      }
+    }
+    self.add(subject.subscribe(subscriber))
+  }
 }
-function dispatchNext(arg) {
-    const { value, subject } = arg;
-    subject.next(value);
-    subject.complete();
+function dispatchNext (arg) {
+  const { value, subject } = arg
+  subject.next(value)
+  subject.complete()
 }
-function dispatchError(arg) {
-    const { err, subject } = arg;
-    subject.error(err);
+function dispatchError (arg) {
+  const { err, subject } = arg
+  subject.error(err)
 }
-//# sourceMappingURL=BoundCallbackObservable.js.map
+// # sourceMappingURL=BoundCallbackObservable.js.map

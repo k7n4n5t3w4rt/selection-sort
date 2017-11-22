@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to the same Observable which is merged multiple
@@ -44,24 +44,24 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method mergeMapTo
  * @owner Observable
  */
-export function mergeMapTo(innerObservable, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-    if (typeof resultSelector === 'number') {
-        concurrent = resultSelector;
-        resultSelector = null;
-    }
-    return source => source.lift(new MergeMapToOperator(innerObservable, resultSelector, concurrent));
+export function mergeMapTo (innerObservable, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+  if (typeof resultSelector === 'number') {
+    concurrent = resultSelector
+    resultSelector = null
+  }
+  return source => source.lift(new MergeMapToOperator(innerObservable, resultSelector, concurrent))
 }
 // TODO: Figure out correct signature here: an Operator<Observable<T>, R>
 //       needs to implement call(observer: Subscriber<R>): Subscriber<Observable<T>>
 export class MergeMapToOperator {
-    constructor(ish, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-        this.ish = ish;
-        this.resultSelector = resultSelector;
-        this.concurrent = concurrent;
-    }
-    call(observer, source) {
-        return source.subscribe(new MergeMapToSubscriber(observer, this.ish, this.resultSelector, this.concurrent));
-    }
+  constructor (ish, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+    this.ish = ish
+    this.resultSelector = resultSelector
+    this.concurrent = concurrent
+  }
+  call (observer, source) {
+    return source.subscribe(new MergeMapToSubscriber(observer, this.ish, this.resultSelector, this.concurrent))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -69,68 +69,68 @@ export class MergeMapToOperator {
  * @extends {Ignored}
  */
 export class MergeMapToSubscriber extends OuterSubscriber {
-    constructor(destination, ish, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-        super(destination);
-        this.ish = ish;
-        this.resultSelector = resultSelector;
-        this.concurrent = concurrent;
-        this.hasCompleted = false;
-        this.buffer = [];
-        this.active = 0;
-        this.index = 0;
+  constructor (destination, ish, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+    super(destination)
+    this.ish = ish
+    this.resultSelector = resultSelector
+    this.concurrent = concurrent
+    this.hasCompleted = false
+    this.buffer = []
+    this.active = 0
+    this.index = 0
+  }
+  _next (value) {
+    if (this.active < this.concurrent) {
+      const resultSelector = this.resultSelector
+      const index = this.index++
+      const ish = this.ish
+      const destination = this.destination
+      this.active++
+      this._innerSub(ish, destination, resultSelector, value, index)
+    } else {
+      this.buffer.push(value)
     }
-    _next(value) {
-        if (this.active < this.concurrent) {
-            const resultSelector = this.resultSelector;
-            const index = this.index++;
-            const ish = this.ish;
-            const destination = this.destination;
-            this.active++;
-            this._innerSub(ish, destination, resultSelector, value, index);
-        } else {
-            this.buffer.push(value);
-        }
+  }
+  _innerSub (ish, destination, resultSelector, value, index) {
+    this.add(subscribeToResult(this, ish, value, index))
+  }
+  _complete () {
+    this.hasCompleted = true
+    if (this.active === 0 && this.buffer.length === 0) {
+      this.destination.complete()
     }
-    _innerSub(ish, destination, resultSelector, value, index) {
-        this.add(subscribeToResult(this, ish, value, index));
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    const { resultSelector, destination } = this
+    if (resultSelector) {
+      this.trySelectResult(outerValue, innerValue, outerIndex, innerIndex)
+    } else {
+      destination.next(innerValue)
     }
-    _complete() {
-        this.hasCompleted = true;
-        if (this.active === 0 && this.buffer.length === 0) {
-            this.destination.complete();
-        }
+  }
+  trySelectResult (outerValue, innerValue, outerIndex, innerIndex) {
+    const { resultSelector, destination } = this
+    let result
+    try {
+      result = resultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } catch (err) {
+      destination.error(err)
+      return
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        const { resultSelector, destination } = this;
-        if (resultSelector) {
-            this.trySelectResult(outerValue, innerValue, outerIndex, innerIndex);
-        } else {
-            destination.next(innerValue);
-        }
+    destination.next(result)
+  }
+  notifyError (err) {
+    this.destination.error(err)
+  }
+  notifyComplete (innerSub) {
+    const buffer = this.buffer
+    this.remove(innerSub)
+    this.active--
+    if (buffer.length > 0) {
+      this._next(buffer.shift())
+    } else if (this.active === 0 && this.hasCompleted) {
+      this.destination.complete()
     }
-    trySelectResult(outerValue, innerValue, outerIndex, innerIndex) {
-        const { resultSelector, destination } = this;
-        let result;
-        try {
-            result = resultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } catch (err) {
-            destination.error(err);
-            return;
-        }
-        destination.next(result);
-    }
-    notifyError(err) {
-        this.destination.error(err);
-    }
-    notifyComplete(innerSub) {
-        const buffer = this.buffer;
-        this.remove(innerSub);
-        this.active--;
-        if (buffer.length > 0) {
-            this._next(buffer.shift());
-        } else if (this.active === 0 && this.hasCompleted) {
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=mergeMapTo.js.map
+// # sourceMappingURL=mergeMapTo.js.map

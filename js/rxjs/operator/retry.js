@@ -1,4 +1,4 @@
-import { retry as higherOrder } from '../operators/retry.js';
+import { retry as higherOrder } from '../operators/retry.js'
 /**
  * Returns an Observable that mirrors the source Observable with the exception of an `error`. If the source Observable
  * calls `error`, this method will resubscribe to the source Observable for a maximum of `count` resubscriptions (given
@@ -15,7 +15,7 @@ import { retry as higherOrder } from '../operators/retry.js';
  * @method retry
  * @owner Observable
  */
-export function retry(count = -1) {
-  return higherOrder(count)(this);
+export function retry (count = -1) {
+  return higherOrder(count)(this)
 }
-//# sourceMappingURL=retry.js.map
+// # sourceMappingURL=retry.js.map

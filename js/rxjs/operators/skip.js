@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Returns an Observable that skips the first `count` items emitted by the source Observable.
  *
@@ -10,16 +10,16 @@ import { Subscriber } from '../Subscriber.js';
  * @method skip
  * @owner Observable
  */
-export function skip(count) {
-    return source => source.lift(new SkipOperator(count));
+export function skip (count) {
+  return source => source.lift(new SkipOperator(count))
 }
 class SkipOperator {
-    constructor(total) {
-        this.total = total;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SkipSubscriber(subscriber, this.total));
-    }
+  constructor (total) {
+    this.total = total
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SkipSubscriber(subscriber, this.total))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -27,15 +27,15 @@ class SkipOperator {
  * @extends {Ignored}
  */
 class SkipSubscriber extends Subscriber {
-    constructor(destination, total) {
-        super(destination);
-        this.total = total;
-        this.count = 0;
+  constructor (destination, total) {
+    super(destination)
+    this.total = total
+    this.count = 0
+  }
+  _next (x) {
+    if (++this.count > this.total) {
+      this.destination.next(x)
     }
-    _next(x) {
-        if (++this.count > this.total) {
-            this.destination.next(x);
-        }
-    }
+  }
 }
-//# sourceMappingURL=skip.js.map
+// # sourceMappingURL=skip.js.map

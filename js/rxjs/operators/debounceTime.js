@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { async } from '../scheduler/async.js';
+import { Subscriber } from '../Subscriber.js'
+import { async } from '../scheduler/async.js'
 /**
  * Emits a value from the source Observable only after a particular time span
  * has passed without another source emission.
@@ -46,17 +46,17 @@ import { async } from '../scheduler/async.js';
  * @method debounceTime
  * @owner Observable
  */
-export function debounceTime(dueTime, scheduler = async) {
-    return source => source.lift(new DebounceTimeOperator(dueTime, scheduler));
+export function debounceTime (dueTime, scheduler = async) {
+  return source => source.lift(new DebounceTimeOperator(dueTime, scheduler))
 }
 class DebounceTimeOperator {
-    constructor(dueTime, scheduler) {
-        this.dueTime = dueTime;
-        this.scheduler = scheduler;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DebounceTimeSubscriber(subscriber, this.dueTime, this.scheduler));
-    }
+  constructor (dueTime, scheduler) {
+    this.dueTime = dueTime
+    this.scheduler = scheduler
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DebounceTimeSubscriber(subscriber, this.dueTime, this.scheduler))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -64,42 +64,42 @@ class DebounceTimeOperator {
  * @extends {Ignored}
  */
 class DebounceTimeSubscriber extends Subscriber {
-    constructor(destination, dueTime, scheduler) {
-        super(destination);
-        this.dueTime = dueTime;
-        this.scheduler = scheduler;
-        this.debouncedSubscription = null;
-        this.lastValue = null;
-        this.hasValue = false;
+  constructor (destination, dueTime, scheduler) {
+    super(destination)
+    this.dueTime = dueTime
+    this.scheduler = scheduler
+    this.debouncedSubscription = null
+    this.lastValue = null
+    this.hasValue = false
+  }
+  _next (value) {
+    this.clearDebounce()
+    this.lastValue = value
+    this.hasValue = true
+    this.add(this.debouncedSubscription = this.scheduler.schedule(dispatchNext, this.dueTime, this))
+  }
+  _complete () {
+    this.debouncedNext()
+    this.destination.complete()
+  }
+  debouncedNext () {
+    this.clearDebounce()
+    if (this.hasValue) {
+      this.destination.next(this.lastValue)
+      this.lastValue = null
+      this.hasValue = false
     }
-    _next(value) {
-        this.clearDebounce();
-        this.lastValue = value;
-        this.hasValue = true;
-        this.add(this.debouncedSubscription = this.scheduler.schedule(dispatchNext, this.dueTime, this));
+  }
+  clearDebounce () {
+    const debouncedSubscription = this.debouncedSubscription
+    if (debouncedSubscription !== null) {
+      this.remove(debouncedSubscription)
+      debouncedSubscription.unsubscribe()
+      this.debouncedSubscription = null
     }
-    _complete() {
-        this.debouncedNext();
-        this.destination.complete();
-    }
-    debouncedNext() {
-        this.clearDebounce();
-        if (this.hasValue) {
-            this.destination.next(this.lastValue);
-            this.lastValue = null;
-            this.hasValue = false;
-        }
-    }
-    clearDebounce() {
-        const debouncedSubscription = this.debouncedSubscription;
-        if (debouncedSubscription !== null) {
-            this.remove(debouncedSubscription);
-            debouncedSubscription.unsubscribe();
-            this.debouncedSubscription = null;
-        }
-    }
+  }
 }
-function dispatchNext(subscriber) {
-    subscriber.debouncedNext();
+function dispatchNext (subscriber) {
+  subscriber.debouncedNext()
 }
-//# sourceMappingURL=debounceTime.js.map
+// # sourceMappingURL=debounceTime.js.map

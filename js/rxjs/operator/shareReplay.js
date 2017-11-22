@@ -1,10 +1,10 @@
-import { shareReplay as higherOrder } from '../operators/shareReplay.js';
+import { shareReplay as higherOrder } from '../operators/shareReplay.js'
 /**
  * @method shareReplay
  * @owner Observable
  */
-export function shareReplay(bufferSize, windowTime, scheduler) {
-  return higherOrder(bufferSize, windowTime, scheduler)(this);
+export function shareReplay (bufferSize, windowTime, scheduler) {
+  return higherOrder(bufferSize, windowTime, scheduler)(this)
 }
-;
-//# sourceMappingURL=shareReplay.js.map
+
+// # sourceMappingURL=shareReplay.js.map

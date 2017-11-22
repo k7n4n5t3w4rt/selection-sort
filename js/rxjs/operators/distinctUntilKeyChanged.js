@@ -1,4 +1,4 @@
-import { distinctUntilChanged } from './distinctUntilChanged.js';
+import { distinctUntilChanged } from './distinctUntilChanged.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that emits all items emitted by the source Observable that are distinct by comparison from the previous item,
@@ -57,7 +57,7 @@ import { distinctUntilChanged } from './distinctUntilChanged.js';
  * @method distinctUntilKeyChanged
  * @owner Observable
  */
-export function distinctUntilKeyChanged(key, compare) {
-  return distinctUntilChanged((x, y) => compare ? compare(x[key], y[key]) : x[key] === y[key]);
+export function distinctUntilKeyChanged (key, compare) {
+  return distinctUntilChanged((x, y) => compare ? compare(x[key], y[key]) : x[key] === y[key])
 }
-//# sourceMappingURL=distinctUntilKeyChanged.js.map
+// # sourceMappingURL=distinctUntilKeyChanged.js.map

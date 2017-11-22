@@ -1,7 +1,7 @@
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
 /**
  * Applies an accumulator function over the source Observable where the
  * accumulator function itself returns an Observable, then each intermediate
@@ -33,18 +33,18 @@ import { OuterSubscriber } from '../OuterSubscriber.js';
  * @method mergeScan
  * @owner Observable
  */
-export function mergeScan(accumulator, seed, concurrent = Number.POSITIVE_INFINITY) {
-    return source => source.lift(new MergeScanOperator(accumulator, seed, concurrent));
+export function mergeScan (accumulator, seed, concurrent = Number.POSITIVE_INFINITY) {
+  return source => source.lift(new MergeScanOperator(accumulator, seed, concurrent))
 }
 export class MergeScanOperator {
-    constructor(accumulator, seed, concurrent) {
-        this.accumulator = accumulator;
-        this.seed = seed;
-        this.concurrent = concurrent;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new MergeScanSubscriber(subscriber, this.accumulator, this.seed, this.concurrent));
-    }
+  constructor (accumulator, seed, concurrent) {
+    this.accumulator = accumulator
+    this.seed = seed
+    this.concurrent = concurrent
+  }
+  call (subscriber, source) {
+    return source.subscribe(new MergeScanSubscriber(subscriber, this.accumulator, this.seed, this.concurrent))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -52,62 +52,62 @@ export class MergeScanOperator {
  * @extends {Ignored}
  */
 export class MergeScanSubscriber extends OuterSubscriber {
-    constructor(destination, accumulator, acc, concurrent) {
-        super(destination);
-        this.accumulator = accumulator;
-        this.acc = acc;
-        this.concurrent = concurrent;
-        this.hasValue = false;
-        this.hasCompleted = false;
-        this.buffer = [];
-        this.active = 0;
-        this.index = 0;
+  constructor (destination, accumulator, acc, concurrent) {
+    super(destination)
+    this.accumulator = accumulator
+    this.acc = acc
+    this.concurrent = concurrent
+    this.hasValue = false
+    this.hasCompleted = false
+    this.buffer = []
+    this.active = 0
+    this.index = 0
+  }
+  _next (value) {
+    if (this.active < this.concurrent) {
+      const index = this.index++
+      const ish = tryCatch(this.accumulator)(this.acc, value)
+      const destination = this.destination
+      if (ish === errorObject) {
+        destination.error(errorObject.e)
+      } else {
+        this.active++
+        this._innerSub(ish, value, index)
+      }
+    } else {
+      this.buffer.push(value)
     }
-    _next(value) {
-        if (this.active < this.concurrent) {
-            const index = this.index++;
-            const ish = tryCatch(this.accumulator)(this.acc, value);
-            const destination = this.destination;
-            if (ish === errorObject) {
-                destination.error(errorObject.e);
-            } else {
-                this.active++;
-                this._innerSub(ish, value, index);
-            }
-        } else {
-            this.buffer.push(value);
-        }
+  }
+  _innerSub (ish, value, index) {
+    this.add(subscribeToResult(this, ish, value, index))
+  }
+  _complete () {
+    this.hasCompleted = true
+    if (this.active === 0 && this.buffer.length === 0) {
+      if (this.hasValue === false) {
+        this.destination.next(this.acc)
+      }
+      this.destination.complete()
     }
-    _innerSub(ish, value, index) {
-        this.add(subscribeToResult(this, ish, value, index));
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    const { destination } = this
+    this.acc = innerValue
+    this.hasValue = true
+    destination.next(innerValue)
+  }
+  notifyComplete (innerSub) {
+    const buffer = this.buffer
+    this.remove(innerSub)
+    this.active--
+    if (buffer.length > 0) {
+      this._next(buffer.shift())
+    } else if (this.active === 0 && this.hasCompleted) {
+      if (this.hasValue === false) {
+        this.destination.next(this.acc)
+      }
+      this.destination.complete()
     }
-    _complete() {
-        this.hasCompleted = true;
-        if (this.active === 0 && this.buffer.length === 0) {
-            if (this.hasValue === false) {
-                this.destination.next(this.acc);
-            }
-            this.destination.complete();
-        }
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        const { destination } = this;
-        this.acc = innerValue;
-        this.hasValue = true;
-        destination.next(innerValue);
-    }
-    notifyComplete(innerSub) {
-        const buffer = this.buffer;
-        this.remove(innerSub);
-        this.active--;
-        if (buffer.length > 0) {
-            this._next(buffer.shift());
-        } else if (this.active === 0 && this.hasCompleted) {
-            if (this.hasValue === false) {
-                this.destination.next(this.acc);
-            }
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=mergeScan.js.map
+// # sourceMappingURL=mergeScan.js.map

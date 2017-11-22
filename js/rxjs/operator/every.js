@@ -1,4 +1,4 @@
-import { every as higherOrder } from '../operators/every.js';
+import { every as higherOrder } from '../operators/every.js'
 /**
  * Returns an Observable that emits whether or not every item of the source satisfies the condition specified.
  *
@@ -13,7 +13,7 @@ import { every as higherOrder } from '../operators/every.js';
  * @method every
  * @owner Observable
  */
-export function every(predicate, thisArg) {
-  return higherOrder(predicate, thisArg)(this);
+export function every (predicate, thisArg) {
+  return higherOrder(predicate, thisArg)(this)
 }
-//# sourceMappingURL=every.js.map
+// # sourceMappingURL=every.js.map

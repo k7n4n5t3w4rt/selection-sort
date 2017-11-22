@@ -1,5 +1,5 @@
-import { AnimationFrameAction } from './AnimationFrameAction.js';
-import { AnimationFrameScheduler } from './AnimationFrameScheduler.js';
+import { AnimationFrameAction } from './AnimationFrameAction.js'
+import { AnimationFrameScheduler } from './AnimationFrameScheduler.js'
 /**
  *
  * Animation Frame Scheduler
@@ -30,5 +30,5 @@ import { AnimationFrameScheduler } from './AnimationFrameScheduler.js';
  * @name animationFrame
  * @owner Scheduler
  */
-export const animationFrame = new AnimationFrameScheduler(AnimationFrameAction);
-//# sourceMappingURL=animationFrame.js.map
+export const animationFrame = new AnimationFrameScheduler(AnimationFrameAction)
+// # sourceMappingURL=animationFrame.js.map

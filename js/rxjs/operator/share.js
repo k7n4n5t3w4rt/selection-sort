@@ -1,4 +1,4 @@
-import { share as higherOrder } from '../operators/share.js';
+import { share as higherOrder } from '../operators/share.js'
 /**
  * Returns a new Observable that multicasts (shares) the original Observable. As long as there is at least one
  * Subscriber this Observable will be subscribed and emitting data. When all subscribers have unsubscribed it will
@@ -15,8 +15,8 @@ import { share as higherOrder } from '../operators/share.js';
  * @method share
  * @owner Observable
  */
-export function share() {
-  return higherOrder()(this);
+export function share () {
+  return higherOrder()(this)
 }
-;
-//# sourceMappingURL=share.js.map
+
+// # sourceMappingURL=share.js.map

@@ -1,15 +1,15 @@
-import { Observable } from '../Observable.js';
-import { noop } from '../util/noop.js';
+import { Observable } from '../Observable.js'
+import { noop } from '../util/noop.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class NeverObservable extends Observable {
-    constructor() {
-        super();
-    }
-    /**
+  constructor () {
+    super()
+  }
+  /**
      * Creates an Observable that emits no items to the Observer.
      *
      * <span class="informal">An Observable that never emits anything.</span>
@@ -40,11 +40,11 @@ export class NeverObservable extends Observable {
      * @name never
      * @owner Observable
      */
-    static create() {
-        return new NeverObservable();
-    }
-    _subscribe(subscriber) {
-        noop();
-    }
+  static create () {
+    return new NeverObservable()
+  }
+  _subscribe (subscriber) {
+    noop()
+  }
 }
-//# sourceMappingURL=NeverObservable.js.map
+// # sourceMappingURL=NeverObservable.js.map

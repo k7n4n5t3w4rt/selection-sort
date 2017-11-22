@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Returns an Observable that skips items emitted by the source Observable until a second Observable emits an item.
  *
@@ -12,16 +12,16 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method skipUntil
  * @owner Observable
  */
-export function skipUntil(notifier) {
-    return source => source.lift(new SkipUntilOperator(notifier));
+export function skipUntil (notifier) {
+  return source => source.lift(new SkipUntilOperator(notifier))
 }
 class SkipUntilOperator {
-    constructor(notifier) {
-        this.notifier = notifier;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SkipUntilSubscriber(subscriber, this.notifier));
-    }
+  constructor (notifier) {
+    this.notifier = notifier
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SkipUntilSubscriber(subscriber, this.notifier))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -29,32 +29,32 @@ class SkipUntilOperator {
  * @extends {Ignored}
  */
 class SkipUntilSubscriber extends OuterSubscriber {
-    constructor(destination, notifier) {
-        super(destination);
-        this.hasValue = false;
-        this.isInnerStopped = false;
-        this.add(subscribeToResult(this, notifier));
+  constructor (destination, notifier) {
+    super(destination)
+    this.hasValue = false
+    this.isInnerStopped = false
+    this.add(subscribeToResult(this, notifier))
+  }
+  _next (value) {
+    if (this.hasValue) {
+      super._next(value)
     }
-    _next(value) {
-        if (this.hasValue) {
-            super._next(value);
-        }
+  }
+  _complete () {
+    if (this.isInnerStopped) {
+      super._complete()
+    } else {
+      this.unsubscribe()
     }
-    _complete() {
-        if (this.isInnerStopped) {
-            super._complete();
-        } else {
-            this.unsubscribe();
-        }
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.hasValue = true
+  }
+  notifyComplete () {
+    this.isInnerStopped = true
+    if (this.isStopped) {
+      super._complete()
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.hasValue = true;
-    }
-    notifyComplete() {
-        this.isInnerStopped = true;
-        if (this.isStopped) {
-            super._complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=skipUntil.js.map
+// # sourceMappingURL=skipUntil.js.map

@@ -1,9 +1,9 @@
-import { reduce } from './reduce.js';
-function toArrayReducer(arr, item, index) {
-    arr.push(item);
-    return arr;
+import { reduce } from './reduce.js'
+function toArrayReducer (arr, item, index) {
+  arr.push(item)
+  return arr
 }
-export function toArray() {
-    return reduce(toArrayReducer, []);
+export function toArray () {
+  return reduce(toArrayReducer, [])
 }
-//# sourceMappingURL=toArray.js.map
+// # sourceMappingURL=toArray.js.map

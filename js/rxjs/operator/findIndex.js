@@ -1,4 +1,4 @@
-import { findIndex as higherOrder } from '../operators/findIndex.js';
+import { findIndex as higherOrder } from '../operators/findIndex.js'
 /**
  * Emits only the index of the first value emitted by the source Observable that
  * meets some condition.
@@ -33,7 +33,7 @@ import { findIndex as higherOrder } from '../operators/findIndex.js';
  * @method find
  * @owner Observable
  */
-export function findIndex(predicate, thisArg) {
-  return higherOrder(predicate, thisArg)(this);
+export function findIndex (predicate, thisArg) {
+  return higherOrder(predicate, thisArg)(this)
 }
-//# sourceMappingURL=findIndex.js.map
+// # sourceMappingURL=findIndex.js.map

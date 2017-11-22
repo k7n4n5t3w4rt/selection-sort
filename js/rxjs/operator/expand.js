@@ -1,4 +1,4 @@
-import { expand as higherOrder } from '../operators/expand.js';
+import { expand as higherOrder } from '../operators/expand.js'
 /* tslint:enable:max-line-length */
 /**
  * Recursively projects each source value to an Observable which is merged in
@@ -45,8 +45,8 @@ import { expand as higherOrder } from '../operators/expand.js';
  * @method expand
  * @owner Observable
  */
-export function expand(project, concurrent = Number.POSITIVE_INFINITY, scheduler = undefined) {
-  concurrent = (concurrent || 0) < 1 ? Number.POSITIVE_INFINITY : concurrent;
-  return higherOrder(project, concurrent, scheduler)(this);
+export function expand (project, concurrent = Number.POSITIVE_INFINITY, scheduler = undefined) {
+  concurrent = (concurrent || 0) < 1 ? Number.POSITIVE_INFINITY : concurrent
+  return higherOrder(project, concurrent, scheduler)(this)
 }
-//# sourceMappingURL=expand.js.map
+// # sourceMappingURL=expand.js.map

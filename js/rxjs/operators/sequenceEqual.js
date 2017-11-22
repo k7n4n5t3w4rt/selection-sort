@@ -1,6 +1,6 @@
-import { Subscriber } from '../Subscriber.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
+import { Subscriber } from '../Subscriber.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
 /**
  * Compares all values of two observables in sequence using an optional comparor function
  * and returns an observable of a single boolean value representing whether or not the two sequences
@@ -53,17 +53,17 @@ import { errorObject } from '../util/errorObject.js';
  * @method sequenceEqual
  * @owner Observable
  */
-export function sequenceEqual(compareTo, comparor) {
-    return source => source.lift(new SequenceEqualOperator(compareTo, comparor));
+export function sequenceEqual (compareTo, comparor) {
+  return source => source.lift(new SequenceEqualOperator(compareTo, comparor))
 }
 export class SequenceEqualOperator {
-    constructor(compareTo, comparor) {
-        this.compareTo = compareTo;
-        this.comparor = comparor;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SequenceEqualSubscriber(subscriber, this.compareTo, this.comparor));
-    }
+  constructor (compareTo, comparor) {
+    this.compareTo = compareTo
+    this.comparor = comparor
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SequenceEqualSubscriber(subscriber, this.compareTo, this.comparor))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -71,76 +71,76 @@ export class SequenceEqualOperator {
  * @extends {Ignored}
  */
 export class SequenceEqualSubscriber extends Subscriber {
-    constructor(destination, compareTo, comparor) {
-        super(destination);
-        this.compareTo = compareTo;
-        this.comparor = comparor;
-        this._a = [];
-        this._b = [];
-        this._oneComplete = false;
-        this.add(compareTo.subscribe(new SequenceEqualCompareToSubscriber(destination, this)));
+  constructor (destination, compareTo, comparor) {
+    super(destination)
+    this.compareTo = compareTo
+    this.comparor = comparor
+    this._a = []
+    this._b = []
+    this._oneComplete = false
+    this.add(compareTo.subscribe(new SequenceEqualCompareToSubscriber(destination, this)))
+  }
+  _next (value) {
+    if (this._oneComplete && this._b.length === 0) {
+      this.emit(false)
+    } else {
+      this._a.push(value)
+      this.checkValues()
     }
-    _next(value) {
-        if (this._oneComplete && this._b.length === 0) {
-            this.emit(false);
-        } else {
-            this._a.push(value);
-            this.checkValues();
+  }
+  _complete () {
+    if (this._oneComplete) {
+      this.emit(this._a.length === 0 && this._b.length === 0)
+    } else {
+      this._oneComplete = true
+    }
+  }
+  checkValues () {
+    const { _a, _b, comparor } = this
+    while (_a.length > 0 && _b.length > 0) {
+      let a = _a.shift()
+      let b = _b.shift()
+      let areEqual = false
+      if (comparor) {
+        areEqual = tryCatch(comparor)(a, b)
+        if (areEqual === errorObject) {
+          this.destination.error(errorObject.e)
         }
+      } else {
+        areEqual = a === b
+      }
+      if (!areEqual) {
+        this.emit(false)
+      }
     }
-    _complete() {
-        if (this._oneComplete) {
-            this.emit(this._a.length === 0 && this._b.length === 0);
-        } else {
-            this._oneComplete = true;
-        }
+  }
+  emit (value) {
+    const { destination } = this
+    destination.next(value)
+    destination.complete()
+  }
+  nextB (value) {
+    if (this._oneComplete && this._a.length === 0) {
+      this.emit(false)
+    } else {
+      this._b.push(value)
+      this.checkValues()
     }
-    checkValues() {
-        const { _a, _b, comparor } = this;
-        while (_a.length > 0 && _b.length > 0) {
-            let a = _a.shift();
-            let b = _b.shift();
-            let areEqual = false;
-            if (comparor) {
-                areEqual = tryCatch(comparor)(a, b);
-                if (areEqual === errorObject) {
-                    this.destination.error(errorObject.e);
-                }
-            } else {
-                areEqual = a === b;
-            }
-            if (!areEqual) {
-                this.emit(false);
-            }
-        }
-    }
-    emit(value) {
-        const { destination } = this;
-        destination.next(value);
-        destination.complete();
-    }
-    nextB(value) {
-        if (this._oneComplete && this._a.length === 0) {
-            this.emit(false);
-        } else {
-            this._b.push(value);
-            this.checkValues();
-        }
-    }
+  }
 }
 class SequenceEqualCompareToSubscriber extends Subscriber {
-    constructor(destination, parent) {
-        super(destination);
-        this.parent = parent;
-    }
-    _next(value) {
-        this.parent.nextB(value);
-    }
-    _error(err) {
-        this.parent.error(err);
-    }
-    _complete() {
-        this.parent._complete();
-    }
+  constructor (destination, parent) {
+    super(destination)
+    this.parent = parent
+  }
+  _next (value) {
+    this.parent.nextB(value)
+  }
+  _error (err) {
+    this.parent.error(err)
+  }
+  _complete () {
+    this.parent._complete()
+  }
 }
-//# sourceMappingURL=sequenceEqual.js.map
+// # sourceMappingURL=sequenceEqual.js.map

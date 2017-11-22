@@ -1,4 +1,4 @@
-import { mergeScan as higherOrder } from '../operators/mergeScan.js';
+import { mergeScan as higherOrder } from '../operators/mergeScan.js'
 /**
  * Applies an accumulator function over the source Observable where the
  * accumulator function itself returns an Observable, then each intermediate
@@ -30,7 +30,7 @@ import { mergeScan as higherOrder } from '../operators/mergeScan.js';
  * @method mergeScan
  * @owner Observable
  */
-export function mergeScan(accumulator, seed, concurrent = Number.POSITIVE_INFINITY) {
-  return higherOrder(accumulator, seed, concurrent)(this);
+export function mergeScan (accumulator, seed, concurrent = Number.POSITIVE_INFINITY) {
+  return higherOrder(accumulator, seed, concurrent)(this)
 }
-//# sourceMappingURL=mergeScan.js.map
+// # sourceMappingURL=mergeScan.js.map

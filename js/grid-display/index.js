@@ -58,9 +58,9 @@ export function gridDisplay (
     Rx.Observable.fromEvent(selectionSort, 'click') // eslint-disable-line no-undef
       .subscribe(event => {
         window.requestAnimationFrame(() => {
-          if (controls.className == 'hidden') {
+          if (controls.className === 'hidden') {
             controls.className = 'active'
-          } else if (controls.className == 'active') {
+          } else if (controls.className === 'active') {
             controls.className = 'hidden'
           }
         })

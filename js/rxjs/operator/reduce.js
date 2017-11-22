@@ -1,4 +1,4 @@
-import { reduce as higherOrderReduce } from '../operators/reduce.js';
+import { reduce as higherOrderReduce } from '../operators/reduce.js'
 /* tslint:enable:max-line-length */
 /**
  * Applies an accumulator function over the source Observable, and returns the
@@ -44,15 +44,15 @@ import { reduce as higherOrderReduce } from '../operators/reduce.js';
  * @method reduce
  * @owner Observable
  */
-export function reduce(accumulator, seed) {
-    // providing a seed of `undefined` *should* be valid and trigger
-    // hasSeed! so don't use `seed !== undefined` checks!
-    // For this reason, we have to check it here at the original call site
-    // otherwise inside Operator/Subscriber we won't know if `undefined`
-    // means they didn't provide anything or if they literally provided `undefined`
-    if (arguments.length >= 2) {
-        return higherOrderReduce(accumulator, seed)(this);
-    }
-    return higherOrderReduce(accumulator)(this);
+export function reduce (accumulator, seed) {
+  // providing a seed of `undefined` *should* be valid and trigger
+  // hasSeed! so don't use `seed !== undefined` checks!
+  // For this reason, we have to check it here at the original call site
+  // otherwise inside Operator/Subscriber we won't know if `undefined`
+  // means they didn't provide anything or if they literally provided `undefined`
+  if (arguments.length >= 2) {
+    return higherOrderReduce(accumulator, seed)(this)
+  }
+  return higherOrderReduce(accumulator)(this)
 }
-//# sourceMappingURL=reduce.js.map
+// # sourceMappingURL=reduce.js.map

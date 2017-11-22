@@ -1,6 +1,6 @@
-import { async } from '../scheduler/async.js';
-import { defaultThrottleConfig } from '../operators/throttle.js';
-import { throttleTime as higherOrder } from '../operators/throttleTime.js';
+import { async } from '../scheduler/async.js'
+import { defaultThrottleConfig } from '../operators/throttle.js'
+import { throttleTime as higherOrder } from '../operators/throttleTime.js'
 /**
  * Emits a value from the source Observable, then ignores subsequent source
  * values for `duration` milliseconds, then repeats this process.
@@ -40,7 +40,7 @@ import { throttleTime as higherOrder } from '../operators/throttleTime.js';
  * @method throttleTime
  * @owner Observable
  */
-export function throttleTime(duration, scheduler = async, config = defaultThrottleConfig) {
-  return higherOrder(duration, scheduler, config)(this);
+export function throttleTime (duration, scheduler = async, config = defaultThrottleConfig) {
+  return higherOrder(duration, scheduler, config)(this)
 }
-//# sourceMappingURL=throttleTime.js.map
+// # sourceMappingURL=throttleTime.js.map

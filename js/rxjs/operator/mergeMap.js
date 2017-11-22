@@ -1,4 +1,4 @@
-import { mergeMap as higherOrderMergeMap } from '../operators/mergeMap.js';
+import { mergeMap as higherOrderMergeMap } from '../operators/mergeMap.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -58,7 +58,7 @@ import { mergeMap as higherOrderMergeMap } from '../operators/mergeMap.js';
  * @method mergeMap
  * @owner Observable
  */
-export function mergeMap(project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-  return higherOrderMergeMap(project, resultSelector, concurrent)(this);
+export function mergeMap (project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+  return higherOrderMergeMap(project, resultSelector, concurrent)(this)
 }
-//# sourceMappingURL=mergeMap.js.map
+// # sourceMappingURL=mergeMap.js.map

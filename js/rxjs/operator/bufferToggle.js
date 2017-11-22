@@ -1,4 +1,4 @@
-import { bufferToggle as higherOrder } from '../operators/bufferToggle.js';
+import { bufferToggle as higherOrder } from '../operators/bufferToggle.js'
 /**
  * Buffers the source Observable values starting from an emission from
  * `openings` and ending when the output of `closingSelector` emits.
@@ -37,7 +37,7 @@ import { bufferToggle as higherOrder } from '../operators/bufferToggle.js';
  * @method bufferToggle
  * @owner Observable
  */
-export function bufferToggle(openings, closingSelector) {
-  return higherOrder(openings, closingSelector)(this);
+export function bufferToggle (openings, closingSelector) {
+  return higherOrder(openings, closingSelector)(this)
 }
-//# sourceMappingURL=bufferToggle.js.map
+// # sourceMappingURL=bufferToggle.js.map

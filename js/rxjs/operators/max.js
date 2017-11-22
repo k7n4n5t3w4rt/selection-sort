@@ -1,4 +1,4 @@
-import { reduce } from './reduce.js';
+import { reduce } from './reduce.js'
 /**
  * The Max operator operates on an Observable that emits numbers (or items that can be compared with a provided function),
  * and when source Observable completes it emits a single item: the item with the largest value.
@@ -30,8 +30,8 @@ import { reduce } from './reduce.js';
  * @method max
  * @owner Observable
  */
-export function max(comparer) {
-  const max = typeof comparer === 'function' ? (x, y) => comparer(x, y) > 0 ? x : y : (x, y) => x > y ? x : y;
-  return reduce(max);
+export function max (comparer) {
+  const max = typeof comparer === 'function' ? (x, y) => comparer(x, y) > 0 ? x : y : (x, y) => x > y ? x : y
+  return reduce(max)
 }
-//# sourceMappingURL=max.js.map
+// # sourceMappingURL=max.js.map

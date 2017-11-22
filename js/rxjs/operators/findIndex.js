@@ -1,4 +1,4 @@
-import { FindValueOperator } from '../operators/find.js';
+import { FindValueOperator } from '../operators/find.js'
 /**
  * Emits only the index of the first value emitted by the source Observable that
  * meets some condition.
@@ -33,7 +33,7 @@ import { FindValueOperator } from '../operators/find.js';
  * @method find
  * @owner Observable
  */
-export function findIndex(predicate, thisArg) {
-  return source => source.lift(new FindValueOperator(predicate, source, true, thisArg));
+export function findIndex (predicate, thisArg) {
+  return source => source.lift(new FindValueOperator(predicate, source, true, thisArg))
 }
-//# sourceMappingURL=findIndex.js.map
+// # sourceMappingURL=findIndex.js.map

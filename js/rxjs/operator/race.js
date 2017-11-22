@@ -1,6 +1,6 @@
-import { race as higherOrder } from '../operators/race.js';
+import { race as higherOrder } from '../operators/race.js'
 // NOTE: to support backwards compatability with 5.4.* and lower
-export { race as raceStatic } from '../observable/race.js';
+export { race as raceStatic } from '../observable/race.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that mirrors the first source Observable to emit an item
@@ -10,7 +10,7 @@ export { race as raceStatic } from '../observable/race.js';
  * @method race
  * @owner Observable
  */
-export function race(...observables) {
-  return higherOrder(...observables)(this);
+export function race (...observables) {
+  return higherOrder(...observables)(this)
 }
-//# sourceMappingURL=race.js.map
+// # sourceMappingURL=race.js.map

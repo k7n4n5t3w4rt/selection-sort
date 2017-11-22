@@ -1,4 +1,4 @@
-import { map as higherOrderMap } from '../operators/map.js';
+import { map as higherOrderMap } from '../operators/map.js'
 /**
  * Applies a given `project` function to each value emitted by the source
  * Observable, and emits the resulting values as an Observable.
@@ -32,7 +32,7 @@ import { map as higherOrderMap } from '../operators/map.js';
  * @method map
  * @owner Observable
  */
-export function map(project, thisArg) {
-  return higherOrderMap(project, thisArg)(this);
+export function map (project, thisArg) {
+  return higherOrderMap(project, thisArg)(this)
 }
-//# sourceMappingURL=map.js.map
+// # sourceMappingURL=map.js.map

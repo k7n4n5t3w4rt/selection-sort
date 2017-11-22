@@ -1,6 +1,6 @@
-import { async } from '../scheduler/async.js';
-import { audit } from './audit.js';
-import { timer } from '../observable/timer.js';
+import { async } from '../scheduler/async.js'
+import { audit } from './audit.js'
+import { timer } from '../observable/timer.js'
 /**
  * Ignores source values for `duration` milliseconds, then emits the most recent
  * value from the source Observable, then repeats this process.
@@ -43,7 +43,7 @@ import { timer } from '../observable/timer.js';
  * @method auditTime
  * @owner Observable
  */
-export function auditTime(duration, scheduler = async) {
-  return audit(() => timer(duration, scheduler));
+export function auditTime (duration, scheduler = async) {
+  return audit(() => timer(duration, scheduler))
 }
-//# sourceMappingURL=auditTime.js.map
+// # sourceMappingURL=auditTime.js.map

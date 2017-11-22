@@ -1,14 +1,14 @@
-import { Observable } from '../Observable.js';
-function dispatch(state) {
-    const { obj, keys, length, index, subscriber } = state;
-    if (index === length) {
-        subscriber.complete();
-        return;
-    }
-    const key = keys[index];
-    subscriber.next([key, obj[key]]);
-    state.index = index + 1;
-    this.schedule(state);
+import { Observable } from '../Observable.js'
+function dispatch (state) {
+  const { obj, keys, length, index, subscriber } = state
+  if (index === length) {
+    subscriber.complete()
+    return
+  }
+  const key = keys[index]
+  subscriber.next([key, obj[key]])
+  state.index = index + 1
+  this.schedule(state)
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -16,13 +16,13 @@ function dispatch(state) {
  * @hide true
  */
 export class PairsObservable extends Observable {
-    constructor(obj, scheduler) {
-        super();
-        this.obj = obj;
-        this.scheduler = scheduler;
-        this.keys = Object.keys(obj);
-    }
-    /**
+  constructor (obj, scheduler) {
+    super()
+    this.obj = obj
+    this.scheduler = scheduler
+    this.keys = Object.keys(obj)
+  }
+  /**
      * Convert an object into an observable sequence of [key, value] pairs
      * using an optional IScheduler to enumerate the object.
      *
@@ -53,23 +53,23 @@ export class PairsObservable extends Observable {
      * @returns {(Observable<Array<string | T>>)} An observable sequence of
      * [key, value] pairs from the object.
      */
-    static create(obj, scheduler) {
-        return new PairsObservable(obj, scheduler);
+  static create (obj, scheduler) {
+    return new PairsObservable(obj, scheduler)
+  }
+  _subscribe (subscriber) {
+    const { keys, scheduler } = this
+    const length = keys.length
+    if (scheduler) {
+      return scheduler.schedule(dispatch, 0, {
+        obj: this.obj, keys, length, index: 0, subscriber
+      })
+    } else {
+      for (let idx = 0; idx < length; idx++) {
+        const key = keys[idx]
+        subscriber.next([key, this.obj[key]])
+      }
+      subscriber.complete()
     }
-    _subscribe(subscriber) {
-        const { keys, scheduler } = this;
-        const length = keys.length;
-        if (scheduler) {
-            return scheduler.schedule(dispatch, 0, {
-                obj: this.obj, keys, length, index: 0, subscriber
-            });
-        } else {
-            for (let idx = 0; idx < length; idx++) {
-                const key = keys[idx];
-                subscriber.next([key, this.obj[key]]);
-            }
-            subscriber.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=PairsObservable.js.map
+// # sourceMappingURL=PairsObservable.js.map

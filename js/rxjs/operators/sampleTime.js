@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { async } from '../scheduler/async.js';
+import { Subscriber } from '../Subscriber.js'
+import { async } from '../scheduler/async.js'
 /**
  * Emits the most recently emitted value from the source Observable within
  * periodic time intervals.
@@ -36,17 +36,17 @@ import { async } from '../scheduler/async.js';
  * @method sampleTime
  * @owner Observable
  */
-export function sampleTime(period, scheduler = async) {
-    return source => source.lift(new SampleTimeOperator(period, scheduler));
+export function sampleTime (period, scheduler = async) {
+  return source => source.lift(new SampleTimeOperator(period, scheduler))
 }
 class SampleTimeOperator {
-    constructor(period, scheduler) {
-        this.period = period;
-        this.scheduler = scheduler;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SampleTimeSubscriber(subscriber, this.period, this.scheduler));
-    }
+  constructor (period, scheduler) {
+    this.period = period
+    this.scheduler = scheduler
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SampleTimeSubscriber(subscriber, this.period, this.scheduler))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -54,27 +54,27 @@ class SampleTimeOperator {
  * @extends {Ignored}
  */
 class SampleTimeSubscriber extends Subscriber {
-    constructor(destination, period, scheduler) {
-        super(destination);
-        this.period = period;
-        this.scheduler = scheduler;
-        this.hasValue = false;
-        this.add(scheduler.schedule(dispatchNotification, period, { subscriber: this, period }));
+  constructor (destination, period, scheduler) {
+    super(destination)
+    this.period = period
+    this.scheduler = scheduler
+    this.hasValue = false
+    this.add(scheduler.schedule(dispatchNotification, period, { subscriber: this, period }))
+  }
+  _next (value) {
+    this.lastValue = value
+    this.hasValue = true
+  }
+  notifyNext () {
+    if (this.hasValue) {
+      this.hasValue = false
+      this.destination.next(this.lastValue)
     }
-    _next(value) {
-        this.lastValue = value;
-        this.hasValue = true;
-    }
-    notifyNext() {
-        if (this.hasValue) {
-            this.hasValue = false;
-            this.destination.next(this.lastValue);
-        }
-    }
+  }
 }
-function dispatchNotification(state) {
-    let { subscriber, period } = state;
-    subscriber.notifyNext();
-    this.schedule(state, period);
+function dispatchNotification (state) {
+  let { subscriber, period } = state
+  subscriber.notifyNext()
+  this.schedule(state, period)
 }
-//# sourceMappingURL=sampleTime.js.map
+// # sourceMappingURL=sampleTime.js.map

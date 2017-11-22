@@ -1,4 +1,4 @@
-import { bufferCount as higherOrder } from '../operators/bufferCount.js';
+import { bufferCount as higherOrder } from '../operators/bufferCount.js'
 /**
  * Buffers the source Observable values until the size hits the maximum
  * `bufferSize` given.
@@ -40,7 +40,7 @@ import { bufferCount as higherOrder } from '../operators/bufferCount.js';
  * @method bufferCount
  * @owner Observable
  */
-export function bufferCount(bufferSize, startBufferEvery = null) {
-  return higherOrder(bufferSize, startBufferEvery)(this);
+export function bufferCount (bufferSize, startBufferEvery = null) {
+  return higherOrder(bufferSize, startBufferEvery)(this)
 }
-//# sourceMappingURL=bufferCount.js.map
+// # sourceMappingURL=bufferCount.js.map

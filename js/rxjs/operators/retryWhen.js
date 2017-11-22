@@ -1,8 +1,8 @@
-import { Subject } from '../Subject.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { Subject } from '../Subject.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Returns an Observable that mirrors the source Observable with the exception of an `error`. If the source Observable
  * calls `error`, this method will emit the Throwable that caused the error to the Observable returned from `notifier`.
@@ -17,17 +17,17 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method retryWhen
  * @owner Observable
  */
-export function retryWhen(notifier) {
-    return source => source.lift(new RetryWhenOperator(notifier, source));
+export function retryWhen (notifier) {
+  return source => source.lift(new RetryWhenOperator(notifier, source))
 }
 class RetryWhenOperator {
-    constructor(notifier, source) {
-        this.notifier = notifier;
-        this.source = source;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new RetryWhenSubscriber(subscriber, this.notifier, this.source));
-    }
+  constructor (notifier, source) {
+    this.notifier = notifier
+    this.source = source
+  }
+  call (subscriber, source) {
+    return source.subscribe(new RetryWhenSubscriber(subscriber, this.notifier, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -35,56 +35,56 @@ class RetryWhenOperator {
  * @extends {Ignored}
  */
 class RetryWhenSubscriber extends OuterSubscriber {
-    constructor(destination, notifier, source) {
-        super(destination);
-        this.notifier = notifier;
-        this.source = source;
-    }
-    error(err) {
-        if (!this.isStopped) {
-            let errors = this.errors;
-            let retries = this.retries;
-            let retriesSubscription = this.retriesSubscription;
-            if (!retries) {
-                errors = new Subject();
-                retries = tryCatch(this.notifier)(errors);
-                if (retries === errorObject) {
-                    return super.error(errorObject.e);
-                }
-                retriesSubscription = subscribeToResult(this, retries);
-            } else {
-                this.errors = null;
-                this.retriesSubscription = null;
-            }
-            this._unsubscribeAndRecycle();
-            this.errors = errors;
-            this.retries = retries;
-            this.retriesSubscription = retriesSubscription;
-            errors.next(err);
+  constructor (destination, notifier, source) {
+    super(destination)
+    this.notifier = notifier
+    this.source = source
+  }
+  error (err) {
+    if (!this.isStopped) {
+      let errors = this.errors
+      let retries = this.retries
+      let retriesSubscription = this.retriesSubscription
+      if (!retries) {
+        errors = new Subject()
+        retries = tryCatch(this.notifier)(errors)
+        if (retries === errorObject) {
+          return super.error(errorObject.e)
         }
+        retriesSubscription = subscribeToResult(this, retries)
+      } else {
+        this.errors = null
+        this.retriesSubscription = null
+      }
+      this._unsubscribeAndRecycle()
+      this.errors = errors
+      this.retries = retries
+      this.retriesSubscription = retriesSubscription
+      errors.next(err)
     }
-    _unsubscribe() {
-        const { errors, retriesSubscription } = this;
-        if (errors) {
-            errors.unsubscribe();
-            this.errors = null;
-        }
-        if (retriesSubscription) {
-            retriesSubscription.unsubscribe();
-            this.retriesSubscription = null;
-        }
-        this.retries = null;
+  }
+  _unsubscribe () {
+    const { errors, retriesSubscription } = this
+    if (errors) {
+      errors.unsubscribe()
+      this.errors = null
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        const { errors, retries, retriesSubscription } = this;
-        this.errors = null;
-        this.retries = null;
-        this.retriesSubscription = null;
-        this._unsubscribeAndRecycle();
-        this.errors = errors;
-        this.retries = retries;
-        this.retriesSubscription = retriesSubscription;
-        this.source.subscribe(this);
+    if (retriesSubscription) {
+      retriesSubscription.unsubscribe()
+      this.retriesSubscription = null
     }
+    this.retries = null
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    const { errors, retries, retriesSubscription } = this
+    this.errors = null
+    this.retries = null
+    this.retriesSubscription = null
+    this._unsubscribeAndRecycle()
+    this.errors = errors
+    this.retries = retries
+    this.retriesSubscription = retriesSubscription
+    this.source.subscribe(this)
+  }
 }
-//# sourceMappingURL=retryWhen.js.map
+// # sourceMappingURL=retryWhen.js.map

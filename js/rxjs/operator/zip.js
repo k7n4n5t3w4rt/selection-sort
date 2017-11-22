@@ -1,4 +1,4 @@
-import { zip as higherOrder } from '../operators/zip.js';
+import { zip as higherOrder } from '../operators/zip.js'
 /* tslint:enable:max-line-length */
 /**
  * @param observables
@@ -6,7 +6,7 @@ import { zip as higherOrder } from '../operators/zip.js';
  * @method zip
  * @owner Observable
  */
-export function zipProto(...observables) {
-  return higherOrder(...observables)(this);
+export function zipProto (...observables) {
+  return higherOrder(...observables)(this)
 }
-//# sourceMappingURL=zip.js.map
+// # sourceMappingURL=zip.js.map

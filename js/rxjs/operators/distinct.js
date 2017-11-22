@@ -1,6 +1,6 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
-import { Set } from '../util/Set.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
+import { Set } from '../util/Set.js'
 /**
  * Returns an Observable that emits all items emitted by the source Observable that are distinct by comparison from previous items.
  *
@@ -46,17 +46,17 @@ import { Set } from '../util/Set.js';
  * @method distinct
  * @owner Observable
  */
-export function distinct(keySelector, flushes) {
-    return source => source.lift(new DistinctOperator(keySelector, flushes));
+export function distinct (keySelector, flushes) {
+  return source => source.lift(new DistinctOperator(keySelector, flushes))
 }
 class DistinctOperator {
-    constructor(keySelector, flushes) {
-        this.keySelector = keySelector;
-        this.flushes = flushes;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DistinctSubscriber(subscriber, this.keySelector, this.flushes));
-    }
+  constructor (keySelector, flushes) {
+    this.keySelector = keySelector
+    this.flushes = flushes
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DistinctSubscriber(subscriber, this.keySelector, this.flushes))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -64,44 +64,44 @@ class DistinctOperator {
  * @extends {Ignored}
  */
 export class DistinctSubscriber extends OuterSubscriber {
-    constructor(destination, keySelector, flushes) {
-        super(destination);
-        this.keySelector = keySelector;
-        this.values = new Set();
-        if (flushes) {
-            this.add(subscribeToResult(this, flushes));
-        }
+  constructor (destination, keySelector, flushes) {
+    super(destination)
+    this.keySelector = keySelector
+    this.values = new Set()
+    if (flushes) {
+      this.add(subscribeToResult(this, flushes))
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.values.clear();
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.values.clear()
+  }
+  notifyError (error, innerSub) {
+    this._error(error)
+  }
+  _next (value) {
+    if (this.keySelector) {
+      this._useKeySelector(value)
+    } else {
+      this._finalizeNext(value, value)
     }
-    notifyError(error, innerSub) {
-        this._error(error);
+  }
+  _useKeySelector (value) {
+    let key
+    const { destination } = this
+    try {
+      key = this.keySelector(value)
+    } catch (err) {
+      destination.error(err)
+      return
     }
-    _next(value) {
-        if (this.keySelector) {
-            this._useKeySelector(value);
-        } else {
-            this._finalizeNext(value, value);
-        }
+    this._finalizeNext(key, value)
+  }
+  _finalizeNext (key, value) {
+    const { values } = this
+    if (!values.has(key)) {
+      values.add(key)
+      this.destination.next(value)
     }
-    _useKeySelector(value) {
-        let key;
-        const { destination } = this;
-        try {
-            key = this.keySelector(value);
-        } catch (err) {
-            destination.error(err);
-            return;
-        }
-        this._finalizeNext(key, value);
-    }
-    _finalizeNext(key, value) {
-        const { values } = this;
-        if (!values.has(key)) {
-            values.add(key);
-            this.destination.next(value);
-        }
-    }
+  }
 }
-//# sourceMappingURL=distinct.js.map
+// # sourceMappingURL=distinct.js.map

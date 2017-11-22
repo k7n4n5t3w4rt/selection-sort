@@ -1,5 +1,5 @@
-import { not } from '../util/not.js';
-import { filter } from './filter.js';
+import { not } from '../util/not.js'
+import { filter } from './filter.js'
 /**
  * Splits the source Observable into two, one with values that satisfy a
  * predicate, and another with values that don't satisfy the predicate.
@@ -41,7 +41,7 @@ import { filter } from './filter.js';
  * @method partition
  * @owner Observable
  */
-export function partition(predicate, thisArg) {
-  return source => [filter(predicate, thisArg)(source), filter(not(predicate, thisArg))(source)];
+export function partition (predicate, thisArg) {
+  return source => [filter(predicate, thisArg)(source), filter(not(predicate, thisArg))(source)]
 }
-//# sourceMappingURL=partition.js.map
+// # sourceMappingURL=partition.js.map

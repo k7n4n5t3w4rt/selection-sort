@@ -1,4 +1,4 @@
-import { pluck as higherOrder } from '../operators/pluck.js';
+import { pluck as higherOrder } from '../operators/pluck.js'
 /**
  * Maps each source value (an object) to its specified nested property.
  *
@@ -25,7 +25,7 @@ import { pluck as higherOrder } from '../operators/pluck.js';
  * @method pluck
  * @owner Observable
  */
-export function pluck(...properties) {
-  return higherOrder(...properties)(this);
+export function pluck (...properties) {
+  return higherOrder(...properties)(this)
 }
-//# sourceMappingURL=pluck.js.map
+// # sourceMappingURL=pluck.js.map

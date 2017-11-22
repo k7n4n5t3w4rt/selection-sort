@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { Subject } from '../Subject.js';
+import { Subscriber } from '../Subscriber.js'
+import { Subject } from '../Subject.js'
 /**
  * Branch out the source Observable values as a nested Observable with each
  * nested Observable emitting at most `windowSize` values.
@@ -48,19 +48,19 @@ import { Subject } from '../Subject.js';
  * @method windowCount
  * @owner Observable
  */
-export function windowCount(windowSize, startWindowEvery = 0) {
-    return function windowCountOperatorFunction(source) {
-        return source.lift(new WindowCountOperator(windowSize, startWindowEvery));
-    };
+export function windowCount (windowSize, startWindowEvery = 0) {
+  return function windowCountOperatorFunction (source) {
+    return source.lift(new WindowCountOperator(windowSize, startWindowEvery))
+  }
 }
 class WindowCountOperator {
-    constructor(windowSize, startWindowEvery) {
-        this.windowSize = windowSize;
-        this.startWindowEvery = startWindowEvery;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new WindowCountSubscriber(subscriber, this.windowSize, this.startWindowEvery));
-    }
+  constructor (windowSize, startWindowEvery) {
+    this.windowSize = windowSize
+    this.startWindowEvery = startWindowEvery
+  }
+  call (subscriber, source) {
+    return source.subscribe(new WindowCountSubscriber(subscriber, this.windowSize, this.startWindowEvery))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -68,55 +68,55 @@ class WindowCountOperator {
  * @extends {Ignored}
  */
 class WindowCountSubscriber extends Subscriber {
-    constructor(destination, windowSize, startWindowEvery) {
-        super(destination);
-        this.destination = destination;
-        this.windowSize = windowSize;
-        this.startWindowEvery = startWindowEvery;
-        this.windows = [new Subject()];
-        this.count = 0;
-        destination.next(this.windows[0]);
+  constructor (destination, windowSize, startWindowEvery) {
+    super(destination)
+    this.destination = destination
+    this.windowSize = windowSize
+    this.startWindowEvery = startWindowEvery
+    this.windows = [new Subject()]
+    this.count = 0
+    destination.next(this.windows[0])
+  }
+  _next (value) {
+    const startWindowEvery = this.startWindowEvery > 0 ? this.startWindowEvery : this.windowSize
+    const destination = this.destination
+    const windowSize = this.windowSize
+    const windows = this.windows
+    const len = windows.length
+    for (let i = 0; i < len && !this.closed; i++) {
+      windows[i].next(value)
     }
-    _next(value) {
-        const startWindowEvery = this.startWindowEvery > 0 ? this.startWindowEvery : this.windowSize;
-        const destination = this.destination;
-        const windowSize = this.windowSize;
-        const windows = this.windows;
-        const len = windows.length;
-        for (let i = 0; i < len && !this.closed; i++) {
-            windows[i].next(value);
-        }
-        const c = this.count - windowSize + 1;
-        if (c >= 0 && c % startWindowEvery === 0 && !this.closed) {
-            windows.shift().complete();
-        }
-        if (++this.count % startWindowEvery === 0 && !this.closed) {
-            const window = new Subject();
-            windows.push(window);
-            destination.next(window);
-        }
+    const c = this.count - windowSize + 1
+    if (c >= 0 && c % startWindowEvery === 0 && !this.closed) {
+      windows.shift().complete()
     }
-    _error(err) {
-        const windows = this.windows;
-        if (windows) {
-            while (windows.length > 0 && !this.closed) {
-                windows.shift().error(err);
-            }
-        }
-        this.destination.error(err);
+    if (++this.count % startWindowEvery === 0 && !this.closed) {
+      const window = new Subject()
+      windows.push(window)
+      destination.next(window)
     }
-    _complete() {
-        const windows = this.windows;
-        if (windows) {
-            while (windows.length > 0 && !this.closed) {
-                windows.shift().complete();
-            }
-        }
-        this.destination.complete();
+  }
+  _error (err) {
+    const windows = this.windows
+    if (windows) {
+      while (windows.length > 0 && !this.closed) {
+        windows.shift().error(err)
+      }
     }
-    _unsubscribe() {
-        this.count = 0;
-        this.windows = null;
+    this.destination.error(err)
+  }
+  _complete () {
+    const windows = this.windows
+    if (windows) {
+      while (windows.length > 0 && !this.closed) {
+        windows.shift().complete()
+      }
     }
+    this.destination.complete()
+  }
+  _unsubscribe () {
+    this.count = 0
+    this.windows = null
+  }
 }
-//# sourceMappingURL=windowCount.js.map
+// # sourceMappingURL=windowCount.js.map

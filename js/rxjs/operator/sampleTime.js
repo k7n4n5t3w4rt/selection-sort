@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { sampleTime as higherOrder } from '../operators/sampleTime.js';
+import { async } from '../scheduler/async.js'
+import { sampleTime as higherOrder } from '../operators/sampleTime.js'
 /**
  * Emits the most recently emitted value from the source Observable within
  * periodic time intervals.
@@ -36,7 +36,7 @@ import { sampleTime as higherOrder } from '../operators/sampleTime.js';
  * @method sampleTime
  * @owner Observable
  */
-export function sampleTime(period, scheduler = async) {
-  return higherOrder(period, scheduler)(this);
+export function sampleTime (period, scheduler = async) {
+  return higherOrder(period, scheduler)(this)
 }
-//# sourceMappingURL=sampleTime.js.map
+// # sourceMappingURL=sampleTime.js.map

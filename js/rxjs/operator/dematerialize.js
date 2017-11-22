@@ -1,4 +1,4 @@
-import { dematerialize as higherOrder } from '../operators/dematerialize.js';
+import { dematerialize as higherOrder } from '../operators/dematerialize.js'
 /**
  * Converts an Observable of {@link Notification} objects into the emissions
  * that they represent.
@@ -39,7 +39,7 @@ import { dematerialize as higherOrder } from '../operators/dematerialize.js';
  * @method dematerialize
  * @owner Observable
  */
-export function dematerialize() {
-  return higherOrder()(this);
+export function dematerialize () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=dematerialize.js.map
+// # sourceMappingURL=dematerialize.js.map

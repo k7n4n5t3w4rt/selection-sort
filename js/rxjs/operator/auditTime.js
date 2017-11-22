@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { auditTime as higherOrder } from '../operators/auditTime.js';
+import { async } from '../scheduler/async.js'
+import { auditTime as higherOrder } from '../operators/auditTime.js'
 /**
  * Ignores source values for `duration` milliseconds, then emits the most recent
  * value from the source Observable, then repeats this process.
@@ -42,7 +42,7 @@ import { auditTime as higherOrder } from '../operators/auditTime.js';
  * @method auditTime
  * @owner Observable
  */
-export function auditTime(duration, scheduler = async) {
-  return higherOrder(duration, scheduler)(this);
+export function auditTime (duration, scheduler = async) {
+  return higherOrder(duration, scheduler)(this)
 }
-//# sourceMappingURL=auditTime.js.map
+// # sourceMappingURL=auditTime.js.map

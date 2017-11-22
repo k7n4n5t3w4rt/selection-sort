@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Emits the values emitted by the source Observable until a `notifier`
  * Observable emits a value.
@@ -33,16 +33,16 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method takeUntil
  * @owner Observable
  */
-export function takeUntil(notifier) {
-    return source => source.lift(new TakeUntilOperator(notifier));
+export function takeUntil (notifier) {
+  return source => source.lift(new TakeUntilOperator(notifier))
 }
 class TakeUntilOperator {
-    constructor(notifier) {
-        this.notifier = notifier;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new TakeUntilSubscriber(subscriber, this.notifier));
-    }
+  constructor (notifier) {
+    this.notifier = notifier
+  }
+  call (subscriber, source) {
+    return source.subscribe(new TakeUntilSubscriber(subscriber, this.notifier))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -50,16 +50,16 @@ class TakeUntilOperator {
  * @extends {Ignored}
  */
 class TakeUntilSubscriber extends OuterSubscriber {
-    constructor(destination, notifier) {
-        super(destination);
-        this.notifier = notifier;
-        this.add(subscribeToResult(this, notifier));
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.complete();
-    }
-    notifyComplete() {
-        // noop
-    }
+  constructor (destination, notifier) {
+    super(destination)
+    this.notifier = notifier
+    this.add(subscribeToResult(this, notifier))
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.complete()
+  }
+  notifyComplete () {
+    // noop
+  }
 }
-//# sourceMappingURL=takeUntil.js.map
+// # sourceMappingURL=takeUntil.js.map

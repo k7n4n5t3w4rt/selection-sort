@@ -1,4 +1,4 @@
-import { ignoreElements as higherOrder } from '../operators/ignoreElements.js';
+import { ignoreElements as higherOrder } from '../operators/ignoreElements.js'
 /**
  * Ignores all items emitted by the source Observable and only passes calls of `complete` or `error`.
  *
@@ -9,8 +9,8 @@ import { ignoreElements as higherOrder } from '../operators/ignoreElements.js';
  * @method ignoreElements
  * @owner Observable
  */
-export function ignoreElements() {
-  return higherOrder()(this);
+export function ignoreElements () {
+  return higherOrder()(this)
 }
-;
-//# sourceMappingURL=ignoreElements.js.map
+
+// # sourceMappingURL=ignoreElements.js.map

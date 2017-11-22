@@ -1,4 +1,4 @@
-import { publishReplay as higherOrder } from '../operators/publishReplay.js';
+import { publishReplay as higherOrder } from '../operators/publishReplay.js'
 /* tslint:enable:max-line-length */
 /**
  * @param bufferSize
@@ -9,7 +9,7 @@ import { publishReplay as higherOrder } from '../operators/publishReplay.js';
  * @method publishReplay
  * @owner Observable
  */
-export function publishReplay(bufferSize, windowTime, selectorOrScheduler, scheduler) {
-  return higherOrder(bufferSize, windowTime, selectorOrScheduler, scheduler)(this);
+export function publishReplay (bufferSize, windowTime, selectorOrScheduler, scheduler) {
+  return higherOrder(bufferSize, windowTime, selectorOrScheduler, scheduler)(this)
 }
-//# sourceMappingURL=publishReplay.js.map
+// # sourceMappingURL=publishReplay.js.map

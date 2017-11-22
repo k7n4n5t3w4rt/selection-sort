@@ -1,18 +1,18 @@
-import { Subscriber } from '../Subscriber.js';
-import { rxSubscriber as rxSubscriberSymbol } from '../symbol/rxSubscriber.js';
-import { empty as emptyObserver } from '../Observer.js';
-export function toSubscriber(nextOrObserver, error, complete) {
-    if (nextOrObserver) {
-        if (nextOrObserver instanceof Subscriber) {
-            return nextOrObserver;
-        }
-        if (nextOrObserver[rxSubscriberSymbol]) {
-            return nextOrObserver[rxSubscriberSymbol]();
-        }
+import { Subscriber } from '../Subscriber.js'
+import { rxSubscriber as rxSubscriberSymbol } from '../symbol/rxSubscriber.js'
+import { empty as emptyObserver } from '../Observer.js'
+export function toSubscriber (nextOrObserver, error, complete) {
+  if (nextOrObserver) {
+    if (nextOrObserver instanceof Subscriber) {
+      return nextOrObserver
     }
-    if (!nextOrObserver && !error && !complete) {
-        return new Subscriber(emptyObserver);
+    if (nextOrObserver[rxSubscriberSymbol]) {
+      return nextOrObserver[rxSubscriberSymbol]()
     }
-    return new Subscriber(nextOrObserver, error, complete);
+  }
+  if (!nextOrObserver && !error && !complete) {
+    return new Subscriber(emptyObserver)
+  }
+  return new Subscriber(nextOrObserver, error, complete)
 }
-//# sourceMappingURL=toSubscriber.js.map
+// # sourceMappingURL=toSubscriber.js.map

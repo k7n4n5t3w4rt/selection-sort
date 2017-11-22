@@ -1,4 +1,4 @@
-import { exhaustMap as higherOrder } from '../operators/exhaustMap.js';
+import { exhaustMap as higherOrder } from '../operators/exhaustMap.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -45,7 +45,7 @@ import { exhaustMap as higherOrder } from '../operators/exhaustMap.js';
  * @method exhaustMap
  * @owner Observable
  */
-export function exhaustMap(project, resultSelector) {
-  return higherOrder(project, resultSelector)(this);
+export function exhaustMap (project, resultSelector) {
+  return higherOrder(project, resultSelector)(this)
 }
-//# sourceMappingURL=exhaustMap.js.map
+// # sourceMappingURL=exhaustMap.js.map

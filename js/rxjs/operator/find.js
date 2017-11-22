@@ -1,4 +1,4 @@
-import { find as higherOrder } from '../operators/find.js';
+import { find as higherOrder } from '../operators/find.js'
 /* tslint:enable:max-line-length */
 /**
  * Emits only the first value emitted by the source Observable that meets some
@@ -33,7 +33,7 @@ import { find as higherOrder } from '../operators/find.js';
  * @method find
  * @owner Observable
  */
-export function find(predicate, thisArg) {
-  return higherOrder(predicate, thisArg)(this);
+export function find (predicate, thisArg) {
+  return higherOrder(predicate, thisArg)(this)
 }
-//# sourceMappingURL=find.js.map
+// # sourceMappingURL=find.js.map

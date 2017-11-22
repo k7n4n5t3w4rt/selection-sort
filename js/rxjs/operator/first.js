@@ -1,4 +1,4 @@
-import { first as higherOrder } from '../operators/first.js';
+import { first as higherOrder } from '../operators/first.js'
 /**
  * Emits only the first value (or the first value that meets some condition)
  * emitted by the source Observable.
@@ -48,7 +48,7 @@ import { first as higherOrder } from '../operators/first.js';
  * @method first
  * @owner Observable
  */
-export function first(predicate, resultSelector, defaultValue) {
-  return higherOrder(predicate, resultSelector, defaultValue)(this);
+export function first (predicate, resultSelector, defaultValue) {
+  return higherOrder(predicate, resultSelector, defaultValue)(this)
 }
-//# sourceMappingURL=first.js.map
+// # sourceMappingURL=first.js.map

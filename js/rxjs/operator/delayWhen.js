@@ -1,4 +1,4 @@
-import { delayWhen as higherOrder } from '../operators/delayWhen.js';
+import { delayWhen as higherOrder } from '../operators/delayWhen.js'
 /**
  * Delays the emission of items from the source Observable by a given time span
  * determined by the emissions of another Observable.
@@ -44,7 +44,7 @@ import { delayWhen as higherOrder } from '../operators/delayWhen.js';
  * @method delayWhen
  * @owner Observable
  */
-export function delayWhen(delayDurationSelector, subscriptionDelay) {
-  return higherOrder(delayDurationSelector, subscriptionDelay)(this);
+export function delayWhen (delayDurationSelector, subscriptionDelay) {
+  return higherOrder(delayDurationSelector, subscriptionDelay)(this)
 }
-//# sourceMappingURL=delayWhen.js.map
+// # sourceMappingURL=delayWhen.js.map

@@ -1,4 +1,4 @@
-import { observeOn as higherOrder } from '../operators/observeOn.js';
+import { observeOn as higherOrder } from '../operators/observeOn.js'
 /**
  *
  * Re-emits all notifications from source Observable with specified scheduler.
@@ -45,7 +45,7 @@ import { observeOn as higherOrder } from '../operators/observeOn.js';
  * @method observeOn
  * @owner Observable
  */
-export function observeOn(scheduler, delay = 0) {
-  return higherOrder(scheduler, delay)(this);
+export function observeOn (scheduler, delay = 0) {
+  return higherOrder(scheduler, delay)(this)
 }
-//# sourceMappingURL=observeOn.js.map
+// # sourceMappingURL=observeOn.js.map

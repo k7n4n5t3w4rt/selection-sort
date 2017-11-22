@@ -1,4 +1,4 @@
-import { audit as higherOrder } from '../operators/audit.js';
+import { audit as higherOrder } from '../operators/audit.js'
 /**
  * Ignores source values for a duration determined by another Observable, then
  * emits the most recent value from the source Observable, then repeats this
@@ -39,7 +39,7 @@ import { audit as higherOrder } from '../operators/audit.js';
  * @method audit
  * @owner Observable
  */
-export function audit(durationSelector) {
-  return higherOrder(durationSelector)(this);
+export function audit (durationSelector) {
+  return higherOrder(durationSelector)(this)
 }
-//# sourceMappingURL=audit.js.map
+// # sourceMappingURL=audit.js.map

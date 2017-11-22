@@ -1,30 +1,30 @@
-import { isNumeric } from '../util/isNumeric.js';
-import { Observable } from '../Observable.js';
-import { async } from '../scheduler/async.js';
-import { isScheduler } from '../util/isScheduler.js';
-import { isDate } from '../util/isDate.js';
+import { isNumeric } from '../util/isNumeric.js'
+import { Observable } from '../Observable.js'
+import { async } from '../scheduler/async.js'
+import { isScheduler } from '../util/isScheduler.js'
+import { isDate } from '../util/isDate.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class TimerObservable extends Observable {
-    constructor(dueTime = 0, period, scheduler) {
-        super();
-        this.period = -1;
-        this.dueTime = 0;
-        if (isNumeric(period)) {
-            this.period = Number(period) < 1 && 1 || Number(period);
-        } else if (isScheduler(period)) {
-            scheduler = period;
-        }
-        if (!isScheduler(scheduler)) {
-            scheduler = async;
-        }
-        this.scheduler = scheduler;
-        this.dueTime = isDate(dueTime) ? +dueTime - this.scheduler.now() : dueTime;
+  constructor (dueTime = 0, period, scheduler) {
+    super()
+    this.period = -1
+    this.dueTime = 0
+    if (isNumeric(period)) {
+      this.period = Number(period) < 1 && 1 || Number(period)
+    } else if (isScheduler(period)) {
+      scheduler = period
     }
-    /**
+    if (!isScheduler(scheduler)) {
+      scheduler = async
+    }
+    this.scheduler = scheduler
+    this.dueTime = isDate(dueTime) ? +dueTime - this.scheduler.now() : dueTime
+  }
+  /**
      * Creates an Observable that starts emitting after an `initialDelay` and
      * emits ever increasing numbers after each `period` of time thereafter.
      *
@@ -66,27 +66,27 @@ export class TimerObservable extends Observable {
      * @name timer
      * @owner Observable
      */
-    static create(initialDelay = 0, period, scheduler) {
-        return new TimerObservable(initialDelay, period, scheduler);
+  static create (initialDelay = 0, period, scheduler) {
+    return new TimerObservable(initialDelay, period, scheduler)
+  }
+  static dispatch (state) {
+    const { index, period, subscriber } = state
+    const action = this
+    subscriber.next(index)
+    if (subscriber.closed) {
+      return
+    } else if (period === -1) {
+      return subscriber.complete()
     }
-    static dispatch(state) {
-        const { index, period, subscriber } = state;
-        const action = this;
-        subscriber.next(index);
-        if (subscriber.closed) {
-            return;
-        } else if (period === -1) {
-            return subscriber.complete();
-        }
-        state.index = index + 1;
-        action.schedule(state, period);
-    }
-    _subscribe(subscriber) {
-        const index = 0;
-        const { period, dueTime, scheduler } = this;
-        return scheduler.schedule(TimerObservable.dispatch, dueTime, {
-            index, period, subscriber
-        });
-    }
+    state.index = index + 1
+    action.schedule(state, period)
+  }
+  _subscribe (subscriber) {
+    const index = 0
+    const { period, dueTime, scheduler } = this
+    return scheduler.schedule(TimerObservable.dispatch, dueTime, {
+      index, period, subscriber
+    })
+  }
 }
-//# sourceMappingURL=TimerObservable.js.map
+// # sourceMappingURL=TimerObservable.js.map

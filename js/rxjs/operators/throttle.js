@@ -1,9 +1,9 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 export const defaultThrottleConfig = {
-    leading: true,
-    trailing: false
-};
+  leading: true,
+  trailing: false
+}
 /**
  * Emits a value from the source Observable, then ignores subsequent source
  * values for a duration determined by another Observable, then repeats this
@@ -44,18 +44,18 @@ export const defaultThrottleConfig = {
  * @method throttle
  * @owner Observable
  */
-export function throttle(durationSelector, config = defaultThrottleConfig) {
-    return source => source.lift(new ThrottleOperator(durationSelector, config.leading, config.trailing));
+export function throttle (durationSelector, config = defaultThrottleConfig) {
+  return source => source.lift(new ThrottleOperator(durationSelector, config.leading, config.trailing))
 }
 class ThrottleOperator {
-    constructor(durationSelector, leading, trailing) {
-        this.durationSelector = durationSelector;
-        this.leading = leading;
-        this.trailing = trailing;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new ThrottleSubscriber(subscriber, this.durationSelector, this.leading, this.trailing));
-    }
+  constructor (durationSelector, leading, trailing) {
+    this.durationSelector = durationSelector
+    this.leading = leading
+    this.trailing = trailing
+  }
+  call (subscriber, source) {
+    return source.subscribe(new ThrottleSubscriber(subscriber, this.durationSelector, this.leading, this.trailing))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc
@@ -63,67 +63,67 @@ class ThrottleOperator {
  * @extends {Ignored}
  */
 class ThrottleSubscriber extends OuterSubscriber {
-    constructor(destination, durationSelector, _leading, _trailing) {
-        super(destination);
-        this.destination = destination;
-        this.durationSelector = durationSelector;
-        this._leading = _leading;
-        this._trailing = _trailing;
-        this._hasTrailingValue = false;
-    }
-    _next(value) {
-        if (this.throttled) {
-            if (this._trailing) {
-                this._hasTrailingValue = true;
-                this._trailingValue = value;
-            }
-        } else {
-            const duration = this.tryDurationSelector(value);
-            if (duration) {
-                this.add(this.throttled = subscribeToResult(this, duration));
-            }
-            if (this._leading) {
-                this.destination.next(value);
-                if (this._trailing) {
-                    this._hasTrailingValue = true;
-                    this._trailingValue = value;
-                }
-            }
+  constructor (destination, durationSelector, _leading, _trailing) {
+    super(destination)
+    this.destination = destination
+    this.durationSelector = durationSelector
+    this._leading = _leading
+    this._trailing = _trailing
+    this._hasTrailingValue = false
+  }
+  _next (value) {
+    if (this.throttled) {
+      if (this._trailing) {
+        this._hasTrailingValue = true
+        this._trailingValue = value
+      }
+    } else {
+      const duration = this.tryDurationSelector(value)
+      if (duration) {
+        this.add(this.throttled = subscribeToResult(this, duration))
+      }
+      if (this._leading) {
+        this.destination.next(value)
+        if (this._trailing) {
+          this._hasTrailingValue = true
+          this._trailingValue = value
         }
+      }
     }
-    tryDurationSelector(value) {
-        try {
-            return this.durationSelector(value);
-        } catch (err) {
-            this.destination.error(err);
-            return null;
-        }
+  }
+  tryDurationSelector (value) {
+    try {
+      return this.durationSelector(value)
+    } catch (err) {
+      this.destination.error(err)
+      return null
     }
-    _unsubscribe() {
-        const { throttled, _trailingValue, _hasTrailingValue, _trailing } = this;
-        this._trailingValue = null;
-        this._hasTrailingValue = false;
-        if (throttled) {
-            this.remove(throttled);
-            this.throttled = null;
-            throttled.unsubscribe();
-        }
+  }
+  _unsubscribe () {
+    const { throttled, _trailingValue, _hasTrailingValue, _trailing } = this
+    this._trailingValue = null
+    this._hasTrailingValue = false
+    if (throttled) {
+      this.remove(throttled)
+      this.throttled = null
+      throttled.unsubscribe()
     }
-    _sendTrailing() {
-        const { destination, throttled, _trailing, _trailingValue, _hasTrailingValue } = this;
-        if (throttled && _trailing && _hasTrailingValue) {
-            destination.next(_trailingValue);
-            this._trailingValue = null;
-            this._hasTrailingValue = false;
-        }
+  }
+  _sendTrailing () {
+    const { destination, throttled, _trailing, _trailingValue, _hasTrailingValue } = this
+    if (throttled && _trailing && _hasTrailingValue) {
+      destination.next(_trailingValue)
+      this._trailingValue = null
+      this._hasTrailingValue = false
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this._sendTrailing();
-        this._unsubscribe();
-    }
-    notifyComplete() {
-        this._sendTrailing();
-        this._unsubscribe();
-    }
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this._sendTrailing()
+    this._unsubscribe()
+  }
+  notifyComplete () {
+    this._sendTrailing()
+    this._unsubscribe()
+  }
 }
-//# sourceMappingURL=throttle.js.map
+// # sourceMappingURL=throttle.js.map

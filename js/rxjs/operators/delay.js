@@ -1,7 +1,7 @@
-import { async } from '../scheduler/async.js';
-import { isDate } from '../util/isDate.js';
-import { Subscriber } from '../Subscriber.js';
-import { Notification } from '../Notification.js';
+import { async } from '../scheduler/async.js'
+import { isDate } from '../util/isDate.js'
+import { Subscriber } from '../Subscriber.js'
+import { Notification } from '../Notification.js'
 /**
  * Delays the emission of items from the source Observable by a given timeout or
  * until a given Date.
@@ -41,19 +41,19 @@ import { Notification } from '../Notification.js';
  * @method delay
  * @owner Observable
  */
-export function delay(delay, scheduler = async) {
-    const absoluteDelay = isDate(delay);
-    const delayFor = absoluteDelay ? +delay - scheduler.now() : Math.abs(delay);
-    return source => source.lift(new DelayOperator(delayFor, scheduler));
+export function delay (delay, scheduler = async) {
+  const absoluteDelay = isDate(delay)
+  const delayFor = absoluteDelay ? +delay - scheduler.now() : Math.abs(delay)
+  return source => source.lift(new DelayOperator(delayFor, scheduler))
 }
 class DelayOperator {
-    constructor(delay, scheduler) {
-        this.delay = delay;
-        this.scheduler = scheduler;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DelaySubscriber(subscriber, this.delay, this.scheduler));
-    }
+  constructor (delay, scheduler) {
+    this.delay = delay
+    this.scheduler = scheduler
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DelaySubscriber(subscriber, this.delay, this.scheduler))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -61,62 +61,62 @@ class DelayOperator {
  * @extends {Ignored}
  */
 class DelaySubscriber extends Subscriber {
-    constructor(destination, delay, scheduler) {
-        super(destination);
-        this.delay = delay;
-        this.scheduler = scheduler;
-        this.queue = [];
-        this.active = false;
-        this.errored = false;
+  constructor (destination, delay, scheduler) {
+    super(destination)
+    this.delay = delay
+    this.scheduler = scheduler
+    this.queue = []
+    this.active = false
+    this.errored = false
+  }
+  static dispatch (state) {
+    const source = state.source
+    const queue = source.queue
+    const scheduler = state.scheduler
+    const destination = state.destination
+    while (queue.length > 0 && queue[0].time - scheduler.now() <= 0) {
+      queue.shift().notification.observe(destination)
     }
-    static dispatch(state) {
-        const source = state.source;
-        const queue = source.queue;
-        const scheduler = state.scheduler;
-        const destination = state.destination;
-        while (queue.length > 0 && queue[0].time - scheduler.now() <= 0) {
-            queue.shift().notification.observe(destination);
-        }
-        if (queue.length > 0) {
-            const delay = Math.max(0, queue[0].time - scheduler.now());
-            this.schedule(state, delay);
-        } else {
-            source.active = false;
-        }
+    if (queue.length > 0) {
+      const delay = Math.max(0, queue[0].time - scheduler.now())
+      this.schedule(state, delay)
+    } else {
+      source.active = false
     }
-    _schedule(scheduler) {
-        this.active = true;
-        this.add(scheduler.schedule(DelaySubscriber.dispatch, this.delay, {
-            source: this, destination: this.destination, scheduler: scheduler
-        }));
+  }
+  _schedule (scheduler) {
+    this.active = true
+    this.add(scheduler.schedule(DelaySubscriber.dispatch, this.delay, {
+      source: this, destination: this.destination, scheduler: scheduler
+    }))
+  }
+  scheduleNotification (notification) {
+    if (this.errored === true) {
+      return
     }
-    scheduleNotification(notification) {
-        if (this.errored === true) {
-            return;
-        }
-        const scheduler = this.scheduler;
-        const message = new DelayMessage(scheduler.now() + this.delay, notification);
-        this.queue.push(message);
-        if (this.active === false) {
-            this._schedule(scheduler);
-        }
+    const scheduler = this.scheduler
+    const message = new DelayMessage(scheduler.now() + this.delay, notification)
+    this.queue.push(message)
+    if (this.active === false) {
+      this._schedule(scheduler)
     }
-    _next(value) {
-        this.scheduleNotification(Notification.createNext(value));
-    }
-    _error(err) {
-        this.errored = true;
-        this.queue = [];
-        this.destination.error(err);
-    }
-    _complete() {
-        this.scheduleNotification(Notification.createComplete());
-    }
+  }
+  _next (value) {
+    this.scheduleNotification(Notification.createNext(value))
+  }
+  _error (err) {
+    this.errored = true
+    this.queue = []
+    this.destination.error(err)
+  }
+  _complete () {
+    this.scheduleNotification(Notification.createComplete())
+  }
 }
 class DelayMessage {
-    constructor(time, notification) {
-        this.time = time;
-        this.notification = notification;
-    }
+  constructor (time, notification) {
+    this.time = time
+    this.notification = notification
+  }
 }
-//# sourceMappingURL=delay.js.map
+// # sourceMappingURL=delay.js.map

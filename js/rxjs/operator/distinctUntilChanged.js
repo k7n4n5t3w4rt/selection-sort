@@ -1,4 +1,4 @@
-import { distinctUntilChanged as higherOrder } from '../operators/distinctUntilChanged.js';
+import { distinctUntilChanged as higherOrder } from '../operators/distinctUntilChanged.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that emits all items emitted by the source Observable that are distinct by comparison from the previous item.
@@ -39,7 +39,7 @@ import { distinctUntilChanged as higherOrder } from '../operators/distinctUntilC
  * @method distinctUntilChanged
  * @owner Observable
  */
-export function distinctUntilChanged(compare, keySelector) {
-  return higherOrder(compare, keySelector)(this);
+export function distinctUntilChanged (compare, keySelector) {
+  return higherOrder(compare, keySelector)(this)
 }
-//# sourceMappingURL=distinctUntilChanged.js.map
+// # sourceMappingURL=distinctUntilChanged.js.map

@@ -1,4 +1,4 @@
-import { elementAt as higherOrder } from '../operators/elementAt.js';
+import { elementAt as higherOrder } from '../operators/elementAt.js'
 /**
  * Emits the single value at the specified `index` in a sequence of emissions
  * from the source Observable.
@@ -41,7 +41,7 @@ import { elementAt as higherOrder } from '../operators/elementAt.js';
  * @method elementAt
  * @owner Observable
  */
-export function elementAt(index, defaultValue) {
-  return higherOrder(index, defaultValue)(this);
+export function elementAt (index, defaultValue) {
+  return higherOrder(index, defaultValue)(this)
 }
-//# sourceMappingURL=elementAt.js.map
+// # sourceMappingURL=elementAt.js.map

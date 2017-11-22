@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Emits the most recently emitted value from the source Observable whenever
  * another Observable, the `notifier`, emits.
@@ -34,19 +34,19 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method sample
  * @owner Observable
  */
-export function sample(notifier) {
-    return source => source.lift(new SampleOperator(notifier));
+export function sample (notifier) {
+  return source => source.lift(new SampleOperator(notifier))
 }
 class SampleOperator {
-    constructor(notifier) {
-        this.notifier = notifier;
-    }
-    call(subscriber, source) {
-        const sampleSubscriber = new SampleSubscriber(subscriber);
-        const subscription = source.subscribe(sampleSubscriber);
-        subscription.add(subscribeToResult(sampleSubscriber, this.notifier));
-        return subscription;
-    }
+  constructor (notifier) {
+    this.notifier = notifier
+  }
+  call (subscriber, source) {
+    const sampleSubscriber = new SampleSubscriber(subscriber)
+    const subscription = source.subscribe(sampleSubscriber)
+    subscription.add(subscribeToResult(sampleSubscriber, this.notifier))
+    return subscription
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -54,25 +54,25 @@ class SampleOperator {
  * @extends {Ignored}
  */
 class SampleSubscriber extends OuterSubscriber {
-    constructor() {
-        super(...arguments);
-        this.hasValue = false;
+  constructor () {
+    super(...arguments)
+    this.hasValue = false
+  }
+  _next (value) {
+    this.value = value
+    this.hasValue = true
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.emitValue()
+  }
+  notifyComplete () {
+    this.emitValue()
+  }
+  emitValue () {
+    if (this.hasValue) {
+      this.hasValue = false
+      this.destination.next(this.value)
     }
-    _next(value) {
-        this.value = value;
-        this.hasValue = true;
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.emitValue();
-    }
-    notifyComplete() {
-        this.emitValue();
-    }
-    emitValue() {
-        if (this.hasValue) {
-            this.hasValue = false;
-            this.destination.next(this.value);
-        }
-    }
+  }
 }
-//# sourceMappingURL=sample.js.map
+// # sourceMappingURL=sample.js.map

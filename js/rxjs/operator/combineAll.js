@@ -1,4 +1,4 @@
-import { combineAll as higherOrder } from '../operators/combineAll.js';
+import { combineAll as higherOrder } from '../operators/combineAll.js'
 /**
  * Converts a higher-order Observable into a first-order Observable by waiting
  * for the outer Observable to complete, then applying {@link combineLatest}.
@@ -39,7 +39,7 @@ import { combineAll as higherOrder } from '../operators/combineAll.js';
  * @method combineAll
  * @owner Observable
  */
-export function combineAll(project) {
-  return higherOrder(project)(this);
+export function combineAll (project) {
+  return higherOrder(project)(this)
 }
-//# sourceMappingURL=combineAll.js.map
+// # sourceMappingURL=combineAll.js.map

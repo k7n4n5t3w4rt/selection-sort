@@ -1,23 +1,23 @@
-import { Observable } from '../Observable.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { isFunction } from '../util/isFunction.js';
-import { errorObject } from '../util/errorObject.js';
-import { Subscription } from '../Subscription.js';
-const toString = Object.prototype.toString;
-function isNodeStyleEventEmitter(sourceObj) {
-    return !!sourceObj && typeof sourceObj.addListener === 'function' && typeof sourceObj.removeListener === 'function';
+import { Observable } from '../Observable.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { isFunction } from '../util/isFunction.js'
+import { errorObject } from '../util/errorObject.js'
+import { Subscription } from '../Subscription.js'
+const toString = Object.prototype.toString
+function isNodeStyleEventEmitter (sourceObj) {
+  return !!sourceObj && typeof sourceObj.addListener === 'function' && typeof sourceObj.removeListener === 'function'
 }
-function isJQueryStyleEventEmitter(sourceObj) {
-    return !!sourceObj && typeof sourceObj.on === 'function' && typeof sourceObj.off === 'function';
+function isJQueryStyleEventEmitter (sourceObj) {
+  return !!sourceObj && typeof sourceObj.on === 'function' && typeof sourceObj.off === 'function'
 }
-function isNodeList(sourceObj) {
-    return !!sourceObj && toString.call(sourceObj) === '[object NodeList]';
+function isNodeList (sourceObj) {
+  return !!sourceObj && toString.call(sourceObj) === '[object NodeList]'
 }
-function isHTMLCollection(sourceObj) {
-    return !!sourceObj && toString.call(sourceObj) === '[object HTMLCollection]';
+function isHTMLCollection (sourceObj) {
+  return !!sourceObj && toString.call(sourceObj) === '[object HTMLCollection]'
 }
-function isEventTarget(sourceObj) {
-    return !!sourceObj && typeof sourceObj.addEventListener === 'function' && typeof sourceObj.removeEventListener === 'function';
+function isEventTarget (sourceObj) {
+  return !!sourceObj && typeof sourceObj.addEventListener === 'function' && typeof sourceObj.removeEventListener === 'function'
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -25,15 +25,15 @@ function isEventTarget(sourceObj) {
  * @hide true
  */
 export class FromEventObservable extends Observable {
-    constructor(sourceObj, eventName, selector, options) {
-        super();
-        this.sourceObj = sourceObj;
-        this.eventName = eventName;
-        this.selector = selector;
-        this.options = options;
-    }
-    /* tslint:enable:max-line-length */
-    /**
+  constructor (sourceObj, eventName, selector, options) {
+    super()
+    this.sourceObj = sourceObj
+    this.eventName = eventName
+    this.selector = selector
+    this.options = options
+  }
+  /* tslint:enable:max-line-length */
+  /**
      * Creates an Observable that emits events of a specific type coming from the
      * given event target.
      *
@@ -149,50 +149,50 @@ export class FromEventObservable extends Observable {
      * @name fromEvent
      * @owner Observable
      */
-    static create(target, eventName, options, selector) {
-        if (isFunction(options)) {
-            selector = options;
-            options = undefined;
-        }
-        return new FromEventObservable(target, eventName, selector, options);
+  static create (target, eventName, options, selector) {
+    if (isFunction(options)) {
+      selector = options
+      options = undefined
     }
-    static setupSubscription(sourceObj, eventName, handler, subscriber, options) {
-        let unsubscribe;
-        if (isNodeList(sourceObj) || isHTMLCollection(sourceObj)) {
-            for (let i = 0, len = sourceObj.length; i < len; i++) {
-                FromEventObservable.setupSubscription(sourceObj[i], eventName, handler, subscriber, options);
-            }
-        } else if (isEventTarget(sourceObj)) {
-            const source = sourceObj;
-            sourceObj.addEventListener(eventName, handler, options);
-            unsubscribe = () => source.removeEventListener(eventName, handler);
-        } else if (isJQueryStyleEventEmitter(sourceObj)) {
-            const source = sourceObj;
-            sourceObj.on(eventName, handler);
-            unsubscribe = () => source.off(eventName, handler);
-        } else if (isNodeStyleEventEmitter(sourceObj)) {
-            const source = sourceObj;
-            sourceObj.addListener(eventName, handler);
-            unsubscribe = () => source.removeListener(eventName, handler);
-        } else {
-            throw new TypeError('Invalid event target');
-        }
-        subscriber.add(new Subscription(unsubscribe));
+    return new FromEventObservable(target, eventName, selector, options)
+  }
+  static setupSubscription (sourceObj, eventName, handler, subscriber, options) {
+    let unsubscribe
+    if (isNodeList(sourceObj) || isHTMLCollection(sourceObj)) {
+      for (let i = 0, len = sourceObj.length; i < len; i++) {
+        FromEventObservable.setupSubscription(sourceObj[i], eventName, handler, subscriber, options)
+      }
+    } else if (isEventTarget(sourceObj)) {
+      const source = sourceObj
+      sourceObj.addEventListener(eventName, handler, options)
+      unsubscribe = () => source.removeEventListener(eventName, handler)
+    } else if (isJQueryStyleEventEmitter(sourceObj)) {
+      const source = sourceObj
+      sourceObj.on(eventName, handler)
+      unsubscribe = () => source.off(eventName, handler)
+    } else if (isNodeStyleEventEmitter(sourceObj)) {
+      const source = sourceObj
+      sourceObj.addListener(eventName, handler)
+      unsubscribe = () => source.removeListener(eventName, handler)
+    } else {
+      throw new TypeError('Invalid event target')
     }
-    _subscribe(subscriber) {
-        const sourceObj = this.sourceObj;
-        const eventName = this.eventName;
-        const options = this.options;
-        const selector = this.selector;
-        let handler = selector ? (...args) => {
-            let result = tryCatch(selector)(...args);
-            if (result === errorObject) {
-                subscriber.error(errorObject.e);
-            } else {
-                subscriber.next(result);
-            }
-        } : e => subscriber.next(e);
-        FromEventObservable.setupSubscription(sourceObj, eventName, handler, subscriber, options);
-    }
+    subscriber.add(new Subscription(unsubscribe))
+  }
+  _subscribe (subscriber) {
+    const sourceObj = this.sourceObj
+    const eventName = this.eventName
+    const options = this.options
+    const selector = this.selector
+    let handler = selector ? (...args) => {
+      let result = tryCatch(selector)(...args)
+      if (result === errorObject) {
+        subscriber.error(errorObject.e)
+      } else {
+        subscriber.next(result)
+      }
+    } : e => subscriber.next(e)
+    FromEventObservable.setupSubscription(sourceObj, eventName, handler, subscriber, options)
+  }
 }
-//# sourceMappingURL=FromEventObservable.js.map
+// # sourceMappingURL=FromEventObservable.js.map

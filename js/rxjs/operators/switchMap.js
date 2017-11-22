@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -48,19 +48,19 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method switchMap
  * @owner Observable
  */
-export function switchMap(project, resultSelector) {
-    return function switchMapOperatorFunction(source) {
-        return source.lift(new SwitchMapOperator(project, resultSelector));
-    };
+export function switchMap (project, resultSelector) {
+  return function switchMapOperatorFunction (source) {
+    return source.lift(new SwitchMapOperator(project, resultSelector))
+  }
 }
 class SwitchMapOperator {
-    constructor(project, resultSelector) {
-        this.project = project;
-        this.resultSelector = resultSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new SwitchMapSubscriber(subscriber, this.project, this.resultSelector));
-    }
+  constructor (project, resultSelector) {
+    this.project = project
+    this.resultSelector = resultSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new SwitchMapSubscriber(subscriber, this.project, this.resultSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -68,62 +68,62 @@ class SwitchMapOperator {
  * @extends {Ignored}
  */
 class SwitchMapSubscriber extends OuterSubscriber {
-    constructor(destination, project, resultSelector) {
-        super(destination);
-        this.project = project;
-        this.resultSelector = resultSelector;
-        this.index = 0;
+  constructor (destination, project, resultSelector) {
+    super(destination)
+    this.project = project
+    this.resultSelector = resultSelector
+    this.index = 0
+  }
+  _next (value) {
+    let result
+    const index = this.index++
+    try {
+      result = this.project(value, index)
+    } catch (error) {
+      this.destination.error(error)
+      return
     }
-    _next(value) {
-        let result;
-        const index = this.index++;
-        try {
-            result = this.project(value, index);
-        } catch (error) {
-            this.destination.error(error);
-            return;
-        }
-        this._innerSub(result, value, index);
+    this._innerSub(result, value, index)
+  }
+  _innerSub (result, value, index) {
+    const innerSubscription = this.innerSubscription
+    if (innerSubscription) {
+      innerSubscription.unsubscribe()
     }
-    _innerSub(result, value, index) {
-        const innerSubscription = this.innerSubscription;
-        if (innerSubscription) {
-            innerSubscription.unsubscribe();
-        }
-        this.add(this.innerSubscription = subscribeToResult(this, result, value, index));
+    this.add(this.innerSubscription = subscribeToResult(this, result, value, index))
+  }
+  _complete () {
+    const { innerSubscription } = this
+    if (!innerSubscription || innerSubscription.closed) {
+      super._complete()
     }
-    _complete() {
-        const { innerSubscription } = this;
-        if (!innerSubscription || innerSubscription.closed) {
-            super._complete();
-        }
+  }
+  _unsubscribe () {
+    this.innerSubscription = null
+  }
+  notifyComplete (innerSub) {
+    this.remove(innerSub)
+    this.innerSubscription = null
+    if (this.isStopped) {
+      super._complete()
     }
-    _unsubscribe() {
-        this.innerSubscription = null;
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    if (this.resultSelector) {
+      this._tryNotifyNext(outerValue, innerValue, outerIndex, innerIndex)
+    } else {
+      this.destination.next(innerValue)
     }
-    notifyComplete(innerSub) {
-        this.remove(innerSub);
-        this.innerSubscription = null;
-        if (this.isStopped) {
-            super._complete();
-        }
+  }
+  _tryNotifyNext (outerValue, innerValue, outerIndex, innerIndex) {
+    let result
+    try {
+      result = this.resultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        if (this.resultSelector) {
-            this._tryNotifyNext(outerValue, innerValue, outerIndex, innerIndex);
-        } else {
-            this.destination.next(innerValue);
-        }
-    }
-    _tryNotifyNext(outerValue, innerValue, outerIndex, innerIndex) {
-        let result;
-        try {
-            result = this.resultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.destination.next(result);
-    }
+    this.destination.next(result)
+  }
 }
-//# sourceMappingURL=switchMap.js.map
+// # sourceMappingURL=switchMap.js.map

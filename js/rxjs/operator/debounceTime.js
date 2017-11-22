@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { debounceTime as higherOrder } from '../operators/debounceTime.js';
+import { async } from '../scheduler/async.js'
+import { debounceTime as higherOrder } from '../operators/debounceTime.js'
 /**
  * Emits a value from the source Observable only after a particular time span
  * has passed without another source emission.
@@ -46,7 +46,7 @@ import { debounceTime as higherOrder } from '../operators/debounceTime.js';
  * @method debounceTime
  * @owner Observable
  */
-export function debounceTime(dueTime, scheduler = async) {
-  return higherOrder(dueTime, scheduler)(this);
+export function debounceTime (dueTime, scheduler = async) {
+  return higherOrder(dueTime, scheduler)(this)
 }
-//# sourceMappingURL=debounceTime.js.map
+// # sourceMappingURL=debounceTime.js.map

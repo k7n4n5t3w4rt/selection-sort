@@ -1,5 +1,5 @@
-import { AsapAction } from './AsapAction.js';
-import { AsapScheduler } from './AsapScheduler.js';
+import { AsapAction } from './AsapAction.js'
+import { AsapScheduler } from './AsapScheduler.js'
 /**
  *
  * Asap Scheduler
@@ -34,5 +34,5 @@ import { AsapScheduler } from './AsapScheduler.js';
  * @name asap
  * @owner Scheduler
  */
-export const asap = new AsapScheduler(AsapAction);
-//# sourceMappingURL=asap.js.map
+export const asap = new AsapScheduler(AsapAction)
+// # sourceMappingURL=asap.js.map

@@ -1,5 +1,5 @@
-import { merge as higherOrder } from '../operators/merge.js';
-export { mergeStatic } from '../operators/merge.js';
+import { merge as higherOrder } from '../operators/merge.js'
+export { mergeStatic } from '../operators/merge.js'
 /* tslint:enable:max-line-length */
 /**
  * Creates an output Observable which concurrently emits all values from every
@@ -47,7 +47,7 @@ export { mergeStatic } from '../operators/merge.js';
  * @method merge
  * @owner Observable
  */
-export function merge(...observables) {
-  return higherOrder(...observables)(this);
+export function merge (...observables) {
+  return higherOrder(...observables)(this)
 }
-//# sourceMappingURL=merge.js.map
+// # sourceMappingURL=merge.js.map

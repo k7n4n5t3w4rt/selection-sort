@@ -1,4 +1,4 @@
-import { mergeMap } from './mergeMap.js';
+import { mergeMap } from './mergeMap.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -59,7 +59,7 @@ import { mergeMap } from './mergeMap.js';
  * @method concatMap
  * @owner Observable
  */
-export function concatMap(project, resultSelector) {
-  return mergeMap(project, resultSelector, 1);
+export function concatMap (project, resultSelector) {
+  return mergeMap(project, resultSelector, 1)
 }
-//# sourceMappingURL=concatMap.js.map
+// # sourceMappingURL=concatMap.js.map

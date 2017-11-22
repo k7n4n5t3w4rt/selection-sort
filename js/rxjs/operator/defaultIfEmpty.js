@@ -1,4 +1,4 @@
-import { defaultIfEmpty as higherOrder } from '../operators/defaultIfEmpty.js';
+import { defaultIfEmpty as higherOrder } from '../operators/defaultIfEmpty.js'
 /* tslint:enable:max-line-length */
 /**
  * Emits a given value if the source Observable completes without emitting any
@@ -30,7 +30,7 @@ import { defaultIfEmpty as higherOrder } from '../operators/defaultIfEmpty.js';
  * @method defaultIfEmpty
  * @owner Observable
  */
-export function defaultIfEmpty(defaultValue = null) {
-  return higherOrder(defaultValue)(this);
+export function defaultIfEmpty (defaultValue = null) {
+  return higherOrder(defaultValue)(this)
 }
-//# sourceMappingURL=defaultIfEmpty.js.map
+// # sourceMappingURL=defaultIfEmpty.js.map

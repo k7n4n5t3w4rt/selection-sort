@@ -1,4 +1,4 @@
-import { toArray as higherOrder } from '../operators/toArray.js';
+import { toArray as higherOrder } from '../operators/toArray.js'
 /**
  * Collects all source emissions and emits them as an array when the source completes.
  *
@@ -22,7 +22,7 @@ import { toArray as higherOrder } from '../operators/toArray.js';
  * @method toArray
  * @owner Observable
  */
-export function toArray() {
-  return higherOrder()(this);
+export function toArray () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=toArray.js.map
+// # sourceMappingURL=toArray.js.map

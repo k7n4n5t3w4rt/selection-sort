@@ -1,4 +1,4 @@
-import { windowCount as higherOrder } from '../operators/windowCount.js';
+import { windowCount as higherOrder } from '../operators/windowCount.js'
 /**
  * Branch out the source Observable values as a nested Observable with each
  * nested Observable emitting at most `windowSize` values.
@@ -47,7 +47,7 @@ import { windowCount as higherOrder } from '../operators/windowCount.js';
  * @method windowCount
  * @owner Observable
  */
-export function windowCount(windowSize, startWindowEvery = 0) {
-  return higherOrder(windowSize, startWindowEvery)(this);
+export function windowCount (windowSize, startWindowEvery = 0) {
+  return higherOrder(windowSize, startWindowEvery)(this)
 }
-//# sourceMappingURL=windowCount.js.map
+// # sourceMappingURL=windowCount.js.map

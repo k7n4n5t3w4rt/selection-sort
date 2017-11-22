@@ -1,4 +1,4 @@
-import { combineLatest as higherOrder } from '../operators/combineLatest.js';
+import { combineLatest as higherOrder } from '../operators/combineLatest.js'
 /* tslint:enable:max-line-length */
 /**
  * Combines multiple Observables to create an Observable whose values are
@@ -43,7 +43,7 @@ import { combineLatest as higherOrder } from '../operators/combineLatest.js';
  * @method combineLatest
  * @owner Observable
  */
-export function combineLatest(...observables) {
-  return higherOrder(...observables)(this);
+export function combineLatest (...observables) {
+  return higherOrder(...observables)(this)
 }
-//# sourceMappingURL=combineLatest.js.map
+// # sourceMappingURL=combineLatest.js.map

@@ -1,6 +1,6 @@
-import { Subscriber } from '../Subscriber.js';
-import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
-import { EmptyObservable } from '../observable/EmptyObservable.js';
+import { Subscriber } from '../Subscriber.js'
+import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js'
+import { EmptyObservable } from '../observable/EmptyObservable.js'
 /**
  * Emits only the first `count` values emitted by the source Observable.
  *
@@ -34,25 +34,25 @@ import { EmptyObservable } from '../observable/EmptyObservable.js';
  * @method take
  * @owner Observable
  */
-export function take(count) {
-    return source => {
-        if (count === 0) {
-            return new EmptyObservable();
-        } else {
-            return source.lift(new TakeOperator(count));
-        }
-    };
+export function take (count) {
+  return source => {
+    if (count === 0) {
+      return new EmptyObservable()
+    } else {
+      return source.lift(new TakeOperator(count))
+    }
+  }
 }
 class TakeOperator {
-    constructor(total) {
-        this.total = total;
-        if (this.total < 0) {
-            throw new ArgumentOutOfRangeError();
-        }
+  constructor (total) {
+    this.total = total
+    if (this.total < 0) {
+      throw new ArgumentOutOfRangeError()
     }
-    call(subscriber, source) {
-        return source.subscribe(new TakeSubscriber(subscriber, this.total));
-    }
+  }
+  call (subscriber, source) {
+    return source.subscribe(new TakeSubscriber(subscriber, this.total))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -60,21 +60,21 @@ class TakeOperator {
  * @extends {Ignored}
  */
 class TakeSubscriber extends Subscriber {
-    constructor(destination, total) {
-        super(destination);
-        this.total = total;
-        this.count = 0;
+  constructor (destination, total) {
+    super(destination)
+    this.total = total
+    this.count = 0
+  }
+  _next (value) {
+    const total = this.total
+    const count = ++this.count
+    if (count <= total) {
+      this.destination.next(value)
+      if (count === total) {
+        this.destination.complete()
+        this.unsubscribe()
+      }
     }
-    _next(value) {
-        const total = this.total;
-        const count = ++this.count;
-        if (count <= total) {
-            this.destination.next(value);
-            if (count === total) {
-                this.destination.complete();
-                this.unsubscribe();
-            }
-        }
-    }
+  }
 }
-//# sourceMappingURL=take.js.map
+// # sourceMappingURL=take.js.map

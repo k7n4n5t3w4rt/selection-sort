@@ -1,4 +1,4 @@
-import { finalize } from '../operators/finalize.js';
+import { finalize } from '../operators/finalize.js'
 /**
  * Returns an Observable that mirrors the source Observable, but will call a specified function when
  * the source terminates on complete or error.
@@ -7,7 +7,7 @@ import { finalize } from '../operators/finalize.js';
  * @method finally
  * @owner Observable
  */
-export function _finally(callback) {
-  return finalize(callback)(this);
+export function _finally (callback) {
+  return finalize(callback)(this)
 }
-//# sourceMappingURL=finally.js.map
+// # sourceMappingURL=finally.js.map

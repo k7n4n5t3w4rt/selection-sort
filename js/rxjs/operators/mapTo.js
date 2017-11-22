@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Emits the given constant value on the output Observable every time the source
  * Observable emits a value.
@@ -25,16 +25,16 @@ import { Subscriber } from '../Subscriber.js';
  * @method mapTo
  * @owner Observable
  */
-export function mapTo(value) {
-    return source => source.lift(new MapToOperator(value));
+export function mapTo (value) {
+  return source => source.lift(new MapToOperator(value))
 }
 class MapToOperator {
-    constructor(value) {
-        this.value = value;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new MapToSubscriber(subscriber, this.value));
-    }
+  constructor (value) {
+    this.value = value
+  }
+  call (subscriber, source) {
+    return source.subscribe(new MapToSubscriber(subscriber, this.value))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -42,12 +42,12 @@ class MapToOperator {
  * @extends {Ignored}
  */
 class MapToSubscriber extends Subscriber {
-    constructor(destination, value) {
-        super(destination);
-        this.value = value;
-    }
-    _next(x) {
-        this.destination.next(this.value);
-    }
+  constructor (destination, value) {
+    super(destination)
+    this.value = value
+  }
+  _next (x) {
+    this.destination.next(this.value)
+  }
 }
-//# sourceMappingURL=mapTo.js.map
+// # sourceMappingURL=mapTo.js.map

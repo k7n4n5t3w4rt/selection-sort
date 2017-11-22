@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /* tslint:enable:max-line-length */
 /**
  * Perform a side effect for every emission on the source Observable, but return
@@ -41,20 +41,20 @@ import { Subscriber } from '../Subscriber.js';
  * specified Observer or callback(s) for each item.
  * @name tap
  */
-export function tap(nextOrObserver, error, complete) {
-    return function tapOperatorFunction(source) {
-        return source.lift(new DoOperator(nextOrObserver, error, complete));
-    };
+export function tap (nextOrObserver, error, complete) {
+  return function tapOperatorFunction (source) {
+    return source.lift(new DoOperator(nextOrObserver, error, complete))
+  }
 }
 class DoOperator {
-    constructor(nextOrObserver, error, complete) {
-        this.nextOrObserver = nextOrObserver;
-        this.error = error;
-        this.complete = complete;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DoSubscriber(subscriber, this.nextOrObserver, this.error, this.complete));
-    }
+  constructor (nextOrObserver, error, complete) {
+    this.nextOrObserver = nextOrObserver
+    this.error = error
+    this.complete = complete
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DoSubscriber(subscriber, this.nextOrObserver, this.error, this.complete))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -62,39 +62,39 @@ class DoOperator {
  * @extends {Ignored}
  */
 class DoSubscriber extends Subscriber {
-    constructor(destination, nextOrObserver, error, complete) {
-        super(destination);
-        const safeSubscriber = new Subscriber(nextOrObserver, error, complete);
-        safeSubscriber.syncErrorThrowable = true;
-        this.add(safeSubscriber);
-        this.safeSubscriber = safeSubscriber;
+  constructor (destination, nextOrObserver, error, complete) {
+    super(destination)
+    const safeSubscriber = new Subscriber(nextOrObserver, error, complete)
+    safeSubscriber.syncErrorThrowable = true
+    this.add(safeSubscriber)
+    this.safeSubscriber = safeSubscriber
+  }
+  _next (value) {
+    const { safeSubscriber } = this
+    safeSubscriber.next(value)
+    if (safeSubscriber.syncErrorThrown) {
+      this.destination.error(safeSubscriber.syncErrorValue)
+    } else {
+      this.destination.next(value)
     }
-    _next(value) {
-        const { safeSubscriber } = this;
-        safeSubscriber.next(value);
-        if (safeSubscriber.syncErrorThrown) {
-            this.destination.error(safeSubscriber.syncErrorValue);
-        } else {
-            this.destination.next(value);
-        }
+  }
+  _error (err) {
+    const { safeSubscriber } = this
+    safeSubscriber.error(err)
+    if (safeSubscriber.syncErrorThrown) {
+      this.destination.error(safeSubscriber.syncErrorValue)
+    } else {
+      this.destination.error(err)
     }
-    _error(err) {
-        const { safeSubscriber } = this;
-        safeSubscriber.error(err);
-        if (safeSubscriber.syncErrorThrown) {
-            this.destination.error(safeSubscriber.syncErrorValue);
-        } else {
-            this.destination.error(err);
-        }
+  }
+  _complete () {
+    const { safeSubscriber } = this
+    safeSubscriber.complete()
+    if (safeSubscriber.syncErrorThrown) {
+      this.destination.error(safeSubscriber.syncErrorValue)
+    } else {
+      this.destination.complete()
     }
-    _complete() {
-        const { safeSubscriber } = this;
-        safeSubscriber.complete();
-        if (safeSubscriber.syncErrorThrown) {
-            this.destination.error(safeSubscriber.syncErrorValue);
-        } else {
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=tap.js.map
+// # sourceMappingURL=tap.js.map

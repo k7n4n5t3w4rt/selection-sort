@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { delay as higherOrder } from '../operators/delay.js';
+import { async } from '../scheduler/async.js'
+import { delay as higherOrder } from '../operators/delay.js'
 /**
  * Delays the emission of items from the source Observable by a given timeout or
  * until a given Date.
@@ -39,7 +39,7 @@ import { delay as higherOrder } from '../operators/delay.js';
  * @method delay
  * @owner Observable
  */
-export function delay(delay, scheduler = async) {
-  return higherOrder(delay, scheduler)(this);
+export function delay (delay, scheduler = async) {
+  return higherOrder(delay, scheduler)(this)
 }
-//# sourceMappingURL=delay.js.map
+// # sourceMappingURL=delay.js.map

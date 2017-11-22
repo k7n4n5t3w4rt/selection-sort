@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Emits a value from the source Observable only after a particular time span
  * determined by another Observable has passed without another source emission.
@@ -42,16 +42,16 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method debounce
  * @owner Observable
  */
-export function debounce(durationSelector) {
-    return source => source.lift(new DebounceOperator(durationSelector));
+export function debounce (durationSelector) {
+  return source => source.lift(new DebounceOperator(durationSelector))
 }
 class DebounceOperator {
-    constructor(durationSelector) {
-        this.durationSelector = durationSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DebounceSubscriber(subscriber, this.durationSelector));
-    }
+  constructor (durationSelector) {
+    this.durationSelector = durationSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DebounceSubscriber(subscriber, this.durationSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -59,58 +59,58 @@ class DebounceOperator {
  * @extends {Ignored}
  */
 class DebounceSubscriber extends OuterSubscriber {
-    constructor(destination, durationSelector) {
-        super(destination);
-        this.durationSelector = durationSelector;
-        this.hasValue = false;
-        this.durationSubscription = null;
+  constructor (destination, durationSelector) {
+    super(destination)
+    this.durationSelector = durationSelector
+    this.hasValue = false
+    this.durationSubscription = null
+  }
+  _next (value) {
+    try {
+      const result = this.durationSelector.call(this, value)
+      if (result) {
+        this._tryNext(value, result)
+      }
+    } catch (err) {
+      this.destination.error(err)
     }
-    _next(value) {
-        try {
-            const result = this.durationSelector.call(this, value);
-            if (result) {
-                this._tryNext(value, result);
-            }
-        } catch (err) {
-            this.destination.error(err);
-        }
+  }
+  _complete () {
+    this.emitValue()
+    this.destination.complete()
+  }
+  _tryNext (value, duration) {
+    let subscription = this.durationSubscription
+    this.value = value
+    this.hasValue = true
+    if (subscription) {
+      subscription.unsubscribe()
+      this.remove(subscription)
     }
-    _complete() {
-        this.emitValue();
-        this.destination.complete();
+    subscription = subscribeToResult(this, duration)
+    if (!subscription.closed) {
+      this.add(this.durationSubscription = subscription)
     }
-    _tryNext(value, duration) {
-        let subscription = this.durationSubscription;
-        this.value = value;
-        this.hasValue = true;
-        if (subscription) {
-            subscription.unsubscribe();
-            this.remove(subscription);
-        }
-        subscription = subscribeToResult(this, duration);
-        if (!subscription.closed) {
-            this.add(this.durationSubscription = subscription);
-        }
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.emitValue()
+  }
+  notifyComplete () {
+    this.emitValue()
+  }
+  emitValue () {
+    if (this.hasValue) {
+      const value = this.value
+      const subscription = this.durationSubscription
+      if (subscription) {
+        this.durationSubscription = null
+        subscription.unsubscribe()
+        this.remove(subscription)
+      }
+      this.value = null
+      this.hasValue = false
+      super._next(value)
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.emitValue();
-    }
-    notifyComplete() {
-        this.emitValue();
-    }
-    emitValue() {
-        if (this.hasValue) {
-            const value = this.value;
-            const subscription = this.durationSubscription;
-            if (subscription) {
-                this.durationSubscription = null;
-                subscription.unsubscribe();
-                this.remove(subscription);
-            }
-            this.value = null;
-            this.hasValue = false;
-            super._next(value);
-        }
-    }
+  }
 }
-//# sourceMappingURL=debounce.js.map
+// # sourceMappingURL=debounce.js.map

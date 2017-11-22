@@ -1,4 +1,4 @@
-import { withLatestFrom as higherOrder } from '../operators/withLatestFrom.js';
+import { withLatestFrom as higherOrder } from '../operators/withLatestFrom.js'
 /* tslint:enable:max-line-length */
 /**
  * Combines the source Observable with other Observables to create an Observable
@@ -38,7 +38,7 @@ import { withLatestFrom as higherOrder } from '../operators/withLatestFrom.js';
  * @method withLatestFrom
  * @owner Observable
  */
-export function withLatestFrom(...args) {
-  return higherOrder(...args)(this);
+export function withLatestFrom (...args) {
+  return higherOrder(...args)(this)
 }
-//# sourceMappingURL=withLatestFrom.js.map
+// # sourceMappingURL=withLatestFrom.js.map

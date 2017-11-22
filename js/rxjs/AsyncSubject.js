@@ -1,43 +1,43 @@
-import { Subject } from './Subject.js';
-import { Subscription } from './Subscription.js';
+import { Subject } from './Subject.js'
+import { Subscription } from './Subscription.js'
 /**
  * @class AsyncSubject<T>
  */
 export class AsyncSubject extends Subject {
-    constructor() {
-        super(...arguments);
-        this.value = null;
-        this.hasNext = false;
-        this.hasCompleted = false;
+  constructor () {
+    super(...arguments)
+    this.value = null
+    this.hasNext = false
+    this.hasCompleted = false
+  }
+  _subscribe (subscriber) {
+    if (this.hasError) {
+      subscriber.error(this.thrownError)
+      return Subscription.EMPTY
+    } else if (this.hasCompleted && this.hasNext) {
+      subscriber.next(this.value)
+      subscriber.complete()
+      return Subscription.EMPTY
     }
-    _subscribe(subscriber) {
-        if (this.hasError) {
-            subscriber.error(this.thrownError);
-            return Subscription.EMPTY;
-        } else if (this.hasCompleted && this.hasNext) {
-            subscriber.next(this.value);
-            subscriber.complete();
-            return Subscription.EMPTY;
-        }
-        return super._subscribe(subscriber);
+    return super._subscribe(subscriber)
+  }
+  next (value) {
+    if (!this.hasCompleted) {
+      this.value = value
+      this.hasNext = true
     }
-    next(value) {
-        if (!this.hasCompleted) {
-            this.value = value;
-            this.hasNext = true;
-        }
+  }
+  error (error) {
+    if (!this.hasCompleted) {
+      super.error(error)
     }
-    error(error) {
-        if (!this.hasCompleted) {
-            super.error(error);
-        }
+  }
+  complete () {
+    this.hasCompleted = true
+    if (this.hasNext) {
+      super.next(this.value)
     }
-    complete() {
-        this.hasCompleted = true;
-        if (this.hasNext) {
-            super.next(this.value);
-        }
-        super.complete();
-    }
+    super.complete()
+  }
 }
-//# sourceMappingURL=AsyncSubject.js.map
+// # sourceMappingURL=AsyncSubject.js.map

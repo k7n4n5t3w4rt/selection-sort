@@ -1,4 +1,4 @@
-import { window as higherOrder } from '../operators/window.js';
+import { window as higherOrder } from '../operators/window.js'
 /**
  * Branch out the source Observable values as a nested Observable whenever
  * `windowBoundaries` emits.
@@ -35,7 +35,7 @@ import { window as higherOrder } from '../operators/window.js';
  * @method window
  * @owner Observable
  */
-export function window(windowBoundaries) {
-  return higherOrder(windowBoundaries)(this);
+export function window (windowBoundaries) {
+  return higherOrder(windowBoundaries)(this)
 }
-//# sourceMappingURL=window.js.map
+// # sourceMappingURL=window.js.map

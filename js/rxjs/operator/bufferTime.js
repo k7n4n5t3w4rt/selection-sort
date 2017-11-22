@@ -1,6 +1,6 @@
-import { async } from '../scheduler/async.js';
-import { isScheduler } from '../util/isScheduler.js';
-import { bufferTime as higherOrder } from '../operators/bufferTime.js';
+import { async } from '../scheduler/async.js'
+import { isScheduler } from '../util/isScheduler.js'
+import { bufferTime as higherOrder } from '../operators/bufferTime.js'
 /* tslint:enable:max-line-length */
 /**
  * Buffers the source Observable values for a specific time period.
@@ -45,21 +45,21 @@ import { bufferTime as higherOrder } from '../operators/bufferTime.js';
  * @method bufferTime
  * @owner Observable
  */
-export function bufferTime(bufferTimeSpan) {
-    let length = arguments.length;
-    let scheduler = async;
-    if (isScheduler(arguments[arguments.length - 1])) {
-        scheduler = arguments[arguments.length - 1];
-        length--;
-    }
-    let bufferCreationInterval = null;
-    if (length >= 2) {
-        bufferCreationInterval = arguments[1];
-    }
-    let maxBufferSize = Number.POSITIVE_INFINITY;
-    if (length >= 3) {
-        maxBufferSize = arguments[2];
-    }
-    return higherOrder(bufferTimeSpan, bufferCreationInterval, maxBufferSize, scheduler)(this);
+export function bufferTime (bufferTimeSpan) {
+  let length = arguments.length
+  let scheduler = async
+  if (isScheduler(arguments[arguments.length - 1])) {
+    scheduler = arguments[arguments.length - 1]
+    length--
+  }
+  let bufferCreationInterval = null
+  if (length >= 2) {
+    bufferCreationInterval = arguments[1]
+  }
+  let maxBufferSize = Number.POSITIVE_INFINITY
+  if (length >= 3) {
+    maxBufferSize = arguments[2]
+  }
+  return higherOrder(bufferTimeSpan, bufferCreationInterval, maxBufferSize, scheduler)(this)
 }
-//# sourceMappingURL=bufferTime.js.map
+// # sourceMappingURL=bufferTime.js.map

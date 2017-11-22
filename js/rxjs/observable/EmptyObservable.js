@@ -1,15 +1,15 @@
-import { Observable } from '../Observable.js';
+import { Observable } from '../Observable.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class EmptyObservable extends Observable {
-    constructor(scheduler) {
-        super();
-        this.scheduler = scheduler;
-    }
-    /**
+  constructor (scheduler) {
+    super()
+    this.scheduler = scheduler
+  }
+  /**
      * Creates an Observable that emits no items to the Observer and immediately
      * emits a complete notification.
      *
@@ -52,20 +52,20 @@ export class EmptyObservable extends Observable {
      * @name empty
      * @owner Observable
      */
-    static create(scheduler) {
-        return new EmptyObservable(scheduler);
+  static create (scheduler) {
+    return new EmptyObservable(scheduler)
+  }
+  static dispatch (arg) {
+    const { subscriber } = arg
+    subscriber.complete()
+  }
+  _subscribe (subscriber) {
+    const scheduler = this.scheduler
+    if (scheduler) {
+      return scheduler.schedule(EmptyObservable.dispatch, 0, { subscriber })
+    } else {
+      subscriber.complete()
     }
-    static dispatch(arg) {
-        const { subscriber } = arg;
-        subscriber.complete();
-    }
-    _subscribe(subscriber) {
-        const scheduler = this.scheduler;
-        if (scheduler) {
-            return scheduler.schedule(EmptyObservable.dispatch, 0, { subscriber });
-        } else {
-            subscriber.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=EmptyObservable.js.map
+// # sourceMappingURL=EmptyObservable.js.map

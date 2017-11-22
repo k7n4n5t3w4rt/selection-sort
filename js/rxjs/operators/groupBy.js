@@ -1,9 +1,9 @@
-import { Subscriber } from '../Subscriber.js';
-import { Subscription } from '../Subscription.js';
-import { Observable } from '../Observable.js';
-import { Subject } from '../Subject.js';
-import { Map } from '../util/Map.js';
-import { FastMap } from '../util/FastMap.js';
+import { Subscriber } from '../Subscriber.js'
+import { Subscription } from '../Subscription.js'
+import { Observable } from '../Observable.js'
+import { Subject } from '../Subject.js'
+import { Map } from '../util/Map.js'
+import { FastMap } from '../util/FastMap.js'
 /* tslint:enable:max-line-length */
 /**
  * Groups the items emitted by an Observable according to a specified criterion,
@@ -72,19 +72,19 @@ import { FastMap } from '../util/FastMap.js';
  * @method groupBy
  * @owner Observable
  */
-export function groupBy(keySelector, elementSelector, durationSelector, subjectSelector) {
-    return source => source.lift(new GroupByOperator(keySelector, elementSelector, durationSelector, subjectSelector));
+export function groupBy (keySelector, elementSelector, durationSelector, subjectSelector) {
+  return source => source.lift(new GroupByOperator(keySelector, elementSelector, durationSelector, subjectSelector))
 }
 class GroupByOperator {
-    constructor(keySelector, elementSelector, durationSelector, subjectSelector) {
-        this.keySelector = keySelector;
-        this.elementSelector = elementSelector;
-        this.durationSelector = durationSelector;
-        this.subjectSelector = subjectSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new GroupBySubscriber(subscriber, this.keySelector, this.elementSelector, this.durationSelector, this.subjectSelector));
-    }
+  constructor (keySelector, elementSelector, durationSelector, subjectSelector) {
+    this.keySelector = keySelector
+    this.elementSelector = elementSelector
+    this.durationSelector = durationSelector
+    this.subjectSelector = subjectSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new GroupBySubscriber(subscriber, this.keySelector, this.elementSelector, this.durationSelector, this.subjectSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -92,93 +92,93 @@ class GroupByOperator {
  * @extends {Ignored}
  */
 class GroupBySubscriber extends Subscriber {
-    constructor(destination, keySelector, elementSelector, durationSelector, subjectSelector) {
-        super(destination);
-        this.keySelector = keySelector;
-        this.elementSelector = elementSelector;
-        this.durationSelector = durationSelector;
-        this.subjectSelector = subjectSelector;
-        this.groups = null;
-        this.attemptedToUnsubscribe = false;
-        this.count = 0;
+  constructor (destination, keySelector, elementSelector, durationSelector, subjectSelector) {
+    super(destination)
+    this.keySelector = keySelector
+    this.elementSelector = elementSelector
+    this.durationSelector = durationSelector
+    this.subjectSelector = subjectSelector
+    this.groups = null
+    this.attemptedToUnsubscribe = false
+    this.count = 0
+  }
+  _next (value) {
+    let key
+    try {
+      key = this.keySelector(value)
+    } catch (err) {
+      this.error(err)
+      return
     }
-    _next(value) {
-        let key;
+    this._group(value, key)
+  }
+  _group (value, key) {
+    let groups = this.groups
+    if (!groups) {
+      groups = this.groups = typeof key === 'string' ? new FastMap() : new Map()
+    }
+    let group = groups.get(key)
+    let element
+    if (this.elementSelector) {
+      try {
+        element = this.elementSelector(value)
+      } catch (err) {
+        this.error(err)
+      }
+    } else {
+      element = value
+    }
+    if (!group) {
+      group = this.subjectSelector ? this.subjectSelector() : new Subject()
+      groups.set(key, group)
+      const groupedObservable = new GroupedObservable(key, group, this)
+      this.destination.next(groupedObservable)
+      if (this.durationSelector) {
+        let duration
         try {
-            key = this.keySelector(value);
+          duration = this.durationSelector(new GroupedObservable(key, group))
         } catch (err) {
-            this.error(err);
-            return;
+          this.error(err)
+          return
         }
-        this._group(value, key);
+        this.add(duration.subscribe(new GroupDurationSubscriber(key, group, this)))
+      }
     }
-    _group(value, key) {
-        let groups = this.groups;
-        if (!groups) {
-            groups = this.groups = typeof key === 'string' ? new FastMap() : new Map();
-        }
-        let group = groups.get(key);
-        let element;
-        if (this.elementSelector) {
-            try {
-                element = this.elementSelector(value);
-            } catch (err) {
-                this.error(err);
-            }
-        } else {
-            element = value;
-        }
-        if (!group) {
-            group = this.subjectSelector ? this.subjectSelector() : new Subject();
-            groups.set(key, group);
-            const groupedObservable = new GroupedObservable(key, group, this);
-            this.destination.next(groupedObservable);
-            if (this.durationSelector) {
-                let duration;
-                try {
-                    duration = this.durationSelector(new GroupedObservable(key, group));
-                } catch (err) {
-                    this.error(err);
-                    return;
-                }
-                this.add(duration.subscribe(new GroupDurationSubscriber(key, group, this)));
-            }
-        }
-        if (!group.closed) {
-            group.next(element);
-        }
+    if (!group.closed) {
+      group.next(element)
     }
-    _error(err) {
-        const groups = this.groups;
-        if (groups) {
-            groups.forEach((group, key) => {
-                group.error(err);
-            });
-            groups.clear();
-        }
-        this.destination.error(err);
+  }
+  _error (err) {
+    const groups = this.groups
+    if (groups) {
+      groups.forEach((group, key) => {
+        group.error(err)
+      })
+      groups.clear()
     }
-    _complete() {
-        const groups = this.groups;
-        if (groups) {
-            groups.forEach((group, key) => {
-                group.complete();
-            });
-            groups.clear();
-        }
-        this.destination.complete();
+    this.destination.error(err)
+  }
+  _complete () {
+    const groups = this.groups
+    if (groups) {
+      groups.forEach((group, key) => {
+        group.complete()
+      })
+      groups.clear()
     }
-    removeGroup(key) {
-        this.groups.delete(key);
+    this.destination.complete()
+  }
+  removeGroup (key) {
+    this.groups.delete(key)
+  }
+  unsubscribe () {
+    if (!this.closed) {
+      this.attemptedToUnsubscribe = true
+      if (this.count === 0) {
+        super.unsubscribe()
+      }
     }
-    unsubscribe() {
-        if (!this.closed) {
-            this.attemptedToUnsubscribe = true;
-            if (this.count === 0) {
-                super.unsubscribe();
-            }
-        }
-    }
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -186,22 +186,22 @@ class GroupBySubscriber extends Subscriber {
  * @extends {Ignored}
  */
 class GroupDurationSubscriber extends Subscriber {
-    constructor(key, group, parent) {
-        super(group);
-        this.key = key;
-        this.group = group;
-        this.parent = parent;
+  constructor (key, group, parent) {
+    super(group)
+    this.key = key
+    this.group = group
+    this.parent = parent
+  }
+  _next (value) {
+    this.complete()
+  }
+  _unsubscribe () {
+    const { parent, key } = this
+    this.key = this.parent = null
+    if (parent) {
+      parent.removeGroup(key)
     }
-    _next(value) {
-        this.complete();
-    }
-    _unsubscribe() {
-        const { parent, key } = this;
-        this.key = this.parent = null;
-        if (parent) {
-            parent.removeGroup(key);
-        }
-    }
+  }
 }
 /**
  * An Observable representing values belonging to the same group represented by
@@ -212,21 +212,21 @@ class GroupDurationSubscriber extends Subscriber {
  * @class GroupedObservable<K, T>
  */
 export class GroupedObservable extends Observable {
-    constructor(key, groupSubject, refCountSubscription) {
-        super();
-        this.key = key;
-        this.groupSubject = groupSubject;
-        this.refCountSubscription = refCountSubscription;
+  constructor (key, groupSubject, refCountSubscription) {
+    super()
+    this.key = key
+    this.groupSubject = groupSubject
+    this.refCountSubscription = refCountSubscription
+  }
+  _subscribe (subscriber) {
+    const subscription = new Subscription()
+    const { refCountSubscription, groupSubject } = this
+    if (refCountSubscription && !refCountSubscription.closed) {
+      subscription.add(new InnerRefCountSubscription(refCountSubscription))
     }
-    _subscribe(subscriber) {
-        const subscription = new Subscription();
-        const { refCountSubscription, groupSubject } = this;
-        if (refCountSubscription && !refCountSubscription.closed) {
-            subscription.add(new InnerRefCountSubscription(refCountSubscription));
-        }
-        subscription.add(groupSubject.subscribe(subscriber));
-        return subscription;
-    }
+    subscription.add(groupSubject.subscribe(subscriber))
+    return subscription
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -234,20 +234,20 @@ export class GroupedObservable extends Observable {
  * @extends {Ignored}
  */
 class InnerRefCountSubscription extends Subscription {
-    constructor(parent) {
-        super();
-        this.parent = parent;
-        parent.count++;
+  constructor (parent) {
+    super()
+    this.parent = parent
+    parent.count++
+  }
+  unsubscribe () {
+    const parent = this.parent
+    if (!parent.closed && !this.closed) {
+      super.unsubscribe()
+      parent.count -= 1
+      if (parent.count === 0 && parent.attemptedToUnsubscribe) {
+        parent.unsubscribe()
+      }
     }
-    unsubscribe() {
-        const parent = this.parent;
-        if (!parent.closed && !this.closed) {
-            super.unsubscribe();
-            parent.count -= 1;
-            if (parent.count === 0 && parent.attemptedToUnsubscribe) {
-                parent.unsubscribe();
-            }
-        }
-    }
+  }
 }
-//# sourceMappingURL=groupBy.js.map
+// # sourceMappingURL=groupBy.js.map

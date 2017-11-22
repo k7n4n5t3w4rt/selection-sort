@@ -1,4 +1,4 @@
-import { takeUntil as higherOrder } from '../operators/takeUntil.js';
+import { takeUntil as higherOrder } from '../operators/takeUntil.js'
 /**
  * Emits the values emitted by the source Observable until a `notifier`
  * Observable emits a value.
@@ -32,7 +32,7 @@ import { takeUntil as higherOrder } from '../operators/takeUntil.js';
  * @method takeUntil
  * @owner Observable
  */
-export function takeUntil(notifier) {
-  return higherOrder(notifier)(this);
+export function takeUntil (notifier) {
+  return higherOrder(notifier)(this)
 }
-//# sourceMappingURL=takeUntil.js.map
+// # sourceMappingURL=takeUntil.js.map

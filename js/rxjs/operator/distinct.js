@@ -1,4 +1,4 @@
-import { distinct as higherOrder } from '../operators/distinct.js';
+import { distinct as higherOrder } from '../operators/distinct.js'
 /**
  * Returns an Observable that emits all items emitted by the source Observable that are distinct by comparison from previous items.
  *
@@ -44,7 +44,7 @@ import { distinct as higherOrder } from '../operators/distinct.js';
  * @method distinct
  * @owner Observable
  */
-export function distinct(keySelector, flushes) {
-  return higherOrder(keySelector, flushes)(this);
+export function distinct (keySelector, flushes) {
+  return higherOrder(keySelector, flushes)(this)
 }
-//# sourceMappingURL=distinct.js.map
+// # sourceMappingURL=distinct.js.map

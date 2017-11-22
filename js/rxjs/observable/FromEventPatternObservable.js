@@ -1,19 +1,19 @@
-import { isFunction } from '../util/isFunction.js';
-import { Observable } from '../Observable.js';
-import { Subscription } from '../Subscription.js';
+import { isFunction } from '../util/isFunction.js'
+import { Observable } from '../Observable.js'
+import { Subscription } from '../Subscription.js'
 /**
  * We need this JSDoc comment for affecting ESDoc.
  * @extends {Ignored}
  * @hide true
  */
 export class FromEventPatternObservable extends Observable {
-    constructor(addHandler, removeHandler, selector) {
-        super();
-        this.addHandler = addHandler;
-        this.removeHandler = removeHandler;
-        this.selector = selector;
-    }
-    /**
+  constructor (addHandler, removeHandler, selector) {
+    super()
+    this.addHandler = addHandler
+    this.removeHandler = removeHandler
+    this.selector = selector
+  }
+  /**
      * Creates an Observable from an API based on addHandler/removeHandler
      * functions.
      *
@@ -61,39 +61,39 @@ export class FromEventPatternObservable extends Observable {
      * @name fromEventPattern
      * @owner Observable
      */
-    static create(addHandler, removeHandler, selector) {
-        return new FromEventPatternObservable(addHandler, removeHandler, selector);
+  static create (addHandler, removeHandler, selector) {
+    return new FromEventPatternObservable(addHandler, removeHandler, selector)
+  }
+  _subscribe (subscriber) {
+    const removeHandler = this.removeHandler
+    const handler = this.selector ? (...args) => {
+      this._callSelector(subscriber, args)
+    } : function (e) {
+      subscriber.next(e)
     }
-    _subscribe(subscriber) {
-        const removeHandler = this.removeHandler;
-        const handler = !!this.selector ? (...args) => {
-            this._callSelector(subscriber, args);
-        } : function (e) {
-            subscriber.next(e);
-        };
-        const retValue = this._callAddHandler(handler, subscriber);
-        if (!isFunction(removeHandler)) {
-            return;
-        }
-        subscriber.add(new Subscription(() => {
-            //TODO: determine whether or not to forward to error handler
-            removeHandler(handler, retValue);
-        }));
+    const retValue = this._callAddHandler(handler, subscriber)
+    if (!isFunction(removeHandler)) {
+      return
     }
-    _callSelector(subscriber, args) {
-        try {
-            const result = this.selector(...args);
-            subscriber.next(result);
-        } catch (e) {
-            subscriber.error(e);
-        }
+    subscriber.add(new Subscription(() => {
+      // TODO: determine whether or not to forward to error handler
+      removeHandler(handler, retValue)
+    }))
+  }
+  _callSelector (subscriber, args) {
+    try {
+      const result = this.selector(...args)
+      subscriber.next(result)
+    } catch (e) {
+      subscriber.error(e)
     }
-    _callAddHandler(handler, errorSubscriber) {
-        try {
-            return this.addHandler(handler) || null;
-        } catch (e) {
-            errorSubscriber.error(e);
-        }
+  }
+  _callAddHandler (handler, errorSubscriber) {
+    try {
+      return this.addHandler(handler) || null
+    } catch (e) {
+      errorSubscriber.error(e)
     }
+  }
 }
-//# sourceMappingURL=FromEventPatternObservable.js.map
+// # sourceMappingURL=FromEventPatternObservable.js.map

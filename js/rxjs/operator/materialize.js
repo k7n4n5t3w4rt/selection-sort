@@ -1,4 +1,4 @@
-import { materialize as higherOrder } from '../operators/materialize.js';
+import { materialize as higherOrder } from '../operators/materialize.js'
 /**
  * Represents all of the notifications from the source Observable as `next`
  * emissions marked with their original types within {@link Notification}
@@ -43,7 +43,7 @@ import { materialize as higherOrder } from '../operators/materialize.js';
  * @method materialize
  * @owner Observable
  */
-export function materialize() {
-  return higherOrder()(this);
+export function materialize () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=materialize.js.map
+// # sourceMappingURL=materialize.js.map

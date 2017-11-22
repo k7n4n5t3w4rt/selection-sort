@@ -1,7 +1,7 @@
-import { Subscriber } from '../Subscriber.js';
-import { Observable } from '../Observable.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { Subscriber } from '../Subscriber.js'
+import { Observable } from '../Observable.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Delays the emission of items from the source Observable by a given time span
  * determined by the emissions of another Observable.
@@ -47,19 +47,19 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method delayWhen
  * @owner Observable
  */
-export function delayWhen(delayDurationSelector, subscriptionDelay) {
-    if (subscriptionDelay) {
-        return source => new SubscriptionDelayObservable(source, subscriptionDelay).lift(new DelayWhenOperator(delayDurationSelector));
-    }
-    return source => source.lift(new DelayWhenOperator(delayDurationSelector));
+export function delayWhen (delayDurationSelector, subscriptionDelay) {
+  if (subscriptionDelay) {
+    return source => new SubscriptionDelayObservable(source, subscriptionDelay).lift(new DelayWhenOperator(delayDurationSelector))
+  }
+  return source => source.lift(new DelayWhenOperator(delayDurationSelector))
 }
 class DelayWhenOperator {
-    constructor(delayDurationSelector) {
-        this.delayDurationSelector = delayDurationSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new DelayWhenSubscriber(subscriber, this.delayDurationSelector));
-    }
+  constructor (delayDurationSelector) {
+    this.delayDurationSelector = delayDurationSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new DelayWhenSubscriber(subscriber, this.delayDurationSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -67,66 +67,66 @@ class DelayWhenOperator {
  * @extends {Ignored}
  */
 class DelayWhenSubscriber extends OuterSubscriber {
-    constructor(destination, delayDurationSelector) {
-        super(destination);
-        this.delayDurationSelector = delayDurationSelector;
-        this.completed = false;
-        this.delayNotifierSubscriptions = [];
-        this.values = [];
+  constructor (destination, delayDurationSelector) {
+    super(destination)
+    this.delayDurationSelector = delayDurationSelector
+    this.completed = false
+    this.delayNotifierSubscriptions = []
+    this.values = []
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.destination.next(outerValue)
+    this.removeSubscription(innerSub)
+    this.tryComplete()
+  }
+  notifyError (error, innerSub) {
+    this._error(error)
+  }
+  notifyComplete (innerSub) {
+    const value = this.removeSubscription(innerSub)
+    if (value) {
+      this.destination.next(value)
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.destination.next(outerValue);
-        this.removeSubscription(innerSub);
-        this.tryComplete();
+    this.tryComplete()
+  }
+  _next (value) {
+    try {
+      const delayNotifier = this.delayDurationSelector(value)
+      if (delayNotifier) {
+        this.tryDelay(delayNotifier, value)
+      }
+    } catch (err) {
+      this.destination.error(err)
     }
-    notifyError(error, innerSub) {
-        this._error(error);
+  }
+  _complete () {
+    this.completed = true
+    this.tryComplete()
+  }
+  removeSubscription (subscription) {
+    subscription.unsubscribe()
+    const subscriptionIdx = this.delayNotifierSubscriptions.indexOf(subscription)
+    let value = null
+    if (subscriptionIdx !== -1) {
+      value = this.values[subscriptionIdx]
+      this.delayNotifierSubscriptions.splice(subscriptionIdx, 1)
+      this.values.splice(subscriptionIdx, 1)
     }
-    notifyComplete(innerSub) {
-        const value = this.removeSubscription(innerSub);
-        if (value) {
-            this.destination.next(value);
-        }
-        this.tryComplete();
+    return value
+  }
+  tryDelay (delayNotifier, value) {
+    const notifierSubscription = subscribeToResult(this, delayNotifier, value)
+    if (notifierSubscription && !notifierSubscription.closed) {
+      this.add(notifierSubscription)
+      this.delayNotifierSubscriptions.push(notifierSubscription)
     }
-    _next(value) {
-        try {
-            const delayNotifier = this.delayDurationSelector(value);
-            if (delayNotifier) {
-                this.tryDelay(delayNotifier, value);
-            }
-        } catch (err) {
-            this.destination.error(err);
-        }
+    this.values.push(value)
+  }
+  tryComplete () {
+    if (this.completed && this.delayNotifierSubscriptions.length === 0) {
+      this.destination.complete()
     }
-    _complete() {
-        this.completed = true;
-        this.tryComplete();
-    }
-    removeSubscription(subscription) {
-        subscription.unsubscribe();
-        const subscriptionIdx = this.delayNotifierSubscriptions.indexOf(subscription);
-        let value = null;
-        if (subscriptionIdx !== -1) {
-            value = this.values[subscriptionIdx];
-            this.delayNotifierSubscriptions.splice(subscriptionIdx, 1);
-            this.values.splice(subscriptionIdx, 1);
-        }
-        return value;
-    }
-    tryDelay(delayNotifier, value) {
-        const notifierSubscription = subscribeToResult(this, delayNotifier, value);
-        if (notifierSubscription && !notifierSubscription.closed) {
-            this.add(notifierSubscription);
-            this.delayNotifierSubscriptions.push(notifierSubscription);
-        }
-        this.values.push(value);
-    }
-    tryComplete() {
-        if (this.completed && this.delayNotifierSubscriptions.length === 0) {
-            this.destination.complete();
-        }
-    }
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -134,14 +134,14 @@ class DelayWhenSubscriber extends OuterSubscriber {
  * @extends {Ignored}
  */
 class SubscriptionDelayObservable extends Observable {
-    constructor(source, subscriptionDelay) {
-        super();
-        this.source = source;
-        this.subscriptionDelay = subscriptionDelay;
-    }
-    _subscribe(subscriber) {
-        this.subscriptionDelay.subscribe(new SubscriptionDelaySubscriber(subscriber, this.source));
-    }
+  constructor (source, subscriptionDelay) {
+    super()
+    this.source = source
+    this.subscriptionDelay = subscriptionDelay
+  }
+  _subscribe (subscriber) {
+    this.subscriptionDelay.subscribe(new SubscriptionDelaySubscriber(subscriber, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -149,28 +149,28 @@ class SubscriptionDelayObservable extends Observable {
  * @extends {Ignored}
  */
 class SubscriptionDelaySubscriber extends Subscriber {
-    constructor(parent, source) {
-        super();
-        this.parent = parent;
-        this.source = source;
-        this.sourceSubscribed = false;
+  constructor (parent, source) {
+    super()
+    this.parent = parent
+    this.source = source
+    this.sourceSubscribed = false
+  }
+  _next (unused) {
+    this.subscribeToSource()
+  }
+  _error (err) {
+    this.unsubscribe()
+    this.parent.error(err)
+  }
+  _complete () {
+    this.subscribeToSource()
+  }
+  subscribeToSource () {
+    if (!this.sourceSubscribed) {
+      this.sourceSubscribed = true
+      this.unsubscribe()
+      this.source.subscribe(this.parent)
     }
-    _next(unused) {
-        this.subscribeToSource();
-    }
-    _error(err) {
-        this.unsubscribe();
-        this.parent.error(err);
-    }
-    _complete() {
-        this.subscribeToSource();
-    }
-    subscribeToSource() {
-        if (!this.sourceSubscribed) {
-            this.sourceSubscribed = true;
-            this.unsubscribe();
-            this.source.subscribe(this.parent);
-        }
-    }
+  }
 }
-//# sourceMappingURL=delayWhen.js.map
+// # sourceMappingURL=delayWhen.js.map

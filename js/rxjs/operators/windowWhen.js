@@ -1,8 +1,8 @@
-import { Subject } from '../Subject.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { Subject } from '../Subject.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Branch out the source Observable values as a nested Observable using a
  * factory function of closing Observables to determine when to start a new
@@ -41,18 +41,18 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method windowWhen
  * @owner Observable
  */
-export function windowWhen(closingSelector) {
-    return function windowWhenOperatorFunction(source) {
-        return source.lift(new WindowOperator(closingSelector));
-    };
+export function windowWhen (closingSelector) {
+  return function windowWhenOperatorFunction (source) {
+    return source.lift(new WindowOperator(closingSelector))
+  }
 }
 class WindowOperator {
-    constructor(closingSelector) {
-        this.closingSelector = closingSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new WindowSubscriber(subscriber, this.closingSelector));
-    }
+  constructor (closingSelector) {
+    this.closingSelector = closingSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new WindowSubscriber(subscriber, this.closingSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -60,58 +60,58 @@ class WindowOperator {
  * @extends {Ignored}
  */
 class WindowSubscriber extends OuterSubscriber {
-    constructor(destination, closingSelector) {
-        super(destination);
-        this.destination = destination;
-        this.closingSelector = closingSelector;
-        this.openWindow();
+  constructor (destination, closingSelector) {
+    super(destination)
+    this.destination = destination
+    this.closingSelector = closingSelector
+    this.openWindow()
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    this.openWindow(innerSub)
+  }
+  notifyError (error, innerSub) {
+    this._error(error)
+  }
+  notifyComplete (innerSub) {
+    this.openWindow(innerSub)
+  }
+  _next (value) {
+    this.window.next(value)
+  }
+  _error (err) {
+    this.window.error(err)
+    this.destination.error(err)
+    this.unsubscribeClosingNotification()
+  }
+  _complete () {
+    this.window.complete()
+    this.destination.complete()
+    this.unsubscribeClosingNotification()
+  }
+  unsubscribeClosingNotification () {
+    if (this.closingNotification) {
+      this.closingNotification.unsubscribe()
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        this.openWindow(innerSub);
+  }
+  openWindow (innerSub = null) {
+    if (innerSub) {
+      this.remove(innerSub)
+      innerSub.unsubscribe()
     }
-    notifyError(error, innerSub) {
-        this._error(error);
+    const prevWindow = this.window
+    if (prevWindow) {
+      prevWindow.complete()
     }
-    notifyComplete(innerSub) {
-        this.openWindow(innerSub);
+    const window = this.window = new Subject()
+    this.destination.next(window)
+    const closingNotifier = tryCatch(this.closingSelector)()
+    if (closingNotifier === errorObject) {
+      const err = errorObject.e
+      this.destination.error(err)
+      this.window.error(err)
+    } else {
+      this.add(this.closingNotification = subscribeToResult(this, closingNotifier))
     }
-    _next(value) {
-        this.window.next(value);
-    }
-    _error(err) {
-        this.window.error(err);
-        this.destination.error(err);
-        this.unsubscribeClosingNotification();
-    }
-    _complete() {
-        this.window.complete();
-        this.destination.complete();
-        this.unsubscribeClosingNotification();
-    }
-    unsubscribeClosingNotification() {
-        if (this.closingNotification) {
-            this.closingNotification.unsubscribe();
-        }
-    }
-    openWindow(innerSub = null) {
-        if (innerSub) {
-            this.remove(innerSub);
-            innerSub.unsubscribe();
-        }
-        const prevWindow = this.window;
-        if (prevWindow) {
-            prevWindow.complete();
-        }
-        const window = this.window = new Subject();
-        this.destination.next(window);
-        const closingNotifier = tryCatch(this.closingSelector)();
-        if (closingNotifier === errorObject) {
-            const err = errorObject.e;
-            this.destination.error(err);
-            this.window.error(err);
-        } else {
-            this.add(this.closingNotification = subscribeToResult(this, closingNotifier));
-        }
-    }
+  }
 }
-//# sourceMappingURL=windowWhen.js.map
+// # sourceMappingURL=windowWhen.js.map

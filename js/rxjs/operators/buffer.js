@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Buffers the source Observable values until `closingNotifier` emits.
  *
@@ -32,18 +32,18 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method buffer
  * @owner Observable
  */
-export function buffer(closingNotifier) {
-    return function bufferOperatorFunction(source) {
-        return source.lift(new BufferOperator(closingNotifier));
-    };
+export function buffer (closingNotifier) {
+  return function bufferOperatorFunction (source) {
+    return source.lift(new BufferOperator(closingNotifier))
+  }
 }
 class BufferOperator {
-    constructor(closingNotifier) {
-        this.closingNotifier = closingNotifier;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new BufferSubscriber(subscriber, this.closingNotifier));
-    }
+  constructor (closingNotifier) {
+    this.closingNotifier = closingNotifier
+  }
+  call (subscriber, source) {
+    return source.subscribe(new BufferSubscriber(subscriber, this.closingNotifier))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -51,18 +51,18 @@ class BufferOperator {
  * @extends {Ignored}
  */
 class BufferSubscriber extends OuterSubscriber {
-    constructor(destination, closingNotifier) {
-        super(destination);
-        this.buffer = [];
-        this.add(subscribeToResult(this, closingNotifier));
-    }
-    _next(value) {
-        this.buffer.push(value);
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        const buffer = this.buffer;
-        this.buffer = [];
-        this.destination.next(buffer);
-    }
+  constructor (destination, closingNotifier) {
+    super(destination)
+    this.buffer = []
+    this.add(subscribeToResult(this, closingNotifier))
+  }
+  _next (value) {
+    this.buffer.push(value)
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    const buffer = this.buffer
+    this.buffer = []
+    this.destination.next(buffer)
+  }
 }
-//# sourceMappingURL=buffer.js.map
+// # sourceMappingURL=buffer.js.map

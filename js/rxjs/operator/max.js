@@ -1,4 +1,4 @@
-import { max as higherOrderMax } from '../operators/max.js';
+import { max as higherOrderMax } from '../operators/max.js'
 /**
  * The Max operator operates on an Observable that emits numbers (or items that can be compared with a provided function),
  * and when source Observable completes it emits a single item: the item with the largest value.
@@ -30,7 +30,7 @@ import { max as higherOrderMax } from '../operators/max.js';
  * @method max
  * @owner Observable
  */
-export function max(comparer) {
-  return higherOrderMax(comparer)(this);
+export function max (comparer) {
+  return higherOrderMax(comparer)(this)
 }
-//# sourceMappingURL=max.js.map
+// # sourceMappingURL=max.js.map

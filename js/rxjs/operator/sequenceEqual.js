@@ -1,4 +1,4 @@
-import { sequenceEqual as higherOrder } from '../operators/sequenceEqual.js';
+import { sequenceEqual as higherOrder } from '../operators/sequenceEqual.js'
 /**
  * Compares all values of two observables in sequence using an optional comparor function
  * and returns an observable of a single boolean value representing whether or not the two sequences
@@ -51,7 +51,7 @@ import { sequenceEqual as higherOrder } from '../operators/sequenceEqual.js';
  * @method sequenceEqual
  * @owner Observable
  */
-export function sequenceEqual(compareTo, comparor) {
-  return higherOrder(compareTo, comparor)(this);
+export function sequenceEqual (compareTo, comparor) {
+  return higherOrder(compareTo, comparor)(this)
 }
-//# sourceMappingURL=sequenceEqual.js.map
+// # sourceMappingURL=sequenceEqual.js.map

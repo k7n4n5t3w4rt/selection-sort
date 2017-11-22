@@ -1,4 +1,4 @@
-import { sample as higherOrder } from '../operators/sample.js';
+import { sample as higherOrder } from '../operators/sample.js'
 /**
  * Emits the most recently emitted value from the source Observable whenever
  * another Observable, the `notifier`, emits.
@@ -33,7 +33,7 @@ import { sample as higherOrder } from '../operators/sample.js';
  * @method sample
  * @owner Observable
  */
-export function sample(notifier) {
-  return higherOrder(notifier)(this);
+export function sample (notifier) {
+  return higherOrder(notifier)(this)
 }
-//# sourceMappingURL=sample.js.map
+// # sourceMappingURL=sample.js.map

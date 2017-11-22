@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
+import { Subscriber } from '../Subscriber.js'
+import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js'
 /**
  * Emits the single value at the specified `index` in a sequence of emissions
  * from the source Observable.
@@ -42,20 +42,20 @@ import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
  * @method elementAt
  * @owner Observable
  */
-export function elementAt(index, defaultValue) {
-    return source => source.lift(new ElementAtOperator(index, defaultValue));
+export function elementAt (index, defaultValue) {
+  return source => source.lift(new ElementAtOperator(index, defaultValue))
 }
 class ElementAtOperator {
-    constructor(index, defaultValue) {
-        this.index = index;
-        this.defaultValue = defaultValue;
-        if (index < 0) {
-            throw new ArgumentOutOfRangeError();
-        }
+  constructor (index, defaultValue) {
+    this.index = index
+    this.defaultValue = defaultValue
+    if (index < 0) {
+      throw new ArgumentOutOfRangeError()
     }
-    call(subscriber, source) {
-        return source.subscribe(new ElementAtSubscriber(subscriber, this.index, this.defaultValue));
-    }
+  }
+  call (subscriber, source) {
+    return source.subscribe(new ElementAtSubscriber(subscriber, this.index, this.defaultValue))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -63,27 +63,27 @@ class ElementAtOperator {
  * @extends {Ignored}
  */
 class ElementAtSubscriber extends Subscriber {
-    constructor(destination, index, defaultValue) {
-        super(destination);
-        this.index = index;
-        this.defaultValue = defaultValue;
+  constructor (destination, index, defaultValue) {
+    super(destination)
+    this.index = index
+    this.defaultValue = defaultValue
+  }
+  _next (x) {
+    if (this.index-- === 0) {
+      this.destination.next(x)
+      this.destination.complete()
     }
-    _next(x) {
-        if (this.index-- === 0) {
-            this.destination.next(x);
-            this.destination.complete();
-        }
+  }
+  _complete () {
+    const destination = this.destination
+    if (this.index >= 0) {
+      if (typeof this.defaultValue !== 'undefined') {
+        destination.next(this.defaultValue)
+      } else {
+        destination.error(new ArgumentOutOfRangeError())
+      }
     }
-    _complete() {
-        const destination = this.destination;
-        if (this.index >= 0) {
-            if (typeof this.defaultValue !== 'undefined') {
-                destination.next(this.defaultValue);
-            } else {
-                destination.error(new ArgumentOutOfRangeError());
-            }
-        }
-        destination.complete();
-    }
+    destination.complete()
+  }
 }
-//# sourceMappingURL=elementAt.js.map
+// # sourceMappingURL=elementAt.js.map

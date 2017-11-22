@@ -1,5 +1,5 @@
-import { mergeMap } from './mergeMap.js';
-import { identity } from '../util/identity.js';
+import { mergeMap } from './mergeMap.js'
+import { identity } from '../util/identity.js'
 /**
  * Converts a higher-order Observable into a first-order Observable which
  * concurrently delivers all values that are emitted on the inner Observables.
@@ -44,7 +44,7 @@ import { identity } from '../util/identity.js';
  * @method mergeAll
  * @owner Observable
  */
-export function mergeAll(concurrent = Number.POSITIVE_INFINITY) {
-  return mergeMap(identity, null, concurrent);
+export function mergeAll (concurrent = Number.POSITIVE_INFINITY) {
+  return mergeMap(identity, null, concurrent)
 }
-//# sourceMappingURL=mergeAll.js.map
+// # sourceMappingURL=mergeAll.js.map

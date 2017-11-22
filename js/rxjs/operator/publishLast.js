@@ -1,11 +1,11 @@
-import { publishLast as higherOrder } from '../operators/publishLast.js';
+import { publishLast as higherOrder } from '../operators/publishLast.js'
 /**
  * @return {ConnectableObservable<T>}
  * @method publishLast
  * @owner Observable
  */
-export function publishLast() {
-  //TODO(benlesh): correct type-flow through here.
-  return higherOrder()(this);
+export function publishLast () {
+  // TODO(benlesh): correct type-flow through here.
+  return higherOrder()(this)
 }
-//# sourceMappingURL=publishLast.js.map
+// # sourceMappingURL=publishLast.js.map

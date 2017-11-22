@@ -1,5 +1,5 @@
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Converts a higher-order Observable into a first-order Observable by dropping
  * inner Observables while the previous inner Observable has not yet completed.
@@ -35,13 +35,13 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method exhaust
  * @owner Observable
  */
-export function exhaust() {
-    return source => source.lift(new SwitchFirstOperator());
+export function exhaust () {
+  return source => source.lift(new SwitchFirstOperator())
 }
 class SwitchFirstOperator {
-    call(subscriber, source) {
-        return source.subscribe(new SwitchFirstSubscriber(subscriber));
-    }
+  call (subscriber, source) {
+    return source.subscribe(new SwitchFirstSubscriber(subscriber))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -49,29 +49,29 @@ class SwitchFirstOperator {
  * @extends {Ignored}
  */
 class SwitchFirstSubscriber extends OuterSubscriber {
-    constructor(destination) {
-        super(destination);
-        this.hasCompleted = false;
-        this.hasSubscription = false;
+  constructor (destination) {
+    super(destination)
+    this.hasCompleted = false
+    this.hasSubscription = false
+  }
+  _next (value) {
+    if (!this.hasSubscription) {
+      this.hasSubscription = true
+      this.add(subscribeToResult(this, value))
     }
-    _next(value) {
-        if (!this.hasSubscription) {
-            this.hasSubscription = true;
-            this.add(subscribeToResult(this, value));
-        }
+  }
+  _complete () {
+    this.hasCompleted = true
+    if (!this.hasSubscription) {
+      this.destination.complete()
     }
-    _complete() {
-        this.hasCompleted = true;
-        if (!this.hasSubscription) {
-            this.destination.complete();
-        }
+  }
+  notifyComplete (innerSub) {
+    this.remove(innerSub)
+    this.hasSubscription = false
+    if (this.hasCompleted) {
+      this.destination.complete()
     }
-    notifyComplete(innerSub) {
-        this.remove(innerSub);
-        this.hasSubscription = false;
-        if (this.hasCompleted) {
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=exhaust.js.map
+// # sourceMappingURL=exhaust.js.map

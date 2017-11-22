@@ -1,8 +1,8 @@
-import { multicast } from './multicast.js';
-import { refCount } from './refCount.js';
-import { Subject } from '../Subject.js';
-function shareSubjectFactory() {
-    return new Subject();
+import { multicast } from './multicast.js'
+import { refCount } from './refCount.js'
+import { Subject } from '../Subject.js'
+function shareSubjectFactory () {
+  return new Subject()
 }
 /**
  * Returns a new Observable that multicasts (shares) the original Observable. As long as there is at least one
@@ -16,8 +16,8 @@ function shareSubjectFactory() {
  * @method share
  * @owner Observable
  */
-export function share() {
-    return source => refCount()(multicast(shareSubjectFactory)(source));
+export function share () {
+  return source => refCount()(multicast(shareSubjectFactory)(source))
 }
-;
-//# sourceMappingURL=share.js.map
+
+// # sourceMappingURL=share.js.map

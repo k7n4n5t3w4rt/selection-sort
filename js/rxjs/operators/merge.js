@@ -1,10 +1,10 @@
-import { Observable } from '../Observable.js';
-import { ArrayObservable } from '../observable/ArrayObservable.js';
-import { mergeAll } from './mergeAll.js';
-import { isScheduler } from '../util/isScheduler.js';
+import { Observable } from '../Observable.js'
+import { ArrayObservable } from '../observable/ArrayObservable.js'
+import { mergeAll } from './mergeAll.js'
+import { isScheduler } from '../util/isScheduler.js'
 /* tslint:enable:max-line-length */
-export function merge(...observables) {
-    return source => source.lift.call(mergeStatic(source, ...observables));
+export function merge (...observables) {
+  return source => source.lift.call(mergeStatic(source, ...observables))
 }
 /* tslint:enable:max-line-length */
 /**
@@ -67,21 +67,21 @@ export function merge(...observables) {
  * @name merge
  * @owner Observable
  */
-export function mergeStatic(...observables) {
-    let concurrent = Number.POSITIVE_INFINITY;
-    let scheduler = null;
-    let last = observables[observables.length - 1];
-    if (isScheduler(last)) {
-        scheduler = observables.pop();
-        if (observables.length > 1 && typeof observables[observables.length - 1] === 'number') {
-            concurrent = observables.pop();
-        }
-    } else if (typeof last === 'number') {
-        concurrent = observables.pop();
+export function mergeStatic (...observables) {
+  let concurrent = Number.POSITIVE_INFINITY
+  let scheduler = null
+  let last = observables[observables.length - 1]
+  if (isScheduler(last)) {
+    scheduler = observables.pop()
+    if (observables.length > 1 && typeof observables[observables.length - 1] === 'number') {
+      concurrent = observables.pop()
     }
-    if (scheduler === null && observables.length === 1 && observables[0] instanceof Observable) {
-        return observables[0];
-    }
-    return mergeAll(concurrent)(new ArrayObservable(observables, scheduler));
+  } else if (typeof last === 'number') {
+    concurrent = observables.pop()
+  }
+  if (scheduler === null && observables.length === 1 && observables[0] instanceof Observable) {
+    return observables[0]
+  }
+  return mergeAll(concurrent)(new ArrayObservable(observables, scheduler))
 }
-//# sourceMappingURL=merge.js.map
+// # sourceMappingURL=merge.js.map

@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Applies a given `project` function to each value emitted by the source
  * Observable, and emits the resulting values as an Observable.
@@ -32,22 +32,22 @@ import { Subscriber } from '../Subscriber.js';
  * @method map
  * @owner Observable
  */
-export function map(project, thisArg) {
-    return function mapOperation(source) {
-        if (typeof project !== 'function') {
-            throw new TypeError('argument is not a function. Are you looking for `mapTo()`?');
-        }
-        return source.lift(new MapOperator(project, thisArg));
-    };
+export function map (project, thisArg) {
+  return function mapOperation (source) {
+    if (typeof project !== 'function') {
+      throw new TypeError('argument is not a function. Are you looking for `mapTo()`?')
+    }
+    return source.lift(new MapOperator(project, thisArg))
+  }
 }
 export class MapOperator {
-    constructor(project, thisArg) {
-        this.project = project;
-        this.thisArg = thisArg;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new MapSubscriber(subscriber, this.project, this.thisArg));
-    }
+  constructor (project, thisArg) {
+    this.project = project
+    this.thisArg = thisArg
+  }
+  call (subscriber, source) {
+    return source.subscribe(new MapSubscriber(subscriber, this.project, this.thisArg))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -55,23 +55,23 @@ export class MapOperator {
  * @extends {Ignored}
  */
 class MapSubscriber extends Subscriber {
-    constructor(destination, project, thisArg) {
-        super(destination);
-        this.project = project;
-        this.count = 0;
-        this.thisArg = thisArg || this;
+  constructor (destination, project, thisArg) {
+    super(destination)
+    this.project = project
+    this.count = 0
+    this.thisArg = thisArg || this
+  }
+  // NOTE: This looks unoptimized, but it's actually purposefully NOT
+  // using try/catch optimizations.
+  _next (value) {
+    let result
+    try {
+      result = this.project.call(this.thisArg, value, this.count++)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    // NOTE: This looks unoptimized, but it's actually purposefully NOT
-    // using try/catch optimizations.
-    _next(value) {
-        let result;
-        try {
-            result = this.project.call(this.thisArg, value, this.count++);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.destination.next(result);
-    }
+    this.destination.next(result)
+  }
 }
-//# sourceMappingURL=map.js.map
+// # sourceMappingURL=map.js.map

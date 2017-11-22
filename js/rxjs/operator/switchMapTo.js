@@ -1,4 +1,4 @@
-import { switchMapTo as higherOrder } from '../operators/switchMapTo.js';
+import { switchMapTo as higherOrder } from '../operators/switchMapTo.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to the same Observable which is flattened multiple
@@ -42,7 +42,7 @@ import { switchMapTo as higherOrder } from '../operators/switchMapTo.js';
  * @method switchMapTo
  * @owner Observable
  */
-export function switchMapTo(innerObservable, resultSelector) {
-  return higherOrder(innerObservable, resultSelector)(this);
+export function switchMapTo (innerObservable, resultSelector) {
+  return higherOrder(innerObservable, resultSelector)(this)
 }
-//# sourceMappingURL=switchMapTo.js.map
+// # sourceMappingURL=switchMapTo.js.map

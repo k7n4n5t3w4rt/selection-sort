@@ -1,4 +1,4 @@
-import { subscribeOn as higherOrder } from '../operators/subscribeOn.js';
+import { subscribeOn as higherOrder } from '../operators/subscribeOn.js'
 /**
  * Asynchronously subscribes Observers to this Observable on the specified IScheduler.
  *
@@ -10,7 +10,7 @@ import { subscribeOn as higherOrder } from '../operators/subscribeOn.js';
  * @method subscribeOn
  * @owner Observable
  */
-export function subscribeOn(scheduler, delay = 0) {
-  return higherOrder(scheduler, delay)(this);
+export function subscribeOn (scheduler, delay = 0) {
+  return higherOrder(scheduler, delay)(this)
 }
-//# sourceMappingURL=subscribeOn.js.map
+// # sourceMappingURL=subscribeOn.js.map

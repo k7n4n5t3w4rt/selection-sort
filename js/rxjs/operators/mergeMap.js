@@ -1,5 +1,5 @@
-import { subscribeToResult } from '../util/subscribeToResult.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
+import { subscribeToResult } from '../util/subscribeToResult.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to an Observable which is merged in the output
@@ -59,24 +59,24 @@ import { OuterSubscriber } from '../OuterSubscriber.js';
  * @method mergeMap
  * @owner Observable
  */
-export function mergeMap(project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-    return function mergeMapOperatorFunction(source) {
-        if (typeof resultSelector === 'number') {
-            concurrent = resultSelector;
-            resultSelector = null;
-        }
-        return source.lift(new MergeMapOperator(project, resultSelector, concurrent));
-    };
+export function mergeMap (project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+  return function mergeMapOperatorFunction (source) {
+    if (typeof resultSelector === 'number') {
+      concurrent = resultSelector
+      resultSelector = null
+    }
+    return source.lift(new MergeMapOperator(project, resultSelector, concurrent))
+  }
 }
 export class MergeMapOperator {
-    constructor(project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-        this.project = project;
-        this.resultSelector = resultSelector;
-        this.concurrent = concurrent;
-    }
-    call(observer, source) {
-        return source.subscribe(new MergeMapSubscriber(observer, this.project, this.resultSelector, this.concurrent));
-    }
+  constructor (project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+    this.project = project
+    this.resultSelector = resultSelector
+    this.concurrent = concurrent
+  }
+  call (observer, source) {
+    return source.subscribe(new MergeMapSubscriber(observer, this.project, this.resultSelector, this.concurrent))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -84,70 +84,70 @@ export class MergeMapOperator {
  * @extends {Ignored}
  */
 export class MergeMapSubscriber extends OuterSubscriber {
-    constructor(destination, project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-        super(destination);
-        this.project = project;
-        this.resultSelector = resultSelector;
-        this.concurrent = concurrent;
-        this.hasCompleted = false;
-        this.buffer = [];
-        this.active = 0;
-        this.index = 0;
+  constructor (destination, project, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+    super(destination)
+    this.project = project
+    this.resultSelector = resultSelector
+    this.concurrent = concurrent
+    this.hasCompleted = false
+    this.buffer = []
+    this.active = 0
+    this.index = 0
+  }
+  _next (value) {
+    if (this.active < this.concurrent) {
+      this._tryNext(value)
+    } else {
+      this.buffer.push(value)
     }
-    _next(value) {
-        if (this.active < this.concurrent) {
-            this._tryNext(value);
-        } else {
-            this.buffer.push(value);
-        }
+  }
+  _tryNext (value) {
+    let result
+    const index = this.index++
+    try {
+      result = this.project(value, index)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    _tryNext(value) {
-        let result;
-        const index = this.index++;
-        try {
-            result = this.project(value, index);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.active++;
-        this._innerSub(result, value, index);
+    this.active++
+    this._innerSub(result, value, index)
+  }
+  _innerSub (ish, value, index) {
+    this.add(subscribeToResult(this, ish, value, index))
+  }
+  _complete () {
+    this.hasCompleted = true
+    if (this.active === 0 && this.buffer.length === 0) {
+      this.destination.complete()
     }
-    _innerSub(ish, value, index) {
-        this.add(subscribeToResult(this, ish, value, index));
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    if (this.resultSelector) {
+      this._notifyResultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } else {
+      this.destination.next(innerValue)
     }
-    _complete() {
-        this.hasCompleted = true;
-        if (this.active === 0 && this.buffer.length === 0) {
-            this.destination.complete();
-        }
+  }
+  _notifyResultSelector (outerValue, innerValue, outerIndex, innerIndex) {
+    let result
+    try {
+      result = this.resultSelector(outerValue, innerValue, outerIndex, innerIndex)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        if (this.resultSelector) {
-            this._notifyResultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } else {
-            this.destination.next(innerValue);
-        }
+    this.destination.next(result)
+  }
+  notifyComplete (innerSub) {
+    const buffer = this.buffer
+    this.remove(innerSub)
+    this.active--
+    if (buffer.length > 0) {
+      this._next(buffer.shift())
+    } else if (this.active === 0 && this.hasCompleted) {
+      this.destination.complete()
     }
-    _notifyResultSelector(outerValue, innerValue, outerIndex, innerIndex) {
-        let result;
-        try {
-            result = this.resultSelector(outerValue, innerValue, outerIndex, innerIndex);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        this.destination.next(result);
-    }
-    notifyComplete(innerSub) {
-        const buffer = this.buffer;
-        this.remove(innerSub);
-        this.active--;
-        if (buffer.length > 0) {
-            this._next(buffer.shift());
-        } else if (this.active === 0 && this.hasCompleted) {
-            this.destination.complete();
-        }
-    }
+  }
 }
-//# sourceMappingURL=mergeMap.js.map
+// # sourceMappingURL=mergeMap.js.map

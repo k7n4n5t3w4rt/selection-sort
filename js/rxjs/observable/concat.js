@@ -1,7 +1,7 @@
-import { isScheduler } from '../util/isScheduler.js';
-import { of } from './of.js';
-import { from } from './from.js';
-import { concatAll } from '../operators/concatAll.js';
+import { isScheduler } from '../util/isScheduler.js'
+import { of } from './of.js'
+import { from } from './from.js'
+import { concatAll } from '../operators/concatAll.js'
 /* tslint:enable:max-line-length */
 /**
  * Creates an output Observable which sequentially emits all values from given
@@ -96,10 +96,10 @@ import { concatAll } from '../operators/concatAll.js';
  * @name concat
  * @owner Observable
  */
-export function concat(...observables) {
-    if (observables.length === 1 || observables.length === 2 && isScheduler(observables[1])) {
-        return from(observables[0]);
-    }
-    return concatAll()(of(...observables));
+export function concat (...observables) {
+  if (observables.length === 1 || observables.length === 2 && isScheduler(observables[1])) {
+    return from(observables[0])
+  }
+  return concatAll()(of(...observables))
 }
-//# sourceMappingURL=concat.js.map
+// # sourceMappingURL=concat.js.map

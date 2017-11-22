@@ -1,7 +1,7 @@
-import { isScheduler } from '../util/isScheduler.js';
-import { isArray } from '../util/isArray.js';
-import { ArrayObservable } from './ArrayObservable.js';
-import { CombineLatestOperator } from '../operators/combineLatest.js';
+import { isScheduler } from '../util/isScheduler.js'
+import { isArray } from '../util/isArray.js'
+import { ArrayObservable } from './ArrayObservable.js'
+import { CombineLatestOperator } from '../operators/combineLatest.js'
 /* tslint:enable:max-line-length */
 /**
  * Combines multiple Observables to create an Observable whose values are
@@ -111,20 +111,20 @@ import { CombineLatestOperator } from '../operators/combineLatest.js';
  * @name combineLatest
  * @owner Observable
  */
-export function combineLatest(...observables) {
-    let project = null;
-    let scheduler = null;
-    if (isScheduler(observables[observables.length - 1])) {
-        scheduler = observables.pop();
-    }
-    if (typeof observables[observables.length - 1] === 'function') {
-        project = observables.pop();
-    }
-    // if the first and only other argument besides the resultSelector is an array
-    // assume it's been called with `combineLatest([obs1, obs2, obs3], project)`
-    if (observables.length === 1 && isArray(observables[0])) {
-        observables = observables[0];
-    }
-    return new ArrayObservable(observables, scheduler).lift(new CombineLatestOperator(project));
+export function combineLatest (...observables) {
+  let project = null
+  let scheduler = null
+  if (isScheduler(observables[observables.length - 1])) {
+    scheduler = observables.pop()
+  }
+  if (typeof observables[observables.length - 1] === 'function') {
+    project = observables.pop()
+  }
+  // if the first and only other argument besides the resultSelector is an array
+  // assume it's been called with `combineLatest([obs1, obs2, obs3], project)`
+  if (observables.length === 1 && isArray(observables[0])) {
+    observables = observables[0]
+  }
+  return new ArrayObservable(observables, scheduler).lift(new CombineLatestOperator(project))
 }
-//# sourceMappingURL=combineLatest.js.map
+// # sourceMappingURL=combineLatest.js.map

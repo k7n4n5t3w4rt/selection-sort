@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
+import { Subscriber } from '../Subscriber.js'
+import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js'
 /**
  * Skip the last `count` values emitted by the source Observable.
  *
@@ -32,25 +32,25 @@ import { ArgumentOutOfRangeError } from '../util/ArgumentOutOfRangeError.js';
  * @method skipLast
  * @owner Observable
  */
-export function skipLast(count) {
-    return source => source.lift(new SkipLastOperator(count));
+export function skipLast (count) {
+  return source => source.lift(new SkipLastOperator(count))
 }
 class SkipLastOperator {
-    constructor(_skipCount) {
-        this._skipCount = _skipCount;
-        if (this._skipCount < 0) {
-            throw new ArgumentOutOfRangeError();
-        }
+  constructor (_skipCount) {
+    this._skipCount = _skipCount
+    if (this._skipCount < 0) {
+      throw new ArgumentOutOfRangeError()
     }
-    call(subscriber, source) {
-        if (this._skipCount === 0) {
-            // If we don't want to skip any values then just subscribe
-            // to Subscriber without any further logic.
-            return source.subscribe(new Subscriber(subscriber));
-        } else {
-            return source.subscribe(new SkipLastSubscriber(subscriber, this._skipCount));
-        }
+  }
+  call (subscriber, source) {
+    if (this._skipCount === 0) {
+      // If we don't want to skip any values then just subscribe
+      // to Subscriber without any further logic.
+      return source.subscribe(new Subscriber(subscriber))
+    } else {
+      return source.subscribe(new SkipLastSubscriber(subscriber, this._skipCount))
     }
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -58,24 +58,24 @@ class SkipLastOperator {
  * @extends {Ignored}
  */
 class SkipLastSubscriber extends Subscriber {
-    constructor(destination, _skipCount) {
-        super(destination);
-        this._skipCount = _skipCount;
-        this._count = 0;
-        this._ring = new Array(_skipCount);
+  constructor (destination, _skipCount) {
+    super(destination)
+    this._skipCount = _skipCount
+    this._count = 0
+    this._ring = new Array(_skipCount)
+  }
+  _next (value) {
+    const skipCount = this._skipCount
+    const count = this._count++
+    if (count < skipCount) {
+      this._ring[count] = value
+    } else {
+      const currentIndex = count % skipCount
+      const ring = this._ring
+      const oldValue = ring[currentIndex]
+      ring[currentIndex] = value
+      this.destination.next(oldValue)
     }
-    _next(value) {
-        const skipCount = this._skipCount;
-        const count = this._count++;
-        if (count < skipCount) {
-            this._ring[count] = value;
-        } else {
-            const currentIndex = count % skipCount;
-            const ring = this._ring;
-            const oldValue = ring[currentIndex];
-            ring[currentIndex] = value;
-            this.destination.next(oldValue);
-        }
-    }
+  }
 }
-//# sourceMappingURL=skipLast.js.map
+// # sourceMappingURL=skipLast.js.map

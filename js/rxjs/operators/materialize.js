@@ -1,5 +1,5 @@
-import { Subscriber } from '../Subscriber.js';
-import { Notification } from '../Notification.js';
+import { Subscriber } from '../Subscriber.js'
+import { Notification } from '../Notification.js'
 /**
  * Represents all of the notifications from the source Observable as `next`
  * emissions marked with their original types within {@link Notification}
@@ -44,15 +44,15 @@ import { Notification } from '../Notification.js';
  * @method materialize
  * @owner Observable
  */
-export function materialize() {
-    return function materializeOperatorFunction(source) {
-        return source.lift(new MaterializeOperator());
-    };
+export function materialize () {
+  return function materializeOperatorFunction (source) {
+    return source.lift(new MaterializeOperator())
+  }
 }
 class MaterializeOperator {
-    call(subscriber, source) {
-        return source.subscribe(new MaterializeSubscriber(subscriber));
-    }
+  call (subscriber, source) {
+    return source.subscribe(new MaterializeSubscriber(subscriber))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -60,21 +60,21 @@ class MaterializeOperator {
  * @extends {Ignored}
  */
 class MaterializeSubscriber extends Subscriber {
-    constructor(destination) {
-        super(destination);
-    }
-    _next(value) {
-        this.destination.next(Notification.createNext(value));
-    }
-    _error(err) {
-        const destination = this.destination;
-        destination.next(Notification.createError(err));
-        destination.complete();
-    }
-    _complete() {
-        const destination = this.destination;
-        destination.next(Notification.createComplete());
-        destination.complete();
-    }
+  constructor (destination) {
+    super(destination)
+  }
+  _next (value) {
+    this.destination.next(Notification.createNext(value))
+  }
+  _error (err) {
+    const destination = this.destination
+    destination.next(Notification.createError(err))
+    destination.complete()
+  }
+  _complete () {
+    const destination = this.destination
+    destination.next(Notification.createComplete())
+    destination.complete()
+  }
 }
-//# sourceMappingURL=materialize.js.map
+// # sourceMappingURL=materialize.js.map

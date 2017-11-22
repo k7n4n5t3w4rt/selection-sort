@@ -1,4 +1,4 @@
-import { single as higherOrder } from '../operators/single.js';
+import { single as higherOrder } from '../operators/single.js'
 /**
  * Returns an Observable that emits the single item emitted by the source Observable that matches a specified
  * predicate, if that Observable emits one such item. If the source Observable emits more than one such item or no
@@ -15,7 +15,7 @@ import { single as higherOrder } from '../operators/single.js';
  * @method single
  * @owner Observable
  */
-export function single(predicate) {
-  return higherOrder(predicate)(this);
+export function single (predicate) {
+  return higherOrder(predicate)(this)
 }
-//# sourceMappingURL=single.js.map
+// # sourceMappingURL=single.js.map

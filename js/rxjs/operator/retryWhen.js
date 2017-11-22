@@ -1,4 +1,4 @@
-import { retryWhen as higherOrder } from '../operators/retryWhen.js';
+import { retryWhen as higherOrder } from '../operators/retryWhen.js'
 /**
  * Returns an Observable that mirrors the source Observable with the exception of an `error`. If the source Observable
  * calls `error`, this method will emit the Throwable that caused the error to the Observable returned from `notifier`.
@@ -13,7 +13,7 @@ import { retryWhen as higherOrder } from '../operators/retryWhen.js';
  * @method retryWhen
  * @owner Observable
  */
-export function retryWhen(notifier) {
-  return higherOrder(notifier)(this);
+export function retryWhen (notifier) {
+  return higherOrder(notifier)(this)
 }
-//# sourceMappingURL=retryWhen.js.map
+// # sourceMappingURL=retryWhen.js.map

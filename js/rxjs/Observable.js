@@ -1,7 +1,7 @@
-import { root } from './util/root.js';
-import { toSubscriber } from './util/toSubscriber.js';
-import { observable as Symbol_observable } from './symbol/observable.js';
-import { pipeFromArray } from './util/pipe.js';
+import { root } from './util/root.js'
+import { toSubscriber } from './util/toSubscriber.js'
+import { observable as Symbol_observable } from './symbol/observable.js'
+import { pipeFromArray } from './util/pipe.js'
 /**
  * A representation of any set of values over any amount of time. This is the most basic building block
  * of RxJS.
@@ -9,33 +9,33 @@ import { pipeFromArray } from './util/pipe.js';
  * @class Observable<T>
  */
 export class Observable {
-    /**
+  /**
      * @constructor
      * @param {Function} subscribe the function that is called when the Observable is
      * initially subscribed to. This function is given a Subscriber, to which new values
      * can be `next`ed, or an `error` method can be called to raise an error, or
      * `complete` can be called to notify of a successful completion.
      */
-    constructor(subscribe) {
-        this._isScalar = false;
-        if (subscribe) {
-            this._subscribe = subscribe;
-        }
+  constructor (subscribe) {
+    this._isScalar = false
+    if (subscribe) {
+      this._subscribe = subscribe
     }
-    /**
+  }
+  /**
      * Creates a new Observable, with this Observable as the source, and the passed
      * operator defined as the new observable's operator.
      * @method lift
      * @param {Operator} operator the operator defining the operation to take on the observable
      * @return {Observable} a new observable with the Operator applied
      */
-    lift(operator) {
-        const observable = new Observable();
-        observable.source = this;
-        observable.operator = operator;
-        return observable;
-    }
-    /**
+  lift (operator) {
+    const observable = new Observable()
+    observable.source = this
+    observable.operator = operator
+    return observable
+  }
+  /**
      * Invokes an execution of an Observable and registers Observer handlers for notifications it will emit.
      *
      * <span class="informal">Use it when you have all these Observables, but still nothing is happening.</span>
@@ -149,90 +149,90 @@ export class Observable {
      * @return {ISubscription} a subscription reference to the registered handlers
      * @method subscribe
      */
-    subscribe(observerOrNext, error, complete) {
-        const { operator } = this;
-        const sink = toSubscriber(observerOrNext, error, complete);
-        if (operator) {
-            operator.call(sink, this.source);
-        } else {
-            sink.add(this.source ? this._subscribe(sink) : this._trySubscribe(sink));
-        }
-        if (sink.syncErrorThrowable) {
-            sink.syncErrorThrowable = false;
-            if (sink.syncErrorThrown) {
-                throw sink.syncErrorValue;
-            }
-        }
-        return sink;
+  subscribe (observerOrNext, error, complete) {
+    const { operator } = this
+    const sink = toSubscriber(observerOrNext, error, complete)
+    if (operator) {
+      operator.call(sink, this.source)
+    } else {
+      sink.add(this.source ? this._subscribe(sink) : this._trySubscribe(sink))
     }
-    _trySubscribe(sink) {
-        try {
-            return this._subscribe(sink);
-        } catch (err) {
-            sink.syncErrorThrown = true;
-            sink.syncErrorValue = err;
-            sink.error(err);
-        }
+    if (sink.syncErrorThrowable) {
+      sink.syncErrorThrowable = false
+      if (sink.syncErrorThrown) {
+        throw sink.syncErrorValue
+      }
     }
-    /**
+    return sink
+  }
+  _trySubscribe (sink) {
+    try {
+      return this._subscribe(sink)
+    } catch (err) {
+      sink.syncErrorThrown = true
+      sink.syncErrorValue = err
+      sink.error(err)
+    }
+  }
+  /**
      * @method forEach
      * @param {Function} next a handler for each value emitted by the observable
      * @param {PromiseConstructor} [PromiseCtor] a constructor function used to instantiate the Promise
      * @return {Promise} a promise that either resolves on observable completion or
      *  rejects with the handled error
      */
-    forEach(next, PromiseCtor) {
-        if (!PromiseCtor) {
-            if (root.Rx && root.Rx.config && root.Rx.config.Promise) {
-                PromiseCtor = root.Rx.config.Promise;
-            } else if (root.Promise) {
-                PromiseCtor = root.Promise;
-            }
-        }
-        if (!PromiseCtor) {
-            throw new Error('no Promise impl found');
-        }
-        return new PromiseCtor((resolve, reject) => {
-            // Must be declared in a separate statement to avoid a RefernceError when
-            // accessing subscription below in the closure due to Temporal Dead Zone.
-            let subscription;
-            subscription = this.subscribe(value => {
-                if (subscription) {
-                    // if there is a subscription, then we can surmise
-                    // the next handling is asynchronous. Any errors thrown
-                    // need to be rejected explicitly and unsubscribe must be
-                    // called manually
-                    try {
-                        next(value);
-                    } catch (err) {
-                        reject(err);
-                        subscription.unsubscribe();
-                    }
-                } else {
-                    // if there is NO subscription, then we're getting a nexted
-                    // value synchronously during subscription. We can just call it.
-                    // If it errors, Observable's `subscribe` will ensure the
-                    // unsubscription logic is called, then synchronously rethrow the error.
-                    // After that, Promise will trap the error and send it
-                    // down the rejection path.
-                    next(value);
-                }
-            }, reject, resolve);
-        });
+  forEach (next, PromiseCtor) {
+    if (!PromiseCtor) {
+      if (root.Rx && root.Rx.config && root.Rx.config.Promise) {
+        PromiseCtor = root.Rx.config.Promise
+      } else if (root.Promise) {
+        PromiseCtor = root.Promise
+      }
     }
-    _subscribe(subscriber) {
-        return this.source.subscribe(subscriber);
+    if (!PromiseCtor) {
+      throw new Error('no Promise impl found')
     }
-    /**
+    return new PromiseCtor((resolve, reject) => {
+      // Must be declared in a separate statement to avoid a RefernceError when
+      // accessing subscription below in the closure due to Temporal Dead Zone.
+      let subscription
+      subscription = this.subscribe(value => {
+        if (subscription) {
+          // if there is a subscription, then we can surmise
+          // the next handling is asynchronous. Any errors thrown
+          // need to be rejected explicitly and unsubscribe must be
+          // called manually
+          try {
+            next(value)
+          } catch (err) {
+            reject(err)
+            subscription.unsubscribe()
+          }
+        } else {
+          // if there is NO subscription, then we're getting a nexted
+          // value synchronously during subscription. We can just call it.
+          // If it errors, Observable's `subscribe` will ensure the
+          // unsubscription logic is called, then synchronously rethrow the error.
+          // After that, Promise will trap the error and send it
+          // down the rejection path.
+          next(value)
+        }
+      }, reject, resolve)
+    })
+  }
+  _subscribe (subscriber) {
+    return this.source.subscribe(subscriber)
+  }
+  /**
      * An interop point defined by the es7-observable spec https://github.com/zenparsing/es-observable
      * @method Symbol.observable
      * @return {Observable} this instance of the observable
      */
-    [Symbol_observable]() {
-        return this;
-    }
-    /* tslint:enable:max-line-length */
-    /**
+  [Symbol_observable] () {
+    return this
+  }
+  /* tslint:enable:max-line-length */
+  /**
      * Used to stitch together functional operators into a chain.
      * @method pipe
      * @return {Observable} the Observable result of all of the operators having
@@ -250,29 +250,29 @@ export class Observable {
      *   )
      *   .subscribe(x => console.log(x))
      */
-    pipe(...operations) {
-        if (operations.length === 0) {
-            return this;
-        }
-        return pipeFromArray(operations)(this);
+  pipe (...operations) {
+    if (operations.length === 0) {
+      return this
     }
-    /* tslint:enable:max-line-length */
-    toPromise(PromiseCtor) {
-        if (!PromiseCtor) {
-            if (root.Rx && root.Rx.config && root.Rx.config.Promise) {
-                PromiseCtor = root.Rx.config.Promise;
-            } else if (root.Promise) {
-                PromiseCtor = root.Promise;
-            }
-        }
-        if (!PromiseCtor) {
-            throw new Error('no Promise impl found');
-        }
-        return new PromiseCtor((resolve, reject) => {
-            let value;
-            this.subscribe(x => value = x, err => reject(err), () => resolve(value));
-        });
+    return pipeFromArray(operations)(this)
+  }
+  /* tslint:enable:max-line-length */
+  toPromise (PromiseCtor) {
+    if (!PromiseCtor) {
+      if (root.Rx && root.Rx.config && root.Rx.config.Promise) {
+        PromiseCtor = root.Rx.config.Promise
+      } else if (root.Promise) {
+        PromiseCtor = root.Promise
+      }
     }
+    if (!PromiseCtor) {
+      throw new Error('no Promise impl found')
+    }
+    return new PromiseCtor((resolve, reject) => {
+      let value
+      this.subscribe(x => value = x, err => reject(err), () => resolve(value))
+    })
+  }
 }
 // HACK: Since TypeScript inherits static properties too, we have to
 // fight against TypeScript here so Subject can have a different static create signature
@@ -285,6 +285,6 @@ export class Observable {
  * @return {Observable} a new cold observable
  */
 Observable.create = subscribe => {
-    return new Observable(subscribe);
-};
-//# sourceMappingURL=Observable.js.map
+  return new Observable(subscribe)
+}
+// # sourceMappingURL=Observable.js.map

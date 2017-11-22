@@ -1,5 +1,5 @@
-import { Subject } from '../Subject.js';
-import { multicast } from './multicast.js';
+import { Subject } from '../Subject.js'
+import { multicast } from './multicast.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns a ConnectableObservable, which is a variety of Observable that waits until its connect method is called
@@ -14,7 +14,7 @@ import { multicast } from './multicast.js';
  * @method publish
  * @owner Observable
  */
-export function publish(selector) {
-  return selector ? multicast(() => new Subject(), selector) : multicast(new Subject());
+export function publish (selector) {
+  return selector ? multicast(() => new Subject(), selector) : multicast(new Subject())
 }
-//# sourceMappingURL=publish.js.map
+// # sourceMappingURL=publish.js.map

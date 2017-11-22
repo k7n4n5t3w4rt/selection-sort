@@ -1,4 +1,4 @@
-import { mapTo as higherOrder } from '../operators/mapTo.js';
+import { mapTo as higherOrder } from '../operators/mapTo.js'
 /**
  * Emits the given constant value on the output Observable every time the source
  * Observable emits a value.
@@ -25,7 +25,7 @@ import { mapTo as higherOrder } from '../operators/mapTo.js';
  * @method mapTo
  * @owner Observable
  */
-export function mapTo(value) {
-  return higherOrder(value)(this);
+export function mapTo (value) {
+  return higherOrder(value)(this)
 }
-//# sourceMappingURL=mapTo.js.map
+// # sourceMappingURL=mapTo.js.map

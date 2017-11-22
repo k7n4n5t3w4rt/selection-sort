@@ -1,4 +1,4 @@
-import { isEmpty as higherOrder } from '../operators/isEmpty.js';
+import { isEmpty as higherOrder } from '../operators/isEmpty.js'
 /**
  * If the source Observable is empty it returns an Observable that emits true, otherwise it emits false.
  *
@@ -8,7 +8,7 @@ import { isEmpty as higherOrder } from '../operators/isEmpty.js';
  * @method isEmpty
  * @owner Observable
  */
-export function isEmpty() {
-  return higherOrder()(this);
+export function isEmpty () {
+  return higherOrder()(this)
 }
-//# sourceMappingURL=isEmpty.js.map
+// # sourceMappingURL=isEmpty.js.map

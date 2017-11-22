@@ -1,4 +1,4 @@
-import { windowToggle as higherOrder } from '../operators/windowToggle.js';
+import { windowToggle as higherOrder } from '../operators/windowToggle.js'
 /**
  * Branch out the source Observable values as a nested Observable starting from
  * an emission from `openings` and ending when the output of `closingSelector`
@@ -40,7 +40,7 @@ import { windowToggle as higherOrder } from '../operators/windowToggle.js';
  * @method windowToggle
  * @owner Observable
  */
-export function windowToggle(openings, closingSelector) {
-  return higherOrder(openings, closingSelector)(this);
+export function windowToggle (openings, closingSelector) {
+  return higherOrder(openings, closingSelector)(this)
 }
-//# sourceMappingURL=windowToggle.js.map
+// # sourceMappingURL=windowToggle.js.map

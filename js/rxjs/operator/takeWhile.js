@@ -1,4 +1,4 @@
-import { takeWhile as higherOrder } from '../operators/takeWhile.js';
+import { takeWhile as higherOrder } from '../operators/takeWhile.js'
 /**
  * Emits values emitted by the source Observable so long as each value satisfies
  * the given `predicate`, and then completes as soon as this `predicate` is not
@@ -35,7 +35,7 @@ import { takeWhile as higherOrder } from '../operators/takeWhile.js';
  * @method takeWhile
  * @owner Observable
  */
-export function takeWhile(predicate) {
-  return higherOrder(predicate)(this);
+export function takeWhile (predicate) {
+  return higherOrder(predicate)(this)
 }
-//# sourceMappingURL=takeWhile.js.map
+// # sourceMappingURL=takeWhile.js.map

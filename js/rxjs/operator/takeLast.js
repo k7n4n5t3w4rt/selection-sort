@@ -1,4 +1,4 @@
-import { takeLast as higherOrderTakeLast } from '../operators/takeLast.js';
+import { takeLast as higherOrderTakeLast } from '../operators/takeLast.js'
 /**
  * Emits only the last `count` values emitted by the source Observable.
  *
@@ -35,7 +35,7 @@ import { takeLast as higherOrderTakeLast } from '../operators/takeLast.js';
  * @method takeLast
  * @owner Observable
  */
-export function takeLast(count) {
-  return higherOrderTakeLast(count)(this);
+export function takeLast (count) {
+  return higherOrderTakeLast(count)(this)
 }
-//# sourceMappingURL=takeLast.js.map
+// # sourceMappingURL=takeLast.js.map

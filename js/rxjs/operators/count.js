@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Counts the number of emissions on the source and emits that number when the
  * source completes.
@@ -47,17 +47,17 @@ import { Subscriber } from '../Subscriber.js';
  * @method count
  * @owner Observable
  */
-export function count(predicate) {
-    return source => source.lift(new CountOperator(predicate, source));
+export function count (predicate) {
+  return source => source.lift(new CountOperator(predicate, source))
 }
 class CountOperator {
-    constructor(predicate, source) {
-        this.predicate = predicate;
-        this.source = source;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new CountSubscriber(subscriber, this.predicate, this.source));
-    }
+  constructor (predicate, source) {
+    this.predicate = predicate
+    this.source = source
+  }
+  call (subscriber, source) {
+    return source.subscribe(new CountSubscriber(subscriber, this.predicate, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -65,35 +65,35 @@ class CountOperator {
  * @extends {Ignored}
  */
 class CountSubscriber extends Subscriber {
-    constructor(destination, predicate, source) {
-        super(destination);
-        this.predicate = predicate;
-        this.source = source;
-        this.count = 0;
-        this.index = 0;
+  constructor (destination, predicate, source) {
+    super(destination)
+    this.predicate = predicate
+    this.source = source
+    this.count = 0
+    this.index = 0
+  }
+  _next (value) {
+    if (this.predicate) {
+      this._tryPredicate(value)
+    } else {
+      this.count++
     }
-    _next(value) {
-        if (this.predicate) {
-            this._tryPredicate(value);
-        } else {
-            this.count++;
-        }
+  }
+  _tryPredicate (value) {
+    let result
+    try {
+      result = this.predicate(value, this.index++, this.source)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    _tryPredicate(value) {
-        let result;
-        try {
-            result = this.predicate(value, this.index++, this.source);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        if (result) {
-            this.count++;
-        }
+    if (result) {
+      this.count++
     }
-    _complete() {
-        this.destination.next(this.count);
-        this.destination.complete();
-    }
+  }
+  _complete () {
+    this.destination.next(this.count)
+    this.destination.complete()
+  }
 }
-//# sourceMappingURL=count.js.map
+// # sourceMappingURL=count.js.map

@@ -1,4 +1,4 @@
-import { skipUntil as higherOrder } from '../operators/skipUntil.js';
+import { skipUntil as higherOrder } from '../operators/skipUntil.js'
 /**
  * Returns an Observable that skips items emitted by the source Observable until a second Observable emits an item.
  *
@@ -11,7 +11,7 @@ import { skipUntil as higherOrder } from '../operators/skipUntil.js';
  * @method skipUntil
  * @owner Observable
  */
-export function skipUntil(notifier) {
-  return higherOrder(notifier)(this);
+export function skipUntil (notifier) {
+  return higherOrder(notifier)(this)
 }
-//# sourceMappingURL=skipUntil.js.map
+// # sourceMappingURL=skipUntil.js.map

@@ -1,4 +1,4 @@
-import { last as higherOrder } from '../operators/last.js';
+import { last as higherOrder } from '../operators/last.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that emits only the last item emitted by the source Observable.
@@ -17,7 +17,7 @@ import { last as higherOrder } from '../operators/last.js';
  * @method last
  * @owner Observable
  */
-export function last(predicate, resultSelector, defaultValue) {
-  return higherOrder(predicate, resultSelector, defaultValue)(this);
+export function last (predicate, resultSelector, defaultValue) {
+  return higherOrder(predicate, resultSelector, defaultValue)(this)
 }
-//# sourceMappingURL=last.js.map
+// # sourceMappingURL=last.js.map

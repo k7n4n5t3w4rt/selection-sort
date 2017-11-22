@@ -1,4 +1,4 @@
-import { debounce as higherOrder } from '../operators/debounce.js';
+import { debounce as higherOrder } from '../operators/debounce.js'
 /**
  * Emits a value from the source Observable only after a particular time span
  * determined by another Observable has passed without another source emission.
@@ -41,7 +41,7 @@ import { debounce as higherOrder } from '../operators/debounce.js';
  * @method debounce
  * @owner Observable
  */
-export function debounce(durationSelector) {
-  return higherOrder(durationSelector)(this);
+export function debounce (durationSelector) {
+  return higherOrder(durationSelector)(this)
 }
-//# sourceMappingURL=debounce.js.map
+// # sourceMappingURL=debounce.js.map

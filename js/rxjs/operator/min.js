@@ -1,4 +1,4 @@
-import { min as higherOrderMin } from '../operators/min.js';
+import { min as higherOrderMin } from '../operators/min.js'
 /**
  * The Min operator operates on an Observable that emits numbers (or items that can be compared with a provided function),
  * and when source Observable completes it emits a single item: the item with the smallest value.
@@ -30,7 +30,7 @@ import { min as higherOrderMin } from '../operators/min.js';
  * @method min
  * @owner Observable
  */
-export function min(comparer) {
-  return higherOrderMin(comparer)(this);
+export function min (comparer) {
+  return higherOrderMin(comparer)(this)
 }
-//# sourceMappingURL=min.js.map
+// # sourceMappingURL=min.js.map

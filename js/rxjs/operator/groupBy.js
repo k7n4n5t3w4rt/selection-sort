@@ -1,5 +1,5 @@
-import { groupBy as higherOrder, GroupedObservable } from '../operators/groupBy.js';
-export { GroupedObservable };
+import { groupBy as higherOrder, GroupedObservable } from '../operators/groupBy.js'
+export { GroupedObservable }
 /* tslint:enable:max-line-length */
 /**
  * Groups the items emitted by an Observable according to a specified criterion,
@@ -68,7 +68,7 @@ export { GroupedObservable };
  * @method groupBy
  * @owner Observable
  */
-export function groupBy(keySelector, elementSelector, durationSelector, subjectSelector) {
-  return higherOrder(keySelector, elementSelector, durationSelector, subjectSelector)(this);
+export function groupBy (keySelector, elementSelector, durationSelector, subjectSelector) {
+  return higherOrder(keySelector, elementSelector, durationSelector, subjectSelector)(this)
 }
-//# sourceMappingURL=groupBy.js.map
+// # sourceMappingURL=groupBy.js.map

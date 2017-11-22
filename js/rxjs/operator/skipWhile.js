@@ -1,4 +1,4 @@
-import { skipWhile as higherOrder } from '../operators/skipWhile.js';
+import { skipWhile as higherOrder } from '../operators/skipWhile.js'
 /**
  * Returns an Observable that skips all items emitted by the source Observable as long as a specified condition holds
  * true, but emits all further source items as soon as the condition becomes false.
@@ -11,7 +11,7 @@ import { skipWhile as higherOrder } from '../operators/skipWhile.js';
  * @method skipWhile
  * @owner Observable
  */
-export function skipWhile(predicate) {
-  return higherOrder(predicate)(this);
+export function skipWhile (predicate) {
+  return higherOrder(predicate)(this)
 }
-//# sourceMappingURL=skipWhile.js.map
+// # sourceMappingURL=skipWhile.js.map

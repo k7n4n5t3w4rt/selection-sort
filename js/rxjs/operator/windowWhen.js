@@ -1,4 +1,4 @@
-import { windowWhen as higherOrder } from '../operators/windowWhen.js';
+import { windowWhen as higherOrder } from '../operators/windowWhen.js'
 /**
  * Branch out the source Observable values as a nested Observable using a
  * factory function of closing Observables to determine when to start a new
@@ -37,7 +37,7 @@ import { windowWhen as higherOrder } from '../operators/windowWhen.js';
  * @method windowWhen
  * @owner Observable
  */
-export function windowWhen(closingSelector) {
-  return higherOrder(closingSelector)(this);
+export function windowWhen (closingSelector) {
+  return higherOrder(closingSelector)(this)
 }
-//# sourceMappingURL=windowWhen.js.map
+// # sourceMappingURL=windowWhen.js.map

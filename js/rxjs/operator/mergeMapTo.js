@@ -1,4 +1,4 @@
-import { mergeMapTo as higherOrder } from '../operators/mergeMapTo.js';
+import { mergeMapTo as higherOrder } from '../operators/mergeMapTo.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to the same Observable which is merged multiple
@@ -43,7 +43,7 @@ import { mergeMapTo as higherOrder } from '../operators/mergeMapTo.js';
  * @method mergeMapTo
  * @owner Observable
  */
-export function mergeMapTo(innerObservable, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
-  return higherOrder(innerObservable, resultSelector, concurrent)(this);
+export function mergeMapTo (innerObservable, resultSelector, concurrent = Number.POSITIVE_INFINITY) {
+  return higherOrder(innerObservable, resultSelector, concurrent)(this)
 }
-//# sourceMappingURL=mergeMapTo.js.map
+// # sourceMappingURL=mergeMapTo.js.map

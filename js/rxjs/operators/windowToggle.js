@@ -1,9 +1,9 @@
-import { Subject } from '../Subject.js';
-import { Subscription } from '../Subscription.js';
-import { tryCatch } from '../util/tryCatch.js';
-import { errorObject } from '../util/errorObject.js';
-import { OuterSubscriber } from '../OuterSubscriber.js';
-import { subscribeToResult } from '../util/subscribeToResult.js';
+import { Subject } from '../Subject.js'
+import { Subscription } from '../Subscription.js'
+import { tryCatch } from '../util/tryCatch.js'
+import { errorObject } from '../util/errorObject.js'
+import { OuterSubscriber } from '../OuterSubscriber.js'
+import { subscribeToResult } from '../util/subscribeToResult.js'
 /**
  * Branch out the source Observable values as a nested Observable starting from
  * an emission from `openings` and ending when the output of `closingSelector`
@@ -45,17 +45,17 @@ import { subscribeToResult } from '../util/subscribeToResult.js';
  * @method windowToggle
  * @owner Observable
  */
-export function windowToggle(openings, closingSelector) {
-    return source => source.lift(new WindowToggleOperator(openings, closingSelector));
+export function windowToggle (openings, closingSelector) {
+  return source => source.lift(new WindowToggleOperator(openings, closingSelector))
 }
 class WindowToggleOperator {
-    constructor(openings, closingSelector) {
-        this.openings = openings;
-        this.closingSelector = closingSelector;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new WindowToggleSubscriber(subscriber, this.openings, this.closingSelector));
-    }
+  constructor (openings, closingSelector) {
+    this.openings = openings
+    this.closingSelector = closingSelector
+  }
+  call (subscriber, source) {
+    return source.subscribe(new WindowToggleSubscriber(subscriber, this.openings, this.closingSelector))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -63,105 +63,105 @@ class WindowToggleOperator {
  * @extends {Ignored}
  */
 class WindowToggleSubscriber extends OuterSubscriber {
-    constructor(destination, openings, closingSelector) {
-        super(destination);
-        this.openings = openings;
-        this.closingSelector = closingSelector;
-        this.contexts = [];
-        this.add(this.openSubscription = subscribeToResult(this, openings, openings));
+  constructor (destination, openings, closingSelector) {
+    super(destination)
+    this.openings = openings
+    this.closingSelector = closingSelector
+    this.contexts = []
+    this.add(this.openSubscription = subscribeToResult(this, openings, openings))
+  }
+  _next (value) {
+    const { contexts } = this
+    if (contexts) {
+      const len = contexts.length
+      for (let i = 0; i < len; i++) {
+        contexts[i].window.next(value)
+      }
     }
-    _next(value) {
-        const { contexts } = this;
-        if (contexts) {
-            const len = contexts.length;
-            for (let i = 0; i < len; i++) {
-                contexts[i].window.next(value);
-            }
-        }
+  }
+  _error (err) {
+    const { contexts } = this
+    this.contexts = null
+    if (contexts) {
+      const len = contexts.length
+      let index = -1
+      while (++index < len) {
+        const context = contexts[index]
+        context.window.error(err)
+        context.subscription.unsubscribe()
+      }
     }
-    _error(err) {
-        const { contexts } = this;
-        this.contexts = null;
-        if (contexts) {
-            const len = contexts.length;
-            let index = -1;
-            while (++index < len) {
-                const context = contexts[index];
-                context.window.error(err);
-                context.subscription.unsubscribe();
-            }
-        }
-        super._error(err);
+    super._error(err)
+  }
+  _complete () {
+    const { contexts } = this
+    this.contexts = null
+    if (contexts) {
+      const len = contexts.length
+      let index = -1
+      while (++index < len) {
+        const context = contexts[index]
+        context.window.complete()
+        context.subscription.unsubscribe()
+      }
     }
-    _complete() {
-        const { contexts } = this;
-        this.contexts = null;
-        if (contexts) {
-            const len = contexts.length;
-            let index = -1;
-            while (++index < len) {
-                const context = contexts[index];
-                context.window.complete();
-                context.subscription.unsubscribe();
-            }
-        }
-        super._complete();
+    super._complete()
+  }
+  _unsubscribe () {
+    const { contexts } = this
+    this.contexts = null
+    if (contexts) {
+      const len = contexts.length
+      let index = -1
+      while (++index < len) {
+        const context = contexts[index]
+        context.window.unsubscribe()
+        context.subscription.unsubscribe()
+      }
     }
-    _unsubscribe() {
-        const { contexts } = this;
-        this.contexts = null;
-        if (contexts) {
-            const len = contexts.length;
-            let index = -1;
-            while (++index < len) {
-                const context = contexts[index];
-                context.window.unsubscribe();
-                context.subscription.unsubscribe();
-            }
-        }
-    }
-    notifyNext(outerValue, innerValue, outerIndex, innerIndex, innerSub) {
-        if (outerValue === this.openings) {
-            const { closingSelector } = this;
-            const closingNotifier = tryCatch(closingSelector)(innerValue);
-            if (closingNotifier === errorObject) {
-                return this.error(errorObject.e);
-            } else {
-                const window = new Subject();
-                const subscription = new Subscription();
-                const context = { window, subscription };
-                this.contexts.push(context);
-                const innerSubscription = subscribeToResult(this, closingNotifier, context);
-                if (innerSubscription.closed) {
-                    this.closeWindow(this.contexts.length - 1);
-                } else {
-                    innerSubscription.context = context;
-                    subscription.add(innerSubscription);
-                }
-                this.destination.next(window);
-            }
+  }
+  notifyNext (outerValue, innerValue, outerIndex, innerIndex, innerSub) {
+    if (outerValue === this.openings) {
+      const { closingSelector } = this
+      const closingNotifier = tryCatch(closingSelector)(innerValue)
+      if (closingNotifier === errorObject) {
+        return this.error(errorObject.e)
+      } else {
+        const window = new Subject()
+        const subscription = new Subscription()
+        const context = { window, subscription }
+        this.contexts.push(context)
+        const innerSubscription = subscribeToResult(this, closingNotifier, context)
+        if (innerSubscription.closed) {
+          this.closeWindow(this.contexts.length - 1)
         } else {
-            this.closeWindow(this.contexts.indexOf(outerValue));
+          innerSubscription.context = context
+          subscription.add(innerSubscription)
         }
+        this.destination.next(window)
+      }
+    } else {
+      this.closeWindow(this.contexts.indexOf(outerValue))
     }
-    notifyError(err) {
-        this.error(err);
+  }
+  notifyError (err) {
+    this.error(err)
+  }
+  notifyComplete (inner) {
+    if (inner !== this.openSubscription) {
+      this.closeWindow(this.contexts.indexOf(inner.context))
     }
-    notifyComplete(inner) {
-        if (inner !== this.openSubscription) {
-            this.closeWindow(this.contexts.indexOf(inner.context));
-        }
+  }
+  closeWindow (index) {
+    if (index === -1) {
+      return
     }
-    closeWindow(index) {
-        if (index === -1) {
-            return;
-        }
-        const { contexts } = this;
-        const context = contexts[index];
-        const { window, subscription } = context;
-        contexts.splice(index, 1);
-        window.complete();
-        subscription.unsubscribe();
-    }
+    const { contexts } = this
+    const context = contexts[index]
+    const { window, subscription } = context
+    contexts.splice(index, 1)
+    window.complete()
+    subscription.unsubscribe()
+  }
 }
-//# sourceMappingURL=windowToggle.js.map
+// # sourceMappingURL=windowToggle.js.map

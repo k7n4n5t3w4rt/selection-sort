@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /* tslint:enable:max-line-length */
 /**
  * Filter items emitted by the source Observable by only emitting those that
@@ -39,19 +39,19 @@ import { Subscriber } from '../Subscriber.js';
  * @method filter
  * @owner Observable
  */
-export function filter(predicate, thisArg) {
-    return function filterOperatorFunction(source) {
-        return source.lift(new FilterOperator(predicate, thisArg));
-    };
+export function filter (predicate, thisArg) {
+  return function filterOperatorFunction (source) {
+    return source.lift(new FilterOperator(predicate, thisArg))
+  }
 }
 class FilterOperator {
-    constructor(predicate, thisArg) {
-        this.predicate = predicate;
-        this.thisArg = thisArg;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new FilterSubscriber(subscriber, this.predicate, this.thisArg));
-    }
+  constructor (predicate, thisArg) {
+    this.predicate = predicate
+    this.thisArg = thisArg
+  }
+  call (subscriber, source) {
+    return source.subscribe(new FilterSubscriber(subscriber, this.predicate, this.thisArg))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -59,25 +59,25 @@ class FilterOperator {
  * @extends {Ignored}
  */
 class FilterSubscriber extends Subscriber {
-    constructor(destination, predicate, thisArg) {
-        super(destination);
-        this.predicate = predicate;
-        this.thisArg = thisArg;
-        this.count = 0;
+  constructor (destination, predicate, thisArg) {
+    super(destination)
+    this.predicate = predicate
+    this.thisArg = thisArg
+    this.count = 0
+  }
+  // the try catch block below is left specifically for
+  // optimization and perf reasons. a tryCatcher is not necessary here.
+  _next (value) {
+    let result
+    try {
+      result = this.predicate.call(this.thisArg, value, this.count++)
+    } catch (err) {
+      this.destination.error(err)
+      return
     }
-    // the try catch block below is left specifically for
-    // optimization and perf reasons. a tryCatcher is not necessary here.
-    _next(value) {
-        let result;
-        try {
-            result = this.predicate.call(this.thisArg, value, this.count++);
-        } catch (err) {
-            this.destination.error(err);
-            return;
-        }
-        if (result) {
-            this.destination.next(value);
-        }
+    if (result) {
+      this.destination.next(value)
     }
+  }
 }
-//# sourceMappingURL=filter.js.map
+// # sourceMappingURL=filter.js.map

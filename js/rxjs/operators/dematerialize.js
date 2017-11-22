@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Converts an Observable of {@link Notification} objects into the emissions
  * that they represent.
@@ -39,15 +39,15 @@ import { Subscriber } from '../Subscriber.js';
  * @method dematerialize
  * @owner Observable
  */
-export function dematerialize() {
-    return function dematerializeOperatorFunction(source) {
-        return source.lift(new DeMaterializeOperator());
-    };
+export function dematerialize () {
+  return function dematerializeOperatorFunction (source) {
+    return source.lift(new DeMaterializeOperator())
+  }
 }
 class DeMaterializeOperator {
-    call(subscriber, source) {
-        return source.subscribe(new DeMaterializeSubscriber(subscriber));
-    }
+  call (subscriber, source) {
+    return source.subscribe(new DeMaterializeSubscriber(subscriber))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -55,11 +55,11 @@ class DeMaterializeOperator {
  * @extends {Ignored}
  */
 class DeMaterializeSubscriber extends Subscriber {
-    constructor(destination) {
-        super(destination);
-    }
-    _next(value) {
-        value.observe(this.destination);
-    }
+  constructor (destination) {
+    super(destination)
+  }
+  _next (value) {
+    value.observe(this.destination)
+  }
 }
-//# sourceMappingURL=dematerialize.js.map
+// # sourceMappingURL=dematerialize.js.map

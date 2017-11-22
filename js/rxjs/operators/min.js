@@ -1,4 +1,4 @@
-import { reduce } from './reduce.js';
+import { reduce } from './reduce.js'
 /**
  * The Min operator operates on an Observable that emits numbers (or items that can be compared with a provided function),
  * and when source Observable completes it emits a single item: the item with the smallest value.
@@ -30,8 +30,8 @@ import { reduce } from './reduce.js';
  * @method min
  * @owner Observable
  */
-export function min(comparer) {
-  const min = typeof comparer === 'function' ? (x, y) => comparer(x, y) < 0 ? x : y : (x, y) => x < y ? x : y;
-  return reduce(min);
+export function min (comparer) {
+  const min = typeof comparer === 'function' ? (x, y) => comparer(x, y) < 0 ? x : y : (x, y) => x < y ? x : y
+  return reduce(min)
 }
-//# sourceMappingURL=min.js.map
+// # sourceMappingURL=min.js.map

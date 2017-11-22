@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { timeoutWith as higherOrder } from '../operators/timeoutWith.js';
+import { async } from '../scheduler/async.js'
+import { timeoutWith as higherOrder } from '../operators/timeoutWith.js'
 /* tslint:enable:max-line-length */
 /**
  *
@@ -48,7 +48,7 @@ import { timeoutWith as higherOrder } from '../operators/timeoutWith.js';
  * @method timeoutWith
  * @owner Observable
  */
-export function timeoutWith(due, withObservable, scheduler = async) {
-  return higherOrder(due, withObservable, scheduler)(this);
+export function timeoutWith (due, withObservable, scheduler = async) {
+  return higherOrder(due, withObservable, scheduler)(this)
 }
-//# sourceMappingURL=timeoutWith.js.map
+// # sourceMappingURL=timeoutWith.js.map

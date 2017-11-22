@@ -1,4 +1,4 @@
-import { concatMapTo as higherOrder } from '../operators/concatMapTo.js';
+import { concatMapTo as higherOrder } from '../operators/concatMapTo.js'
 /* tslint:enable:max-line-length */
 /**
  * Projects each source value to the same Observable which is merged multiple
@@ -56,7 +56,7 @@ import { concatMapTo as higherOrder } from '../operators/concatMapTo.js';
  * @method concatMapTo
  * @owner Observable
  */
-export function concatMapTo(innerObservable, resultSelector) {
-  return higherOrder(innerObservable, resultSelector)(this);
+export function concatMapTo (innerObservable, resultSelector) {
+  return higherOrder(innerObservable, resultSelector)(this)
 }
-//# sourceMappingURL=concatMapTo.js.map
+// # sourceMappingURL=concatMapTo.js.map

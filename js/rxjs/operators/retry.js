@@ -1,4 +1,4 @@
-import { Subscriber } from '../Subscriber.js';
+import { Subscriber } from '../Subscriber.js'
 /**
  * Returns an Observable that mirrors the source Observable with the exception of an `error`. If the source Observable
  * calls `error`, this method will resubscribe to the source Observable for a maximum of `count` resubscriptions (given
@@ -15,17 +15,17 @@ import { Subscriber } from '../Subscriber.js';
  * @method retry
  * @owner Observable
  */
-export function retry(count = -1) {
-    return source => source.lift(new RetryOperator(count, source));
+export function retry (count = -1) {
+  return source => source.lift(new RetryOperator(count, source))
 }
 class RetryOperator {
-    constructor(count, source) {
-        this.count = count;
-        this.source = source;
-    }
-    call(subscriber, source) {
-        return source.subscribe(new RetrySubscriber(subscriber, this.count, this.source));
-    }
+  constructor (count, source) {
+    this.count = count
+    this.source = source
+  }
+  call (subscriber, source) {
+    return source.subscribe(new RetrySubscriber(subscriber, this.count, this.source))
+  }
 }
 /**
  * We need this JSDoc comment for affecting ESDoc.
@@ -33,21 +33,21 @@ class RetryOperator {
  * @extends {Ignored}
  */
 class RetrySubscriber extends Subscriber {
-    constructor(destination, count, source) {
-        super(destination);
-        this.count = count;
-        this.source = source;
+  constructor (destination, count, source) {
+    super(destination)
+    this.count = count
+    this.source = source
+  }
+  error (err) {
+    if (!this.isStopped) {
+      const { source, count } = this
+      if (count === 0) {
+        return super.error(err)
+      } else if (count > -1) {
+        this.count = count - 1
+      }
+      source.subscribe(this._unsubscribeAndRecycle())
     }
-    error(err) {
-        if (!this.isStopped) {
-            const { source, count } = this;
-            if (count === 0) {
-                return super.error(err);
-            } else if (count > -1) {
-                this.count = count - 1;
-            }
-            source.subscribe(this._unsubscribeAndRecycle());
-        }
-    }
+  }
 }
-//# sourceMappingURL=retry.js.map
+// # sourceMappingURL=retry.js.map

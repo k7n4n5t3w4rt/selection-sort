@@ -1,4 +1,4 @@
-import { startWith as higherOrder } from '../operators/startWith.js';
+import { startWith as higherOrder } from '../operators/startWith.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that emits the items you specify as arguments before it begins to emit
@@ -14,7 +14,7 @@ import { startWith as higherOrder } from '../operators/startWith.js';
  * @method startWith
  * @owner Observable
  */
-export function startWith(...array) {
-  return higherOrder(...array)(this);
+export function startWith (...array) {
+  return higherOrder(...array)(this)
 }
-//# sourceMappingURL=startWith.js.map
+// # sourceMappingURL=startWith.js.map

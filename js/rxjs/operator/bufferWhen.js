@@ -1,4 +1,4 @@
-import { bufferWhen as higherOrder } from '../operators/bufferWhen.js';
+import { bufferWhen as higherOrder } from '../operators/bufferWhen.js'
 /**
  * Buffers the source Observable values, using a factory function of closing
  * Observables to determine when to close, emit, and reset the buffer.
@@ -32,7 +32,7 @@ import { bufferWhen as higherOrder } from '../operators/bufferWhen.js';
  * @method bufferWhen
  * @owner Observable
  */
-export function bufferWhen(closingSelector) {
-  return higherOrder(closingSelector)(this);
+export function bufferWhen (closingSelector) {
+  return higherOrder(closingSelector)(this)
 }
-//# sourceMappingURL=bufferWhen.js.map
+// # sourceMappingURL=bufferWhen.js.map

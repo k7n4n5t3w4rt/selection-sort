@@ -1,4 +1,4 @@
-import { tap as higherOrder } from '../operators/tap.js';
+import { tap as higherOrder } from '../operators/tap.js'
 /* tslint:enable:max-line-length */
 /**
  * Perform a side effect for every emission on the source Observable, but return
@@ -43,7 +43,7 @@ import { tap as higherOrder } from '../operators/tap.js';
  * @name do
  * @owner Observable
  */
-export function _do(nextOrObserver, error, complete) {
-  return higherOrder(nextOrObserver, error, complete)(this);
+export function _do (nextOrObserver, error, complete) {
+  return higherOrder(nextOrObserver, error, complete)(this)
 }
-//# sourceMappingURL=do.js.map
+// # sourceMappingURL=do.js.map

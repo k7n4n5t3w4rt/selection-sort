@@ -1,4 +1,4 @@
-import { throttle as higherOrder, defaultThrottleConfig } from '../operators/throttle.js';
+import { throttle as higherOrder, defaultThrottleConfig } from '../operators/throttle.js'
 /**
  * Emits a value from the source Observable, then ignores subsequent source
  * values for a duration determined by another Observable, then repeats this
@@ -39,7 +39,7 @@ import { throttle as higherOrder, defaultThrottleConfig } from '../operators/thr
  * @method throttle
  * @owner Observable
  */
-export function throttle(durationSelector, config = defaultThrottleConfig) {
-  return higherOrder(durationSelector, config)(this);
+export function throttle (durationSelector, config = defaultThrottleConfig) {
+  return higherOrder(durationSelector, config)(this)
 }
-//# sourceMappingURL=throttle.js.map
+// # sourceMappingURL=throttle.js.map

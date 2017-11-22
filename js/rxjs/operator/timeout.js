@@ -1,5 +1,5 @@
-import { async } from '../scheduler/async.js';
-import { timeout as higherOrder } from '../operators/timeout.js';
+import { async } from '../scheduler/async.js'
+import { timeout as higherOrder } from '../operators/timeout.js'
 /**
  *
  * Errors if Observable does not emit a value in given time span.
@@ -65,7 +65,7 @@ import { timeout as higherOrder } from '../operators/timeout.js';
  * @method timeout
  * @owner Observable
  */
-export function timeout(due, scheduler = async) {
-  return higherOrder(due, scheduler)(this);
+export function timeout (due, scheduler = async) {
+  return higherOrder(due, scheduler)(this)
 }
-//# sourceMappingURL=timeout.js.map
+// # sourceMappingURL=timeout.js.map

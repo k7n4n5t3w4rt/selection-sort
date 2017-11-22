@@ -1,4 +1,4 @@
-import { catchError as higherOrder } from '../operators/catchError.js';
+import { catchError as higherOrder } from '../operators/catchError.js'
 /**
  * Catches errors on the observable to be handled by returning a new observable or throwing an error.
  *
@@ -58,7 +58,7 @@ import { catchError as higherOrder } from '../operators/catchError.js';
  * @name catch
  * @owner Observable
  */
-export function _catch(selector) {
-  return higherOrder(selector)(this);
+export function _catch (selector) {
+  return higherOrder(selector)(this)
 }
-//# sourceMappingURL=catch.js.map
+// # sourceMappingURL=catch.js.map

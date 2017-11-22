@@ -1,8 +1,8 @@
-import { ArrayObservable } from '../observable/ArrayObservable.js';
-import { ScalarObservable } from '../observable/ScalarObservable.js';
-import { EmptyObservable } from '../observable/EmptyObservable.js';
-import { concat as concatStatic } from '../observable/concat.js';
-import { isScheduler } from '../util/isScheduler.js';
+import { ArrayObservable } from '../observable/ArrayObservable.js'
+import { ScalarObservable } from '../observable/ScalarObservable.js'
+import { EmptyObservable } from '../observable/EmptyObservable.js'
+import { concat as concatStatic } from '../observable/concat.js'
+import { isScheduler } from '../util/isScheduler.js'
 /* tslint:enable:max-line-length */
 /**
  * Returns an Observable that emits the items you specify as arguments before it begins to emit
@@ -18,22 +18,22 @@ import { isScheduler } from '../util/isScheduler.js';
  * @method startWith
  * @owner Observable
  */
-export function startWith(...array) {
-    return source => {
-        let scheduler = array[array.length - 1];
-        if (isScheduler(scheduler)) {
-            array.pop();
-        } else {
-            scheduler = null;
-        }
-        const len = array.length;
-        if (len === 1) {
-            return concatStatic(new ScalarObservable(array[0], scheduler), source);
-        } else if (len > 1) {
-            return concatStatic(new ArrayObservable(array, scheduler), source);
-        } else {
-            return concatStatic(new EmptyObservable(scheduler), source);
-        }
-    };
+export function startWith (...array) {
+  return source => {
+    let scheduler = array[array.length - 1]
+    if (isScheduler(scheduler)) {
+      array.pop()
+    } else {
+      scheduler = null
+    }
+    const len = array.length
+    if (len === 1) {
+      return concatStatic(new ScalarObservable(array[0], scheduler), source)
+    } else if (len > 1) {
+      return concatStatic(new ArrayObservable(array, scheduler), source)
+    } else {
+      return concatStatic(new EmptyObservable(scheduler), source)
+    }
+  }
 }
-//# sourceMappingURL=startWith.js.map
+// # sourceMappingURL=startWith.js.map
