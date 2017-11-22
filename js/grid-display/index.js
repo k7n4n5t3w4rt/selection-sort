@@ -11,7 +11,8 @@ export function gridDisplay (
     a /* :Array<Object> */,
     cols /* :number */,
     rows /* :number */,
-    containerId /* :string */
+    containerId /* :string */,
+    showWorking /* :boolean */
   ) /* :void */ {
     const selectionSort = getGridContainer(containerId)
     while (selectionSort.firstChild) {
@@ -41,54 +42,76 @@ export function gridDisplay (
       })
     })
     // Make the controls
-    makeControlsDisplay(selectionSort)
+    makeControlsDisplay(selectionSort, showWorking)
   }
 
   function makeControlsDisplay (
-    selectionSort /* :HTMLElement */
+    selectionSort /* :HTMLElement */,
+    showWorking /* :boolean */
   ) /* :void */ {
     const controls = document.createElement('div')
     controls.className = 'hidden'
     controls.id = 'controls'
     // makeSpeedControls(controls)
-    makeShowWorkingToggleControl(controls)
+    makeShowWorkingToggleControl(controls, showWorking)
     selectionSort.appendChild(controls)
     Rx.Observable.fromEvent(selectionSort, 'click') // eslint-disable-line no-undef
       .subscribe(event => {
-        if (controls.className == 'hidden') {
-          controls.className = 'active'
-        } else if (controls.className == 'active') {
-          controls.className = 'hidden'
-        }
+        window.requestAnimationFrame(() => {
+          if (controls.className == 'hidden') {
+            controls.className = 'active'
+          } else if (controls.className == 'active') {
+            controls.className = 'hidden'
+          }
+        })
       })
   }
 
   function makeShowWorkingToggleControl (
-    controls /* :HTMLElement */
+    controls /* :HTMLElement */,
+    showWorking /* :boolean */
   ) /* :void */ {
     const showWorkingToggle = document.createElement('i')
     // controls.className = 'hidden'
     showWorkingToggle.classList.add('fa')
-    showWorkingToggle.classList.add('fa-eye-slash')
+    if (showWorking) {
+      showWorkingToggle.classList.add('fa-eye')
+    } else {
+      showWorkingToggle.classList.add('fa-eye-slash')
+    }
     showWorkingToggle.id = 'show-working-toggle'
     controls.appendChild(showWorkingToggle)
   }
 
-  function enableShowWorkingToggleControl (config, toggleShowWorking) {
+  function enableShowWorkingToggleControl (config) {
     const showWorkingToggle = document.getElementById('show-working-toggle')
     Rx.Observable.fromEvent(showWorkingToggle, 'click') // eslint-disable-line no-undef
       .subscribe(event => {
         event.stopPropagation()
-        toggleShowWorking()
+        toggleShowWorking(config)
         if (config.SHOW_WORKING) {
-          event.target.classList.remove('fa-eye-slash')
-          event.target.classList.add('fa-eye')
+          window.requestAnimationFrame(() => {
+            event.target.classList.remove('fa-eye-slash')
+            event.target.classList.add('fa-eye')
+          })
         } else {
-          event.target.classList.remove('fa-eye')
-          event.target.classList.add('fa-eye-slash')
+          window.requestAnimationFrame(() => {
+            event.target.classList.remove('fa-eye')
+            event.target.classList.add('fa-eye-slash')
+          })
         }
       })
     // body
+  }
+
+  function toggleShowWorking (config) /* :void */ {
+    config.SHOW_WORKING = !config.SHOW_WORKING
+    config.CLICK = getClick(config.SHOW_WORKING, config.FPS, config.ACCELLERATION)
+    clearShowWorkingCellsDisplay(
+      config.COLS,
+      config.ROWS,
+      config.CONTAINER_ID
+    )
   }
 
   // function makeSpeedControl (
@@ -397,6 +420,7 @@ export function gridDisplay (
     moveCellBackQuickly,
     getClick,
     clearShowWorkingCellsDisplay,
+    toggleShowWorking,
     enableShowWorkingToggleControl
   }
 

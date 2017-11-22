@@ -45,9 +45,10 @@ export function selectionSortFactory (
       a,
       config.COLS,
       config.ROWS,
-      config.CONTAINER_ID
+      config.CONTAINER_ID,
+      config.SHOW_WORKING
     )
-    D.enableShowWorkingToggleControl(config, toggleShowWorking)
+    D.enableShowWorkingToggleControl(config)
     loop(a, 0)
   }
 
@@ -123,16 +124,6 @@ export function selectionSortFactory (
     if (allAlgorithmsHaveFinished()) {
       setReload(reloadInterval)
     }
-  }
-
-  function toggleShowWorking () /* :void */ {
-    config.SHOW_WORKING = !config.SHOW_WORKING
-    config.CLICK = D.getClick(config.SHOW_WORKING, config.FPS, config.ACCELLERATION)
-    D.clearShowWorkingCellsDisplay(
-      config.COLS,
-      config.ROWS,
-      config.CONTAINER_ID
-    )
   }
 
   function skipToNextLoop (
@@ -250,7 +241,6 @@ export function selectionSortFactory (
     swapArrayElements,
     makeArrayToSort,
     setReload,
-    toggleShowWorking,
     allAlgorithmsHaveFinished
   }
 }
