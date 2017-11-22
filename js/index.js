@@ -9,7 +9,7 @@ import { gridDisplay } from './grid-display/index.js'
 
 // Config
 const config = {
-  FPS: 2,
+  FPS: 1,
   MAX_SECONDS_TRANSITION_INTERVAL: 2,
   COLS: 5,
   ROWS: 5,
