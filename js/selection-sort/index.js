@@ -5,7 +5,7 @@
 export function selectionSortFactory (
   {
     CONTAINER_ID = '',
-    SHOW_WORKING = true,
+    SHOW_WORKING = false,
     FPS = 10,
     ACCELLERATION = 1,
     CLICK = 1,
